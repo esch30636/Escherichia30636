@@ -200,7 +200,7 @@ $$
 设系统动态过程的微分方程为（$u$、$y$ 分别为输入输出）：
 
 $$
-\dddot{y} + 6\ddot{y} + 11\dot{y} + 6y = 6u
+\overset{{\cdot}{\cdot}{\cdot}}{y} + 6\ddot{y} + 11\dot{y} + 6y = 6u
 $$
 
 试求其状态空间表达式。
