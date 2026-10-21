@@ -230,16 +230,15 @@ def cl_root(K, Ti, T1, T):
 
 
 def is_stable(K, Ti, T1, T):
-    """严格 Jury 判据。
+    """直接求闭环特征根，检查是否全部满足 |z|<1。
 
-    特征方程 z^2 + c1 z + c0 = 0，其中
-        c1 = -(1 + p - b1),  c0 = p + b2
-    稳定充要条件：|c0| < 1 且 |c1| < 1 + c0
+    特征方程 z^2 + c1*z + c0 = 0，返回稳定性及 c0、c1。
     """
     p, b1, b2 = _b_coeffs(K, Ti, T1, T)
     c0 = p + b2
-    c1 = -(1.0 + p - b1)
-    return (abs(c0) < 1.0) and (abs(c1) < 1.0 + c0), c0, c1
+    c1 = b1 - (1.0 + p)
+    poles = np.roots([1.0, c1, c0])
+    return bool(np.all(np.abs(poles) < 1.0)), c0, c1
 
 
 def _b_coeffs(K, Ti, T1, T):
