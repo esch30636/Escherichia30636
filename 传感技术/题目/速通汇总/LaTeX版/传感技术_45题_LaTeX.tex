@@ -1,0 +1,1699 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref,fancyhdr,longtable}
+\definecolor{accent}{HTML}{146585}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{传感技术｜指定作业45题}
+\fancyfoot[C]{\thepage}
+\begin{document}
+\begin{titlepage}
+\vspace*{28mm}
+{\Huge\bfseries 传感技术\par}
+\vspace{10mm}
+{\LARGE 指定作业45题速通\par}
+\vspace{8mm}
+{\Large LaTeX公式版\par}
+\vspace{14mm}
+题干汇总／原题截图／逐题解析／公式速记\par
+\vspace{8mm}
+2026年11月6日\par
+\vspace{10mm}
+
+
+如果只剩 2 小时：先看公式速记（15 分钟）；练 3-7、3-9、4-10、4-11、4-14、5-7、5-10、6-7、6-8、8-14、9-8（55 分钟）；背各章简答题的“一句话记忆”（30 分钟）；最后独立重算 2-11 并复述桥臂、冷端补偿两条规则（20 分钟）。这是复习安排，不是对考试题型或分值的预测。
+
+计算优先抓 5 件事：统一单位\(\to\)选转换公式\(\to\)判断单臂／差动／全桥\(\to\)按幅值或有效值代入\(\to\)带单位给结果。
+
+简答统一按 3 句写：是什么\(\to\)为什么／工作链\(\to\)特点或条件。读电路先规定输出端正负和电流方向，再判断二极管导通。
+
+符号约定：\(\varepsilon\) 表示应变时无量纲，表示介电常数时单位 F/m，靠上下文区分；\(\mu\)／ν 为泊松比，\(\zeta\) 为阻尼比；各题电桥输出正负以指定端子为准，未指定时给幅值。
+
+来源说明：题号仅取自 readme.md，题干根据本目录 16 张照片人工转录，保留原题数据；图像从原照片裁剪，补画图另标“解题示意”。解析为独立推导，不冒充教材标准答案。涉及缺参、单位异常或近似口径的题目在题内直接说明。
+
+\end{titlepage}
+
+\tableofcontents
+
+\clearpage
+
+\section*{公式速记}
+
+\addcontentsline{toc}{section}{公式速记}
+
+1. 满度误差：\(\displaystyle\gamma_{\mathrm{FS}}=\pm\frac{\Delta_{\max}}{x_{\max}-x_{\min}}\times100\%\)；迟滞是同输入正反行程读数差。
+
+2. 非线性：\(\displaystyle\delta_L=\frac{\max|y-(a+bx)|}{y_{\max}-y_{\min}}\times100\%\)。考察端点与 \(e\prime=0\)。
+
+3. 应变：\(\varepsilon=\Delta l/l\)，\(\Delta R/R=K\varepsilon\)；轴向 \(\varepsilon_l=F/(EA)\)，横向 \(\varepsilon_t=-\mu\varepsilon_l\)。
+
+4. 等臂桥幅值：单臂 \(UK\varepsilon/4\)；等幅异号半桥 \(UK\varepsilon/2\)；等幅异号全桥 \(UK\varepsilon\)；两纵两横全桥 \(UK(1+\mu)\varepsilon_l/2\)。
+
+5. 桥臂规则：变化同号放对臂、异号放邻臂；公共同号温漂在邻臂抵消。
+
+6. 平板电容 \(C=\epsilon S/d\)；小变化 \(\Delta C/C\approx-\Delta d/d\)；串层介质 \(\displaystyle C=\frac{\epsilon_0S}{\sum_i d_i/\epsilon_{ri}}\)。
+
+7. 对称差动：\(C_1=A/(d-x)\)，\(C_2=A/(d+x)\)，\(\displaystyle\frac{C_1-C_2}{C_1+C_2}=\frac xd\)。
+
+8. 同轴液位：\(\displaystyle C(h)=\frac{2\pi[\epsilon_{\mathrm{气}}(H-h)+\epsilon_{\mathrm{液}}h]}{\ln(D/d)}\)；跨度取满罐减空罐。
+
+9. 感抗 \(X=\omega L=2\pi fL\)；差动桥外接匹配电阻最优 \(R=\omega L_0\)。
+
+10. 测振：\(A=U_{\mathrm{pp}}/(2K)\)，\(f=N/\Delta t\)。峰峰值换单边要除二。
+
+11. 压电 \(Q=dF\)；电压式 \(U\approx Q/C_\Sigma\)；电荷式 \(U_o\approx-Q/C_f\)。
+
+12. 压电低频：\(\displaystyle M=\frac{\omega\tau}{\sqrt{1+(\omega\tau)^2}}\)，\(\tau=RC_\Sigma\)；损失不超过 5\% 需 \(\omega\tau\ge3.04243\)。
+
+13. 二阶机械：\(\displaystyle M=\frac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\)，\(r=f/f_0\)；取低频连续带的首次越界。
+
+14. 冷端补偿：\(E(t,0)=E_{\mathrm{测}}+E(t_{\mathrm{冷}},0)\)。先加减电势，再反查温度。
+
+15. 光电池：\(I_{\mathrm{sc}}\approx I_{\mathrm{ph}}\propto P\)；开路电压呈近似对数关系。
+
+16. 光纤：\(\mathrm{NA}=\sqrt{n_1^2-n_2^2}=n_0\sin\theta_{\max}\)；最大入射角为接收半角。
+
+17. 霍尔：\(U_H=K_HIB=R_HIB/d\)；压力灵敏度 \(\displaystyle K_HI\frac{\mathrm dB}{\mathrm dx}\frac{\mathrm dx}{\mathrm dp}\)。
+
+18. 单位：\(1\,\mathrm{mm}=10^{-3}\,\mathrm m\)；\(1\,\mu\mathrm m=10^{-6}\,\mathrm m\)；\(1\,\mathrm{pF}=10^{-12}\,\mathrm F\)；\(1\,\mu\varepsilon=10^{-6}\)；\(1\,\mathrm{MPa}=10^6\,\mathrm{Pa}\)。
+
+\clearpage
+
+\section*{计算结果速查}
+
+\addcontentsline{toc}{section}{计算结果速查}
+
+\begin{longtable}{p{15mm}p{150mm}}
+
+2-7 & \(\pm2\%\)；常用等级系列为 2.5 级 \\
+
+2-9 & \(5\,\mathrm{mmH_2O}\)；\(2\%\mathrm{FS}\) \\
+
+2-11 & 切线 \(11.237\%\)；端基 \(2.5255\%\)；连续最小二乘 \(1.7857\%\) \\
+
+3-7 & \(\Delta R/R=0.00164\)；\(\Delta R=0.1968\,\Omega\)；\(U_o\approx1.23\,\mathrm{mV}\) \\
+
+3-9 & \(\varepsilon_l=1000\,\mu\varepsilon\)；\(\varepsilon_t=-300\,\mu\varepsilon\)；\(F=392\,\mathrm{kN}\) \\
+
+3-10 & \(\varepsilon_c=833.33(1-\nu^2)\,\mu\varepsilon\)，\(\varepsilon_e=-2\varepsilon_c\)；\(U_o\approx15(1-\nu^2)\,\mathrm{mV}\) \\
+
+4-10 & \(K_u\approx0.120\,\mathrm{V/\mu m}\)；\(U_o\approx1.20\,\mathrm V\)（有效值） \\
+
+4-11 & \(86.93\,\mathrm{pF}\)、\(152.12\,\mathrm{pF}\)；极距增大时 \(-11.111\%\)、\(-17.949\%\) \\
+
+4-14 & 空罐 \(230.19\,\mathrm{pF}\)；满罐 \(690.75\,\mathrm{pF}\)；跨度 \(460.56\,\mathrm{pF}\) \\
+
+4-15 & \(I=(I_cK_w/d_0)\Delta p\)，正负依端子定义 \\
+
+5-7 & 外接电阻各 \(251.3\,\Omega\)；\(U_{\mathrm{sc}}\approx0.4775\,\mathrm V\) \\
+
+5-9 & \(e_{CD}=V_C-V_D\)：上移正，下移负 \\
+
+5-10 & \(L=2.5\,\mathrm{mm}\)（零起点假设）；\(A=1\,\mathrm{mm}\)；\(f=50\,\mathrm{Hz}\) \\
+
+6-7 & \(f_{\min}\approx119.56\,\mathrm{Hz}\)；新增电容约 \(44.37\,\mathrm{nF}\)；灵敏度见原单位说明 \\
+
+6-8 & \(f_{\max}\approx7.06\,\mathrm{kHz}\) \\
+
+8-10 & 约 \(601\,{}^\circ\mathrm C\) 需灵敏度假设；精确值缺分度表 \\
+
+8-14 & 实际约 \(557.1\,{}^\circ\mathrm C\)；新显示约 \(528.4\,{}^\circ\mathrm C\) \\
+
+9-8 & \(\mathrm{NA}\approx0.2425\)；\(\theta_{\max}\approx14.03^\circ\) \\
+
+\end{longtable}
+
+\clearpage
+
+\section{第 2 章　传感器基本特性}
+
+\subsection*{2-1　静态特性及指标}
+
+\addcontentsline{toc}{subsection}{2-1 静态特性及指标}
+
+{\small 原题定位：454 / p.8}
+
+\textbf{题目：}
+
+何为传感器静态特性？静态特性主要技术指标有哪些？
+
+\textbf{解析与答案：}
+
+静态特性是输入不随时间变化，或变化缓慢到可忽略动态影响时，输出与输入的关系：
+
+\[
+y=f(x),\qquad K=\frac{\mathrm dy}{\mathrm dx}.
+\]
+
+主要指标：量程与测量范围、灵敏度、线性度、迟滞、重复性、分辨力／分辨率、阈值、稳定性与漂移、准确度。
+
+灵敏度表示单位输入变化引起的输出变化；线性传感器的灵敏度为常数。分辨力是可分辨的最小输入变化；迟滞是同一输入点正反行程的输出差；重复性是在相同条件下多次测量的一致程度。简答先写定义，再列“灵、线、滞、重、辨、稳、准”。
+
+{\color{accent}\textbf{一句话记忆：}静态看输入输出关系；动态看能不能及时跟上。}
+
+\subsection*{2-2　动态特性及指标}
+
+\addcontentsline{toc}{subsection}{2-2 动态特性及指标}
+
+{\small 原题定位：454 / p.8}
+
+\textbf{题目：}
+
+何为传感器动态特性？动态特性主要技术指标有哪些？
+
+\textbf{解析与答案：}
+
+动态特性是输入随时间变化时的输出响应，反映传感器跟踪变化信号的能力。
+
+时域指标：延迟时间、上升时间、峰值时间、调节时间、超调量；一阶系统常用时间常数 \(\tau\)，二阶系统常用固有频率 \(\omega_n\) 与阻尼比 \(\zeta\)。
+
+频域指标：幅频特性、相频特性、通频带与截止频率、幅值误差及相位误差。一阶系统：
+
+\[
+H(s)=\frac{K}{1+\tau s},\qquad M(\omega)=\frac{1}{\sqrt{1+(\omega\tau)^2}},\qquad \varphi=-\arctan(\omega\tau).
+\]
+
+\(\tau\) 越小，响应通常越快、可用频带越宽。
+
+{\color{accent}\textbf{一句话记忆：}一阶记 \(\tau\)，二阶记 \(\omega_n,\zeta\)；时域看时间，频域看幅相。}
+
+\subsection*{2-4　线性度与拟合方法}
+
+\addcontentsline{toc}{subsection}{2-4 线性度与拟合方法}
+
+{\small 原题定位：454 / p.8}
+
+\textbf{题目：}
+
+传感器的线性度是怎样确定的？拟合刻度直线有几种方法？
+
+\textbf{解析与答案：}
+
+先选理想刻度直线，再求实际曲线对它的最大绝对偏差，以满量程输出跨度归一化：
+
+\[
+y_L=a+bx,\qquad \Delta_{L,\max}=\max_x|y(x)-y_L(x)|,
+\]
+
+\[
+\delta_L=\frac{\Delta_{L,\max}}{Y_{\mathrm{FS}}}\times100\%.
+\]
+
+常见方法：①切线法：取给定工作点的切线；②端基法：连接量程两端点；③最小二乘法：使各点误差平方和最小；④独立／最佳直线法：使最大正负偏差平衡，教材也可能介绍端点平移法。
+
+最小二乘最小化平方和，不保证最大误差最小。没有拟合方法和满量程定义，线性度数值不唯一。
+
+{\color{accent}\textbf{一句话记忆：}线性度必须同时说明“用哪条直线、除以哪个满量程”。}
+
+\subsection*{2-7　满度误差与精度等级}
+
+\addcontentsline{toc}{subsection}{2-7 满度误差与精度等级}
+
+{\small 原题定位：454 / p.8}
+
+\textbf{题目：}
+
+温度计测量范围 \(0\sim200\,{}^\circ\mathrm C\)，最大误差 \(\Delta Y_{\max}=4\,{}^\circ\mathrm C\)。求满度相对误差，并判断精度等级。
+
+\textbf{解析与答案：}
+
+满量程跨度及满度相对误差为：
+
+\[
+Y_{\mathrm{FS}}=200-0=200\,{}^\circ\mathrm C,
+\]
+
+\[
+\gamma_{\mathrm{FS}}=\pm\frac{\Delta Y_{\max}}{Y_{\mathrm{FS}}}\times100\%=\pm\frac{4}{200}\times100\%=\boxed{\pm2\%}.
+\]
+
+常用精度等级系列为 0.1、0.2、0.5、1.0、1.5、2.5、4.0。误差 2\% 不满足 1.5 级，可满足 2.5 级，因此按此系列定为 2.5 级。
+
+若课程采用包含 2.0 级的系列，则可定 2.0 级；通常教材答案写“满度误差 ±2\%，2.5 级”。
+
+{\color{accent}\textbf{一句话记忆：}分母用量程跨度；定级向允许误差更大的一级选。}
+
+\subsection*{2-9　迟滞（变差）}
+
+\addcontentsline{toc}{subsection}{2-9 迟滞（变差）}
+
+{\small 原题定位：454 / p.8}
+
+\textbf{题目：}
+
+差压传感器量程 \(0\sim250\,\mathrm{mmH_2O}\)。输入上升到 \(100\,\mathrm{mmH_2O}\) 时读数为 \(98\,\mathrm{mmH_2O}\)；下降到同一输入时读数为 \(103\,\mathrm{mmH_2O}\)。求该点迟滞（变差）。
+
+\textbf{解析与答案：}
+
+同一输入点，正反行程的读数之差就是该点变差：
+
+\[
+\Delta_H=|103-98|=\boxed{5\,\mathrm{mmH_2O}},
+\]
+
+\[
+\delta_H=\frac{5}{250-0}\times100\%=\boxed{2\%\mathrm{FS}}.
+\]
+
+正反行程对真值的误差分别为 \(-2\,\mathrm{mmH_2O}\) 和 \(+3\,\mathrm{mmH_2O}\)，变差取读数差，不取平均。题目只给这一点，不能据此认定全量程最大迟滞恰好也是 2\%。
+
+{\color{accent}\textbf{一句话记忆：}迟滞是“同一个输入，来回读数之差”。}
+
+\subsection*{2-11　切线、端基与最小二乘拟合}
+
+\addcontentsline{toc}{subsection}{2-11 切线、端基与最小二乘拟合}
+
+{\small 原题定位：454 / p.8}
+
+\textbf{题目：}
+
+静态特性 \(Y=\sqrt{1+X}\)。在 \(0<X\le0.5\) 范围分别用切线法、端基法、最小二乘法拟合刻度直线，并求相应线性度。
+
+\textbf{解析与答案：}
+
+取满量程输出跨度 \(Y_{\mathrm{FS}}=\sqrt{1.5}-1=0.2247448714\)。切线取 \(X=0\) 处；最小二乘采用区间内连续、均匀权重。开区间左端按极限处理。
+
+（1）切线法：
+
+\[
+Y'(X)=\frac{1}{2\sqrt{1+X}},\qquad Y_L=1+\frac12X.
+\]
+
+误差 \(e=Y-Y_L\) 在区间内递减，最大绝对值位于右端：
+
+\[
+e(0.5)=\sqrt{1.5}-1-0.25=-0.02525513,
+\]
+
+\[
+\delta_L=\frac{0.02525513}{0.22474487}\times100\%=\boxed{11.237\%}.
+\]
+
+（2）端基法：
+
+\[
+b=\frac{\sqrt{1.5}-1}{0.5}=0.44948974,\qquad Y_L=1+0.44948974X.
+\]
+
+令误差导数为零：
+
+\[
+e'(X_*)=0\ \Longrightarrow\ X_*=\frac{1}{4b^2}-1=0.23737244.
+\]
+
+两端误差为零，内部最大偏差为 \(0.00567596\)，所以：
+
+\[
+\delta_L=\frac{0.00567596}{0.22474487}\times100\%=\boxed{2.5255\%}.
+\]
+
+（3）连续最小二乘法：令下列正规方程成立：
+
+\[
+\begin{cases}\displaystyle\int_0^{0.5}\bigl[\sqrt{1+X}-a-bX\bigr]\,\mathrm dX=0,\\[5pt]\displaystyle\int_0^{0.5}X\bigl[\sqrt{1+X}-a-bX\bigr]\,\mathrm dX=0.\end{cases}
+\]
+
+解得刻度直线：
+
+\[
+\boxed{Y_L=1.00401333+0.44857232X}.
+\]
+
+在 \(X=0,\,0.5,\,0.24243897\) 处，误差分别为 \(-0.00401333\)、\(-0.00355462\)、\(+0.00188272\)。取最大绝对偏差：
+
+\[
+\delta_L=\frac{0.00401333}{0.22474487}\times100\%=\boxed{1.7857\%}.
+\]
+
+若教师把满量程定义为终点输出 \(\sqrt{1.5}\)，三个百分数会变成约 2.0621\%、0.4634\%、0.3277\%；本稿采用输出跨度。若指定了离散标定点，最小二乘应对那些点求和。
+
+{\color{accent}\textbf{一句话记忆：}先写刻度直线，再找端点和 \(e\prime=0\)，取最大绝对偏差。}
+
+\clearpage
+
+\section{第 3 章　电阻应变与压阻}
+
+\subsection*{3-1　应变效应与压阻效应}
+
+\addcontentsline{toc}{subsection}{3-1 应变效应与压阻效应}
+
+{\small 原题定位：455 / p.17}
+
+\textbf{题目：}
+
+什么是金属材料的应变效应？什么是半导体材料的压阻效应？
+
+\textbf{解析与答案：}
+
+金属应变效应：金属受力变形时电阻发生变化。由电阻定义可得：
+
+\[
+R=\rho\frac{l}{A},\qquad \frac{\Delta R}{R}=(1+2\mu)\varepsilon+\frac{\Delta\rho}{\rho}=K\varepsilon.
+\]
+
+金属的变化通常以长度、截面积等几何变化为主。
+
+半导体压阻效应：应力改变能带结构与载流子迁移率等，使电阻率显著改变。常写为：
+
+\[
+\frac{\Delta\rho}{\rho}=\pi_l\sigma_l+\pi_t\sigma_t.
+\]
+
+压阻系数与材料、掺杂及晶向有关。两者都把力学量转换成电阻变化；半导体以电阻率变化为主，通常灵敏度高得多。
+
+{\color{accent}\textbf{一句话记忆：}金属主几何，半导体主电阻率。}
+
+\subsection*{3-2　金属与半导体应变片对比}
+
+\addcontentsline{toc}{subsection}{3-2 金属与半导体应变片对比}
+
+{\small 原题定位：455 / p.17}
+
+\textbf{题目：}
+
+比较金属丝应变片和半导体应变片的相同与不同点。
+
+\textbf{解析与答案：}
+
+相同点：都利用受力后的电阻变化测应变，均需良好传递应变，通常采用电桥测量，并考虑温度补偿。
+
+金属应变片：灵敏系数通常约 \(K\approx2\)，线性好、稳定、温度影响相对较小；输出小，需要放大，还存在温漂、蠕变、横向效应。
+
+半导体应变片：灵敏系数常达数十至上百，可正可负，体积小、输出大、适合集成；温度系数较大、非线性较明显、材料脆，且依赖晶向和掺杂。
+
+比较题按“原理、灵敏度、线性、温度、机械及集成性”作答。
+
+{\color{accent}\textbf{一句话记忆：}金属稳、线性好；半导体灵敏、温漂大。}
+
+\subsection*{3-4　温度补偿}
+
+\addcontentsline{toc}{subsection}{3-4 温度补偿}
+
+{\small 原题定位：455 / p.17}
+
+\textbf{题目：}
+
+采用应变片进行测量时为什么要进行温度补偿？常用温补方法有哪些？
+
+\textbf{解析与答案：}
+
+温度造成两类假信号：①应变片电阻率随温度改变；②应变片与试件热膨胀系数不同，产生附加热应变。此外，灵敏系数与弹性模量也可能随温度变化。
+
+常见温补方法：补偿片法；工作片组成半桥／全桥；自温补应变片；补偿电阻、热敏元件或数字测温修正。
+
+补偿片应与工作片同型号、同温度，贴在与试件同材料且不承受被测力的试块上，并接入相邻桥臂。差动半桥可同时提高灵敏度并补偿公共温漂，但需匹配且同温。
+
+{\color{accent}\textbf{一句话记忆：}同温同型号，温漂同号放相邻臂抵消。}
+
+\subsection*{3-7　单臂应变电桥计算}
+
+\addcontentsline{toc}{subsection}{3-7 单臂应变电桥计算}
+
+{\small 原题定位：455 / p.17}
+
+\textbf{题目：}
+
+应变片 \(R=120\,\Omega\)，\(K=2.05\)，应变为 \(800\,\mu\mathrm m/\mathrm m\)。求：（1）\(\Delta R\) 与 \(\Delta R/R\)；（2）电源 \(U=3\,\mathrm V\) 时惠斯通桥输出 \(U_o\)。
+
+\textbf{解析与答案：}
+
+先将微应变化为无量纲：
+
+\[
+\varepsilon=800\times10^{-6}=8\times10^{-4}.
+\]
+
+电阻相对变化与绝对变化为：
+
+\[
+\frac{\Delta R}{R}=K\varepsilon=2.05\times8\times10^{-4}=\boxed{0.00164=0.164\%},
+\]
+
+\[
+\Delta R=120\times0.00164=\boxed{0.1968\,\Omega}.
+\]
+
+只有一片工作片，按初始等臂单臂电桥：
+
+\[
+|U_o|\approx\frac{U}{4}\frac{\Delta R}{R}=\frac34\times0.00164\,\mathrm V=\boxed{1.23\,\mathrm{mV}}.
+\]
+
+若其余三臂都为 \(120\,\Omega\)，令 \(\delta=\Delta R/R\)，精确输出幅值为：
+
+\[
+|U_o|=\frac{U\delta}{2(2+\delta)}=1.22899\,\mathrm{mV}.
+\]
+
+输出正负由接线和拉压方向决定。
+
+{\color{accent}\textbf{一句话记忆：}微应变乘 \(10^{-6}\)；单臂输出 \(UK\varepsilon/4\)。}
+
+\subsection*{3-9　拉力全桥}
+
+\addcontentsline{toc}{subsection}{3-9 拉力全桥}
+
+{\small 原题定位：455 / p.17}
+
+\textbf{题目：}
+
+图 3-11 吊车拉力传感器，\(A=0.00196\,\mathrm{m^2}\)，\(E=2\times10^{11}\,\mathrm{N/m^2}\)，\(\mu=0.3\)；四片电阻均为 \(120\,\Omega\)，\(K=2\)，全桥电源 \(U=2\,\mathrm V\)，输出 \(U_o=2.6\,\mathrm{mV}\)。求纵、横向应变及拉力 \(F\)。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_3_11.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+原图中 \(R_1,R_3\) 沿轴向，\(R_2,R_4\) 沿横向，同向应变片接对臂。轴向拉伸而横向收缩：
+
+\[
+\varepsilon_t=-\mu\varepsilon_l.
+\]
+
+全桥小信号幅值及反求的轴向应变：
+
+\[
+|U_o|=\frac{UK}{2}(\varepsilon_l-\varepsilon_t)=\frac{UK(1+\mu)}{2}\varepsilon_l,
+\]
+
+\[
+\varepsilon_l=\frac{2|U_o|}{UK(1+\mu)}=\frac{2\times0.0026}{2\times2\times1.3}=\boxed{0.001=1000\,\mu\varepsilon}.
+\]
+
+\[
+\varepsilon_t=-0.3\times0.001=\boxed{-0.0003=-300\,\mu\varepsilon}.
+\]
+
+由胡克定律求拉力：
+
+\[
+\varepsilon_l=\frac{F}{EA},\qquad F=EA\varepsilon_l=2\times10^{11}\times0.00196\times0.001\,\mathrm N=\boxed{392\,\mathrm{kN}}.
+\]
+
+若需要重物质量，取 \(g=9.8\,\mathrm{m/s^2}\)，则 \(m=F/g\approx4.00\times10^4\,\mathrm{kg}\)。
+
+{\color{accent}\textbf{一句话记忆：}纵拉横缩；两纵两横全桥含 \((1+\mu)/2\)。}
+
+\subsection*{3-10　圆膜片四片全桥}
+
+\addcontentsline{toc}{subsection}{3-10 圆膜片四片全桥}
+
+{\small 原题定位：456 / p.18}
+
+\textbf{题目：}
+
+四片相同应变片 \(K=2\)，贴于图 3-12 圆形膜片；\(r=20\,\mathrm{mm}\)，\(h=0.3\,\mathrm{mm}\)，\(E=2\times10^{11}\,\mathrm{N/m^2}\)，全桥电源 \(U=6\,\mathrm V\)。求贴片位置、全桥电路、\(p=0.1\,\mathrm{MPa}\) 时各片应变与输出；说明温补能力及输出与压力的线性关系。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_3_12.jpg}\end{center}
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/bridge_3_10.png}\end{center}
+
+\textbf{解析与答案：}
+
+按周边固支、均匀压力、小挠度圆板模型。令半径 \(a=20\,\mathrm{mm}\)，\(\rho\) 为距圆心距离，\(\nu\) 为泊松比，则某一表面径向应变为：
+
+\[
+\varepsilon_r(\rho)=\frac{3p(1-\nu^2)}{8Eh^2}(a^2-3\rho^2).
+\]
+
+所选表面相反时，全部应变符号反转。
+
+（1）两片贴近圆心，两片贴近边缘，敏感栅沿该直径／径向。原图中 \(R_1,R_4\) 在边缘，\(R_2,R_3\) 在中心，中心与边缘应变异号。
+
+（2）同号片接对臂：上支路由左到右为 \(R_1,R_2\)，下支路为 \(R_3,R_4\)；左右端供电，上下端输出。原图及补图给出了位置与接线。
+
+（3）中心、边缘应变分别为：
+
+\[
+\varepsilon_c=\frac{3p(1-\nu^2)a^2}{8Eh^2}=8.33333\times10^{-4}(1-\nu^2),
+\]
+
+\[
+\varepsilon_e=-2\varepsilon_c=-1.66667\times10^{-3}(1-\nu^2).
+\]
+
+因此 \(\varepsilon_2=\varepsilon_3=\varepsilon_c\)，\(\varepsilon_1=\varepsilon_4=\varepsilon_e\)，小信号输出为：
+
+\[
+|U_o|\approx\frac{UK}{2}(\varepsilon_c-\varepsilon_e)=\boxed{15(1-\nu^2)\,\mathrm{mV}}.
+\]
+
+若取 \(\nu=0.30\)，中心为 \(+758.3\,\mu\varepsilon\)，边缘为 \(-1516.7\,\mu\varepsilon\)，输出约 \(13.65\,\mathrm{mV}\)。教材忽略 \(\nu^2\) 时，则为 \(+833.3\,\mu\varepsilon\)、\(-1666.7\,\mu\varepsilon\) 与 \(15.0\,\mathrm{mV}\)。原题未给泊松比，需说明所取口径。
+
+（4）四片同温且匹配，公共温度电阻变化在桥中抵消，具备一阶温补能力；灵敏度温漂仍可能存在。
+
+（5）在小挠度、小信号模型的线性区内，\(U_o\propto p\)。按这组参数及 \(\nu=0.3\) 估算，中心挠度约 \(0.506\,\mathrm{mm}\)，大于片厚 \(0.3\,\mathrm{mm}\)，实际满压下小挠度近似偏弱；考试用课程公式时注明模型条件。
+
+{\color{accent}\textbf{一句话记忆：}中心与边缘异号；同号接对臂，异号接邻臂。}
+
+\subsection*{3-11　轴压与弯曲时的桥臂选择}
+
+\addcontentsline{toc}{subsection}{3-11 轴压与弯曲时的桥臂选择}
+
+{\small 原题定位：456 / p.18}
+
+\textbf{题目：}
+
+用应变片构成测力传感器，对图 3-13(a)、(b)：(1)应分别接在电桥哪两个臂上？(2)分别采用什么措施抵消温度引起的电阻变化？
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_3_13.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+（a）轴向受压：上下两片都受压，电阻变化同号，应接电桥对臂，使测力信号相加。但温漂也同号，对臂接法不能自行消除；可在另两臂加入同温不受力的补偿片，组成四片桥。
+
+（b）向下弯曲：上表面拉伸、下表面压缩，大小近似相等、符号相反，应接相邻桥臂，组成差动半桥。两片同温且匹配时，公共温漂在邻臂中相消。
+
+统一桥路定义：上左、上右、下右、下左依次为 \(R_1,R_2,R_3,R_4\)，设 \(\delta_i=\Delta R_i/R_i\)，一阶输出可写：
+
+\[
+U_o\approx\frac{U}{4}(-\delta_1+\delta_2-\delta_3+\delta_4).
+\]
+
+整体正负由输出端定义决定；对臂系数同号，邻臂系数异号。
+
+{\color{accent}\textbf{一句话记忆：}同应变对臂相加但温漂也加；异应变邻臂相加且温漂消。}
+
+\subsection*{3-14　(110) 硅膜片的电阻条布局}
+
+\addcontentsline{toc}{subsection}{3-14 (110) 硅膜片的电阻条布局}
+
+{\small 原题定位：456 / p.18}
+
+\textbf{题目：}
+
+在 \((110)\) 晶面 N-Si 膜片上，有 \([001]\)、\([1\bar10]\) 晶向。扩散四条 P 型电阻组成惠斯通桥，画出位置并说明理由。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/layout_3_14.png}\end{center}
+
+\textbf{解析与答案：}
+
+N 型膜片是基底，P 型扩散条才是压阻元件，应采用 P 型硅系数。
+
+一种可行方案：取 \([1\bar10]\) 为水平直径，四条电阻的电流方向均沿 \([1\bar10]\)；A、C 放在圆心附近，B、D 放在此直径左右边缘附近。A、C 接对臂，B、D 接另一对臂，见补图。
+
+轻掺杂 P-Si 典型系数约为：
+
+\[
+\pi_{11}=6.6,\quad \pi_{12}=-1.1,\quad \pi_{44}=138.1\qquad(10^{-11}\,\mathrm{Pa^{-1}}).
+\]
+
+沿 \([1\bar10]\) 的纵向系数明显高于 \([001]\) 方向：
+
+\[
+\pi_l^{[1\bar10]}=\frac{\pi_{11}+\pi_{12}+\pi_{44}}{2}\approx71.8\times10^{-11}\,\mathrm{Pa^{-1}},
+\]
+
+\[
+\pi_l^{[001]}=\pi_{11}\approx6.6\times10^{-11}\,\mathrm{Pa^{-1}}.
+\]
+
+与面内正交 \([001]\) 应力对应的横向系数为 \(\pi_t=\pi_{12}\)。对均布压力圆膜片，中心和边缘的弯曲应力异号，所选同晶向条在两区域产生异号变化，再以同号对臂相加，且有利于公共温漂抵消。
+
+原题未限定膜片形状和尺寸，上述按常见圆形固支膜片给出，布局不是唯一。不要把两个晶向的条交替放在同一等双轴应力点，就直接认定变化等大反号。
+
+{\color{accent}\textbf{一句话记忆：}P 型电阻看 P 型系数；先选灵敏晶向，再选异号应力区。}
+
+\subsection*{3-16　压阻桥恒压与恒流供电}
+
+\addcontentsline{toc}{subsection}{3-16 压阻桥恒压与恒流供电}
+
+{\small 原题定位：456 / p.18}
+
+\textbf{题目：}
+
+压阻式传感器电桥恒压供电和恒流供电各自的特点是什么？
+
+\textbf{解析与答案：}
+
+恒压供电：桥压固定，结构简单；理想匹配桥输出与相对电阻变化成正比：
+
+\[
+U_o\propto U\frac{\Delta R}{R}.
+\]
+
+P-Si 的压阻系数一般随温度升高而下降，因此恒压输出灵敏度易随温度下降，电源稳定度也直接影响输出。
+
+恒流供电：桥输入电流固定，桥压随等效桥阻变化，输出带有桥阻因子：
+
+\[
+U_o\propto IR\frac{\Delta R}{R}.
+\]
+
+若桥阻随温度增大，可部分补偿压阻系数下降；适当掺杂和温区内，灵敏度温漂可优于恒压方式。但需要稳定电流源与电压余量。
+
+两种方式都需控制自热，也不能自动消除失配造成的零点温漂。记“恒压简单，恒流可改善灵敏度温度特性”，不应声称恒流必然完全温补。
+
+{\color{accent}\textbf{一句话记忆：}恒压输出随相对变化；恒流多一个桥阻因子，可用于温补。}
+
+\clearpage
+
+\section{第 4 章　电容式传感器}
+
+\subsection*{4-2　寄生电容影响与抑制}
+
+\addcontentsline{toc}{subsection}{4-2 寄生电容影响与抑制}
+
+{\small 原题定位：457 / p.28}
+
+\textbf{题目：}
+
+分布和寄生电容的存在对电容传感器有什么影响？一般采取哪些措施减小其影响？
+
+\textbf{解析与答案：}
+
+传感器电容常仅为几至几十皮法，电缆、极板对地与放大器输入寄生电容可能与它相当甚至更大。
+
+固定寄生电容改变零点和标定系数、降低相对灵敏度；随电缆移动、温湿度变化的寄生电容产生漂移；还可能改变交流桥幅相、振荡频率和带宽。
+
+措施：缩短引线、前置电路靠近探头；合理屏蔽接地并固定电缆；等电位保护环／保护电极；驱动电缆；差动结构及补偿、标定电路。
+
+普通接地屏蔽可抗干扰，但仍形成对地电容，高精度测量常需结合有源驱动。
+
+{\color{accent}\textbf{一句话记忆：}电容小，电缆电容不能小看；短线、差动、屏蔽、驱动。}
+
+\subsection*{4-4　驱动电缆技术}
+
+\addcontentsline{toc}{subsection}{4-4 驱动电缆技术}
+
+{\small 原题定位：457 / p.28}
+
+\textbf{题目：}
+
+何为驱动电缆技术？采用的目的是什么？
+
+\textbf{解析与答案：}
+
+驱动电缆技术：用高输入阻抗、低输出阻抗、增益近似为 1 的缓冲器，将内屏蔽层／保护层驱动到与信号芯线近似相同的电位。
+
+芯线与保护层间寄生电容电流为：
+
+\[
+i_p=C_p\frac{\mathrm d(V_{\mathrm{芯}}-V_{\mathrm{屏蔽}})}{\mathrm dt}.
+\]
+
+两者同幅同相时，电位差很小，寄生电容的有效负载与泄漏影响降低，从而减小灵敏度损失、漂移和线长变化误差。
+
+常用三同轴结构：中间层为驱动保护层，最外层接地屏蔽。驱动器需要足够带宽与稳定性，幅相偏差会使补偿不完全。
+
+{\color{accent}\textbf{一句话记忆：}驱动层跟着信号跑，使寄生电容两端近似等电位。}
+
+\subsection*{4-7　高频时电缆长度不能任意改变}
+
+\addcontentsline{toc}{subsection}{4-7 高频时电缆长度不能任意改变}
+
+{\small 原题定位：457 / p.28}
+
+\textbf{题目：}
+
+为什么高频工作时电容式传感器的连接电缆长度不能任意变化？
+
+\textbf{解析与答案：}
+
+电缆具有分布电容、电感和损耗。线长变化会改变附加电容与阻抗，导致桥平衡、谐振频率、增益和相位发生变化。
+
+高频时电长度 \(\beta l\) 和传输延迟也可能不可忽略，输入阻抗还与终端、长度、波长有关。
+
+因此探头、电缆和前置电路应配套标定，采用规定型号与长度；更换线长后重新校准。不能因直流导线电阻小就认为线长无影响。
+
+{\color{accent}\textbf{一句话记忆：}高频线缆属于测量电路的一部分。}
+
+\subsection*{4-10　差动变极距电容电桥}
+
+\addcontentsline{toc}{subsection}{4-10 差动变极距电容电桥}
+
+{\small 原题定位：457–458 / pp.28–29}
+
+\textbf{题目：}
+
+图 4-14 差动变极距电容桥：\(\delta_1=\delta_2=0.25\,\mathrm{mm}\)，极板直径 \(D=38.2\,\mathrm{mm}\)，传感电容各串 \(R=5.1\,\mathrm{k\Omega}\)，电源有效值 \(U_1=60\,\mathrm V\)、频率 \(f=400\,\mathrm{Hz}\)，另两固定桥臂电容相等，\(C=0.001\,\mu\mathrm F\)。求电压灵敏度及 \(\Delta\delta=10\,\mu\mathrm m\) 时输出有效值。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_4_14_partial.jpg}\end{center}
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/bridge_4_10.png}\end{center}
+
+\textbf{解析与答案：}
+
+取空气介电常数 \(\epsilon\approx8.854\times10^{-12}\,\mathrm{F/m}\)。面积及初始传感电容：
+
+\[
+S=\frac{\pi D^2}{4}=1.14610\times10^{-3}\,\mathrm{m^2},\qquad C_0=\frac{\epsilon S}{\delta_0}\approx40.59\,\mathrm{pF}.
+\]
+
+令两电容及其串联阻抗为：
+
+\[
+C_1=\frac{\epsilon S}{\delta_0-x},\quad C_2=\frac{\epsilon S}{\delta_0+x},\qquad Z_1=R+\frac{1}{j\omega C_1},\quad Z_2=R+\frac{1}{j\omega C_2}.
+\]
+
+固定两电容相等，参考中点电压为电源的二分之一，故相量输出为：
+
+\[
+\underline U_o=\frac{\underline U_1(Z_2-Z_1)}{2(Z_1+Z_2)}=\frac{\underline U_1x}{2\delta_0(1+j\omega RC_0)}.
+\]
+
+整体符号取决于端子定义。有效值电压灵敏度：
+
+\[
+K_u=\frac{U_1}{2\delta_0\sqrt{1+(\omega RC_0)^2}}.
+\]
+
+本题 \(\omega RC_0\approx5.20\times10^{-4}\)，幅值影响可忽略，于是：
+
+\[
+K_u\approx\boxed{1.20\times10^5\,\mathrm{V/m}=0.120\,\mathrm{V/\mu m}},
+\]
+
+\[
+x=10\,\mu\mathrm m\quad\Longrightarrow\quad U_o\approx\boxed{1.20\,\mathrm V}\quad\text{（有效值）}.
+\]
+
+直接使用有效值电源，无须再乘除 \(\sqrt2\)。固定电容只要相等即可，不必等于传感初值。原照片中图的顶部已裁掉，正文保留现有截图并补画完整连接。
+
+{\color{accent}\textbf{一句话记忆：}差动比值线性；本桥电压灵敏度约 \(U/(2\delta_0)\)。}
+
+\subsection*{4-11　串层介质电容}
+
+\addcontentsline{toc}{subsection}{4-11 串层介质电容}
+
+{\small 原题定位：458 / p.29}
+
+\textbf{题目：}
+
+圆盘电极 \(D=50\,\mathrm{mm}\)，间距 \(d_0=0.2\,\mathrm{mm}\)；加入厚 \(t=0.1\,\mathrm{mm}\)、\(\epsilon_r=7\) 的云母片，空气相对介电常数为 1。求无／有云母时的电容，以及极距变化 \(\Delta d=0.025\,\mathrm{mm}\) 时的相对电容变化。
+
+\textbf{解析与答案：}
+
+电场依次穿过空气层与云母层，相当于电容串联。先算面积：
+
+\[
+S=\frac{\pi(0.05)^2}{4}=1.963495\times10^{-3}\,\mathrm{m^2}.
+\]
+
+无云母时：
+
+\[
+C_1=\frac{\epsilon_0S}{d_0}\approx\boxed{86.93\,\mathrm{pF}}.
+\]
+
+有云母时，电气等效间距为：
+
+\[
+d_e=(d_0-t)+\frac{t}{\epsilon_r}=0.1+\frac{0.1}{7}=0.1142857\,\mathrm{mm},
+\]
+
+\[
+C_2=\frac{\epsilon_0S}{d_e}\approx\boxed{152.12\,\mathrm{pF}}.
+\]
+
+若 \(\Delta d=+0.025\,\mathrm{mm}\) 表示极距增大，云母厚度不变，则精确相对变化：
+
+\[
+\frac{\Delta C_1}{C_1}=-\frac{\Delta d}{d_0+\Delta d}=\boxed{-11.111\%},
+\]
+
+\[
+\frac{\Delta C_2}{C_2}=-\frac{\Delta d}{d_e+\Delta d}=\boxed{-17.949\%}.
+\]
+
+若表示极距减小相同数值，则两项为 \(+14.286\%\) 与 \(+28.000\%\)。原题未指明变化方向，答案需说明约定。
+
+小变化近似为 \(\Delta C/C\approx-\Delta d/d_{\mathrm{有效}}\)，增大时约为 \(-12.5\%\) 与 \(-21.875\%\)；本题变化不够小，优先给精确值。题目空气介电常数“1”指相对值，算绝对电容仍需乘 \(\epsilon_0=8.854\times10^{-12}\,\mathrm{F/m}\)。
+
+{\color{accent}\textbf{一句话记忆：}沿电场叠层，电气厚度为 \(d_{\mathrm{空气}}+t/\epsilon_r\)。}
+
+\subsection*{4-14　同轴圆筒液位计}
+
+\addcontentsline{toc}{subsection}{4-14 同轴圆筒液位计}
+
+{\small 原题定位：458 / p.29}
+
+\textbf{题目：}
+
+图 4-16 罐内径 \(D=4.2\,\mathrm m\)，中心柱电极直径 \(d=3\,\mathrm{mm}\)，液位量程 \(H=20\,\mathrm m\)，气体 \(\epsilon_1=13.27\times10^{-12}\,\mathrm{F/m}\)，液体 \(\epsilon_2=39.82\times10^{-12}\,\mathrm{F/m}\)。求零点迁移电容和量程电容。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_4_16.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+中心电极与罐壁组成同轴电容，气液两段沿高度并联。液高为 \(h\) 时：
+
+\[
+C(h)=\frac{2\pi\,[\epsilon_1(H-h)+\epsilon_2h]}{\ln(D/d)},\qquad \frac Dd=\frac{4.2}{0.003}=1400.
+\]
+
+空罐电容，即应扣除／迁移的零点电容：
+
+\[
+C(0)=\frac{2\pi\epsilon_1H}{\ln1400}=\boxed{230.19\,\mathrm{pF}}.
+\]
+
+满罐总电容：
+
+\[
+C(H)=\frac{2\pi\epsilon_2H}{\ln1400}=\boxed{690.75\,\mathrm{pF}}.
+\]
+
+扣零后的量程电容跨度：
+
+\[
+\Delta C_{\mathrm{FS}}=C(H)-C(0)=\frac{2\pi(\epsilon_2-\epsilon_1)H}{\ln1400}=\boxed{460.56\,\mathrm{pF}}.
+\]
+
+“量程电容”可能指满罐总值或扣零后的跨度，答题两者都列出。液位灵敏度为 \(\Delta C_{\mathrm{FS}}/H\approx23.03\,\mathrm{pF/m}\)。
+
+{\color{accent}\textbf{一句话记忆：}气液分段并联；空罐不为零，跨度要减空罐值。}
+
+\subsection*{4-15　球平面差压变送器的线性}
+
+\addcontentsline{toc}{subsection}{4-15 球平面差压变送器的线性}
+
+{\small 原题定位：458–459 / pp.29–30}
+
+\textbf{题目：}
+
+图 4-17 球平面差压变送器输出 \(I=\dfrac{C_L-C_H}{C_L+C_H}I_c\)，其中 \(I_c\) 为恒流源。膜片挠度 \(y=K_w(p_H-p_L)\)。证明输出电流与差压 \(\Delta p=p_H-p_L\) 成正比。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_4_17.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+球面固定电极与膜片匹配，在教材等效间隙模型下，将两侧有效间隙写成 \(d_0-y\)、\(d_0+y\)。令 \(A=\epsilon S\)，按压力正方向取：
+
+\[
+C_L=\frac{A}{d_0-y},\qquad C_H=\frac{A}{d_0+y}.
+\]
+
+差与和之比可化简为：
+
+\[
+\frac{C_L-C_H}{C_L+C_H}=\frac{\dfrac1{d_0-y}-\dfrac1{d_0+y}}{\dfrac1{d_0-y}+\dfrac1{d_0+y}}=\frac y{d_0}.
+\]
+
+代入膜片挠度和电流表达式：
+
+\[
+y=K_w\Delta p,\qquad I=\frac{C_L-C_H}{C_L+C_H}I_c=\boxed{\frac{I_cK_w}{d_0}\Delta p}.
+\]
+
+所以电流与差压成正比，灵敏度为 \(K_I=I_cK_w/d_0\)。交换高低压或输出端定义会改变整体符号。
+
+关键在于差和比值消去了电容的倒数非线性；结论还要求膜片挠度与压力线性，且等效间隙模型成立。
+
+{\color{accent}\textbf{一句话记忆：}差和比值消除倒数非线性，留下 \(y/d_0\)。}
+
+\clearpage
+
+\section{第 5 章　电感式传感器}
+
+\subsection*{5-3　差动变压器零点残余电压}
+
+\addcontentsline{toc}{subsection}{5-3 差动变压器零点残余电压}
+
+{\small 原题定位：460 / p.42}
+
+\textbf{题目：}
+
+说明差动变压器零点残余电压产生的原因，并指出消除残余电压的方法。
+
+\textbf{解析与答案：}
+
+理想零位时，两次级反向串联，感应电压幅值相等、相位相同，差值为零。实际零位仍有小交流输出，称零点残余电压。
+
+原因：线圈匝数、位置与阻抗不对称，铁芯磁路与漏磁不对称，分布电容差异引起相位差，铁磁非线性或励磁失真产生谐波。残压可含基波同相／正交及高次谐波分量。
+
+减小方法：改善绕制与磁路对称性；调整机械／电气零位；稳定低失真正弦激励；用电阻电容网络补偿幅相；采用相敏检波及低通滤波抑制正交和谐波分量。
+
+相敏检波不能自动消除与有效信号同相的全部基波残压，仍需调零。残压会限制零点附近分辨力与方向判别。
+
+{\color{accent}\textbf{一句话记忆：}不对称生基波，磁非线性生谐波；结构、补偿、相敏检波。}
+
+\subsection*{5-5　电涡流传感器与测厚}
+
+\addcontentsline{toc}{subsection}{5-5 电涡流传感器与测厚}
+
+{\small 原题定位：460 / p.42}
+
+\textbf{题目：}
+
+电涡流式传感器有何特点？画出应用于测板材厚度的原理框图。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/block_5_5.png}\end{center}
+
+\textbf{解析与答案：}
+
+交流线圈产生交变磁场，在金属中激发涡流；反磁场改变线圈等效电感、损耗和阻抗。阻抗取决于间隙、材料电导率、磁导率、厚度与频率。
+
+特点：非接触、响应快、频带宽，适合位移、振动、转速测量，耐油污；直接对象须导电，材料、形状和温度影响标定，量程通常较小且存在非线性。
+
+双探头测厚法：两探头相向，端面固定总间距为 \(G\)，两侧间隙为 \(x_1,x_2\)，板厚：
+
+\[
+\boxed{t=G-x_1-x_2}.
+\]
+
+板整体上下窜动时两间隙一增一减，求和抵消位置扰动。框图见补图。
+
+直接厚度效应法：固定探头间隙，利用金属厚度改变涡流阻抗，经激励、检测／检波、线性化标定后显示。要求厚度处在敏感范围，且材料和间隙受控。非导电涂层可在导电基底上按间隙测量，但不能把它与任意厚金属板的单侧直接测厚混同。
+
+{\color{accent}\textbf{一句话记忆：}双探头板厚：\(t=G-x_1-x_2\)。}
+
+\subsection*{5-7　差动电感桥最佳匹配}
+
+\addcontentsline{toc}{subsection}{5-7 差动电感桥最佳匹配}
+
+{\small 原题定位：460–461 / pp.42–43}
+
+\textbf{题目：}
+
+图 5-13 差动螺管式传感器，\(L_1=L_2=100\,\mathrm{mH}\)，铜阻忽略，电源 \(U=6\,\mathrm V\)、\(f=400\,\mathrm{Hz}\)。按电压灵敏度最大求最佳匹配电阻、画四臂交流桥，并求两线圈阻抗分别变化 \(\Delta Z=\pm20\,\Omega\) 时的差动输出。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_5_13.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+初始感抗：
+
+\[
+X_0=\omega L_0=2\pi\times400\times0.1=251.327\,\Omega.
+\]
+
+按原图接桥：左上、左下为两传感电感，右上、右下为相等的外接匹配电阻 \(R\)，左右供电、上下输出。原图将铜阻标作 \(R_1,R_2\)、外接电阻标作 \(R_3,R_4\)，与题干命名不一致；本题求的是外接匹配电阻。
+
+两感抗分别为 \(X_1=X_0+\Delta X\)、\(X_2=X_0-\Delta X\)，输出可写：
+
+\[
+\underline U_{\mathrm{sc}}=UR\left(\frac1{R+jX_1}-\frac1{R+jX_2}\right).
+\]
+
+小信号幅值：
+
+\[
+|U_{\mathrm{sc}}|\approx\frac{2UR|\Delta X|}{R^2+X_0^2}.
+\]
+
+对 \(R/(R^2+X_0^2)\) 求极大值得 \(R=X_0\)，所以：
+
+\[
+\boxed{R_3=R_4\approx251.3\,\Omega}.
+\]
+
+当两个感抗各变化 \(\pm20\,\Omega\) 时：
+
+\[
+|U_{\mathrm{sc}}|\approx\frac{U|\Delta X|}{X_0}=\frac{6\times20}{251.327}=\boxed{0.4775\,\mathrm V}.
+\]
+
+精确式为 \(2UR|\Delta X|/|(R+jX_0)^2+\Delta X^2|\)，得约 \(0.47746\,\mathrm V\)。不要把差动变化再重复乘二，上式已计入两臂。
+
+{\color{accent}\textbf{一句话记忆：}最佳匹配 \(R=\omega L_0\)；输出约 \(U\Delta X/X_0\)。}
+
+\subsection*{5-9　电感二极管相敏检波及波形}
+
+\addcontentsline{toc}{subsection}{5-9 电感二极管相敏检波及波形}
+
+{\small 原题定位：461 / p.43}
+
+\textbf{题目：}
+
+图 5-15 中 \(L_1,L_2\) 为差动电感，四只二极管理想，\(C_1\) 为容抗很小的滤波电容，\(R_1=R_2=R\)，输出为 \(e_{CD}\)，\(U_p\) 为正弦源。分析铁芯上、下移时输出极性，并画 \(i_{R_1},i_{R_2},e_{CD}\) 波形。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_5_15.jpg}\end{center}
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/wave_5_9.png}\end{center}
+
+\textbf{解析与答案：}
+
+规定 \(e_{CD}=V_C-V_D\)；\(i_{R_1}\) 正向为 C\(\to\)F，\(i_{R_2}\) 为 D\(\to\)F；输入 \(u_E=U_p\sin\omega t\)，相对接地点 F。上、下电感分别为 \(L_1,L_2\)。
+
+正半周：D2、D4 导通，上支路 E\(\to\)L1\(\to\)A\(\to\)D2\(\to\)D\(\to\)R2\(\to\)F；下支路 E\(\to\)L2\(\to\)B\(\to\)D4\(\to\)C\(\to\)R1\(\to\)F。
+
+负半周：D1、D3 导通，电流分别经 F\(\to\)R1\(\to\)C\(\to\)D1\(\to\)A\(\to\)L1\(\to\)E，以及 F\(\to\)R2\(\to\)D\(\to\)D3\(\to\)B\(\to\)L2\(\to\)E。两半周的电阻与电感对应关系互换，实现同步换向。
+
+铁芯上移，\(L_1\) 增大、\(L_2\) 减小。用于判相的半周幅值关系为：
+
+\[
+\begin{cases}i_{R_1}>i_{R_2}>0,&\text{正半周},\\ i_{R_2}<i_{R_1}<0,&\text{负半周}.\end{cases}
+\]
+
+两半周对 \(V_C-V_D\) 的贡献均为正，滤波后得到正直流；下移时关系相反，得到负直流。居中 \(L_1=L_2\) 时差动输出为零。
+
+波形记法：上移时，R1 电流“正半波大、负半波小”，R2 电流“正半波小、负半波大”；下移互换。补图只示意判相包络，未按具体参数求相位及开关暂态。因 C1 容抗很小，实际输出应画为带小纹波的正／负直流线，而不是仅画未滤波全波脉动。
+
+{\color{accent}\textbf{一句话记忆：}上移 \(L_1\) 增大，正半周 R1 大、负半周 R2 负得大，C-D 为正。}
+
+\subsection*{5-10　电涡流测振读图}
+
+\addcontentsline{toc}{subsection}{5-10 电涡流测振读图}
+
+{\small 原题定位：462 / p.44}
+
+\textbf{题目：}
+
+图 5-16 电涡流测振仪灵敏度 \(20\,\mathrm{mV/mm}\)，最大线性范围 \(5\,\mathrm{mm}\)。据安装与振动波形，求最佳安装距离 \(L\)、单边最大振幅 \(A\)、基频 \(f\)。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_5_16.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+（1）静态安装在直线工作区中点，使正负振动余量相等。若题意将线性间隙范围视为 \(0\sim5\,\mathrm{mm}\)，则：
+
+\[
+L=\frac{0+5}{2}=\boxed{2.5\,\mathrm{mm}}.
+\]
+
+一般应取实际区间两端的中点；单有区间宽度，不能确定绝对安装间隙。
+
+（2）图中竖标 \(40\,\mathrm{mV}\) 为峰峰值，不是单边峰值：
+
+\[
+x_{\mathrm{pp}}=\frac{U_{\mathrm{pp}}}{K}=\frac{40}{20}=2\,\mathrm{mm},\qquad A=\frac{x_{\mathrm{pp}}}{2}=\boxed{1\,\mathrm{mm}}.
+\]
+
+（3）水平标 \(40\,\mathrm{ms}\) 从第一主峰到第三主峰，包含两个周期：
+
+\[
+T=\frac{40}{2}=20\,\mathrm{ms},\qquad f=\frac1T=\boxed{50\,\mathrm{Hz}}.
+\]
+
+细小波纹是高频成分，不应用它计基波周期。
+
+{\color{accent}\textbf{一句话记忆：}竖标读峰峰值要除 2；第一峰到第三峰是两个周期。}
+
+\clearpage
+
+\section{第 6 章　压电式传感器}
+
+\subsection*{6-1　压电效应与静态测量}
+
+\addcontentsline{toc}{subsection}{6-1 压电效应与静态测量}
+
+{\small 原题定位：463 / p.51}
+
+\textbf{题目：}
+
+何谓压电效应？正压电效应传感器能否测静态信号？为什么？
+
+\textbf{解析与答案：}
+
+正压电效应：某些晶体或极化材料受力变形时发生极化，表面产生电荷，在线性条件下电荷与力成正比：
+
+\[
+Q=dF.
+\]
+
+逆压电效应是施加电场后材料发生机械形变。
+
+实际传感器通常不能测长期静态信号。传感器、电缆和放大器的绝缘电阻有限，电荷会泄漏，恒力下输出随时间衰减直至接近零。
+
+电学等效为高通系统，时间常数 \(\tau=R_{\mathrm{eq}}C_\Sigma\)。变化时间远小于泄漏时间，或频率高于低频限时，可测动态／准静态信号。高绝缘和电荷放大器可延长测量时间，不能永久保持静态输出。
+
+{\color{accent}\textbf{一句话记忆：}压电擅长动态；静力不消失，电荷会泄漏。}
+
+\subsection*{6-3　电压放大与电荷放大}
+
+\addcontentsline{toc}{subsection}{6-3 电压放大与电荷放大}
+
+{\small 原题定位：463 / p.51}
+
+\textbf{题目：}
+
+压电式传感器前置放大器的作用是什么？比较电压式和电荷式前置放大器，说明为什么电压灵敏度与电缆长度有关，而电荷灵敏度与电缆长度无关。
+
+\textbf{解析与答案：}
+
+前置放大器以高输入阻抗接收压电信号，完成阻抗变换和必要增益，向后级提供低阻抗信号，减小传输损失及干扰。
+
+电压式：电荷分配在传感器、电缆和输入电容上。高于低频限时：
+
+\[
+C_\Sigma=C_a+C_c+C_i,\qquad U_i\approx\frac Q{C_\Sigma},\qquad K_u\approx\frac{A K_q}{C_\Sigma}.
+\]
+
+电缆变长使 \(C_c\) 增大，灵敏度降低且低频特性变化；电路相对简单，但需配套电缆标定。
+
+电荷式：高增益运放与反馈电容使输入端近似虚地，电荷进入反馈电容：
+
+\[
+U_o\approx-\frac Q{C_f},\qquad \tau_{\mathrm{低频}}\approx R_fC_f.
+\]
+
+理想电荷到电压增益由 \(C_f\) 决定，对电缆电容不敏感。实际长电缆仍会增加噪声、泄漏和稳定性负担；传感器自身的电荷灵敏度也不由线长决定。
+
+{\color{accent}\textbf{一句话记忆：}电压式 \(Q/C_\Sigma\)；电荷式 \(-Q/C_f\)。}
+
+\subsection*{6-7　压电测量系统低频限}
+
+\addcontentsline{toc}{subsection}{6-7 压电测量系统低频限}
+
+{\small 原题定位：464 / p.52}
+
+\textbf{题目：}
+
+晶体电容 \(C_a=1000\,\mathrm{pF}\)，\(K_q=2.5\,\mathrm{C/cm}\)（照原题），电缆 \(C_c=3000\,\mathrm{pF}\)，示波器输入电阻 \(R_i=1\,\mathrm{M\Omega}\)、电容 \(C_i=50\,\mathrm{pF}\)。求晶体及系统电压灵敏度、幅值误差 5\% 的最低频率，以及 \(10\,\mathrm{Hz}\)、误差 5\% 所需并联电容。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/orig_6_7.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+照片中 \(K_q\) 印作 \(2.5\,\mathrm{C/cm}\)，未见皮库仑前缀或倍率。以下按字面计算；若应为 \(2.5\,\mathrm{pC/cm}\)，前两项整体乘 \(10^{-12}\)，后两项不变，附原题截图供核对。
+
+（1）晶体本身电压灵敏度：
+
+\[
+K_{u0}=\frac{K_q}{C_a}=\frac{2.5}{1000\times10^{-12}}=\boxed{2.50\times10^9\,\mathrm{V/cm}}.
+\]
+
+（2）系统总电容及平台灵敏度：
+
+\[
+C_\Sigma=1000+3000+50=4050\,\mathrm{pF}=4.05\,\mathrm{nF},
+\]
+
+\[
+K_u=\frac{K_q}{C_\Sigma}=\boxed{6.17284\times10^8\,\mathrm{V/cm}}.
+\]
+
+若电荷灵敏度单位实为皮库仑每厘米，两项分别为 \(0.00250\,\mathrm{V/cm}\) 与 \(0.000617284\,\mathrm{V/cm}\)。
+
+（3）忽略晶体和电缆泄漏，\(R_{\mathrm{eq}}\approx R_i\)，故 \(\tau=R_iC_\Sigma=0.00405\,\mathrm s\)。允许幅值损失 5\%：
+
+\[
+M=\frac{\omega\tau}{\sqrt{1+(\omega\tau)^2}}\ge0.95\quad\Longrightarrow\quad \omega\tau\ge\frac{0.95}{\sqrt{1-0.95^2}}=3.04243.
+\]
+
+\[
+f_{\min}=\frac{3.04243}{2\pi\tau}=\boxed{119.56\,\mathrm{Hz}}.
+\]
+
+不要将 \(-3\,\mathrm{dB}\) 截止频率 \(1/(2\pi\tau)=39.30\,\mathrm{Hz}\) 当作 5\% 误差的最低频率。
+
+（4）频率为 \(10\,\mathrm{Hz}\) 时，所需总电容和新增并联电容为：
+
+\[
+C_{\Sigma,\mathrm{新}}=\frac{3.04243}{2\pi fR_i}=48.4219\,\mathrm{nF},
+\]
+
+\[
+C_{\mathrm{并}}=C_{\Sigma,\mathrm{新}}-C_\Sigma=48.4219-4.05=\boxed{44.3719\,\mathrm{nF}\approx0.0444\,\mu\mathrm F}.
+\]
+
+增加电容会降低电压灵敏度；本题误差相对于增加电容后的高频平台定义。若还要求保留原灵敏度，则不能只靠并联电容满足。
+
+{\color{accent}\textbf{一句话记忆：}高通 5\% 需 \(\omega RC\ge3.042\)；新增电容等于目标总电容减原值。}
+
+\subsection*{6-8　压电加速度计最高响应频率}
+
+\addcontentsline{toc}{subsection}{6-8 压电加速度计最高响应频率}
+
+{\small 原题定位：464 / p.52}
+
+\textbf{题目：}
+
+压电加速度传感器 \(\zeta=0.1\)，无阻尼固有频率 \(f_0=32\,\mathrm{kHz}\)，要求幅值误差不超过 5\%，求最高响应频率。
+
+\textbf{解析与答案：}
+
+归一化二阶机械幅值响应为：
+
+\[
+M(r)=\frac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad r=\frac f{f_0}.
+\]
+
+阻尼比为 0.1 时，低频向共振方向的幅值先增大，连续工作带的上限由 \(M=1.05\) 决定：
+
+\[
+ (1-r^2)^2+0.04r^2=\frac1{1.05^2}.
+\]
+
+令 \(z=r^2\)，得到：
+
+\[
+z^2-1.96z+1-\frac1{1.05^2}=0.
+\]
+
+取靠近零的小根，\(z\approx0.0486411\)，\(r\approx0.220547\)，故：
+
+\[
+f_{\max}=rf_0=0.220547\times32\,\mathrm{kHz}=\boxed{7.058\,\mathrm{kHz}\approx7.06\,\mathrm{kHz}}.
+\]
+
+取低频向上第一次越过误差限的位置，不能取共振后重新进入误差带的远端频率。本题讨论机械高频限；电学低频限另由 RC 决定。
+
+{\color{accent}\textbf{一句话记忆：}二阶低阻尼：找低频向上第一次越过 1.05 的点。}
+
+\clearpage
+
+\section{第 8 章　热电式传感器}
+
+\subsection*{8-1　热电偶测温原理与组成}
+
+\addcontentsline{toc}{subsection}{8-1 热电偶测温原理与组成}
+
+{\small 原题定位：465 / p.61}
+
+\textbf{题目：}
+
+热电偶测温原理是什么？热电偶测温计由哪几部分组成？
+
+\textbf{解析与答案：}
+
+两种不同导体 A、B 组成回路，两个接点温度不同，就产生热电势。对确定且均匀的材料组合，参考端温度已知时，可以通过电势查分度表求工作端温度：
+
+\[
+E_{AB}(t,t_0)=E_{AB}(t,0)-E_{AB}(t_0,0)=\int_{t_0}^{t}[S_A(T)-S_B(T)]\,\mathrm dT.
+\]
+
+测温系统包括：热电偶及绝缘保护结构，补偿／延长导线，参考端和冷端补偿装置，测量／显示仪表。工业系统也可加入变送器。
+
+热电偶测温差对应的电势，显示绝对温度依赖正确的冷端处理和分度关系。
+
+{\color{accent}\textbf{一句话记忆：}材料定分度，冷端定基准，毫伏查温度。}
+
+\subsection*{8-2　热电效应、热电势及必要条件}
+
+\addcontentsline{toc}{subsection}{8-2 热电效应、热电势及必要条件}
+
+{\small 原题定位：465 / p.61}
+
+\textbf{题目：}
+
+什么叫热电效应？热电势由哪几部分组成？热电偶产生热电势的必要条件是什么？
+
+\textbf{解析与答案：}
+
+热电效应：不同导体组成回路，接点有温差时出现热电势，闭合后可产生电流；测温通常利用塞贝克效应。
+
+教材常将总电势解释为接点处接触电势与各导体沿温度梯度产生的温差电势的代数合成。按一种方向约定：
+
+\[
+E_{AB}(t,t_0)=e_{AB}(t)-e_{AB}(t_0)+e_A(t,t_0)-e_B(t,t_0).
+\]
+
+产生热电势需热电极的热电特性不同，且两接点温度不同。对均匀热电极，同材质回路即使存在温差也不产生净热电势；两接点同温时净热电势也为零。
+
+{\color{accent}\textbf{一句话记忆：}异质、异温；热电势是整个回路电势的代数和。}
+
+\subsection*{8-3　冷端补偿}
+
+\addcontentsline{toc}{subsection}{8-3 冷端补偿}
+
+{\small 原题定位：465 / p.61}
+
+\textbf{题目：}
+
+热电偶测温时为什么要进行冷端温度补偿？冷端温度补偿方法有哪几种？
+
+\textbf{解析与答案：}
+
+分度表通常以参考端为 0 ℃，实际冷端温度往往不为零。测得电势不能直接按零冷端表查温度，应加回冷端电势：
+
+\[
+\boxed{E(t,0)=E_{\mathrm{测}}+E(t_0,0)}.
+\]
+
+常见方法：冰点恒温法；恒温槽／恒温器法；测冷端温度后查表计算修正；补偿电桥法；热敏元件或集成传感器的电子／数字补偿。
+
+补偿导线主要把参考端延伸到便于补偿的位置，不等于已经完成冷端补偿。导线必须与分度号匹配、极性正确，连接处等温并在规定温区内使用。
+
+{\color{accent}\textbf{一句话记忆：}电势域相加：\(E(t,0)=E_{\mathrm{测}}+E(t_0,0)\)。}
+
+\subsection*{8-7　二线制与三线制热电阻桥}
+
+\addcontentsline{toc}{subsection}{8-7 二线制与三线制热电阻桥}
+
+{\small 原题定位：465 / p.61}
+
+\textbf{题目：}
+
+图 8-4 两种测温桥路有何区别和特点？\(R_t\) 为测温电阻，\(R_L\) 为引线电阻，\(R\) 为固定桥臂，\(E\) 为电源，\(U\) 为输出。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_8_4.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+（a）二线制：两根引线电阻都串入测温臂，实际测得 \(R_t+2R_L\)，引线温度变化也被当成被测温度变化。适合引线短、精度要求较低的场合。
+
+若其余三臂均为 \(R\)，两输出点分别为：
+
+\[
+V_{\mathrm{左}}=E\frac{R_t+2R_L}{R+R_t+2R_L},\qquad V_{\mathrm{右}}=\frac E2.
+\]
+
+因此平衡条件为：
+
+\[
+R_t+2R_L=R.
+\]
+
+（b）三线制：两根载流引线分到相邻桥臂，第三根接公共供电回路。两载流引线相等且两支路匹配时，平衡条件为：
+
+\[
+\frac{R_t+R_L}{R}=\frac{R+R_L}{R}\quad\Longrightarrow\quad R_t=R.
+\]
+
+相等引线电阻不再影响平衡点，适合远距离测量。要求引线材料、长度、截面积与温度尽量一致。三线制主要补偿平衡处引线影响，不代表任意失衡或线阻不等时都无误差；四线制配合恒流及电压检测可进一步消除线阻压降。
+
+{\color{accent}\textbf{一句话记忆：}二线把两根线当电阻；三线把相等线阻分到邻臂。}
+
+\subsection*{8-10　热电偶单点反查温度}
+
+\addcontentsline{toc}{subsection}{8-10 热电偶单点反查温度}
+
+{\small 原题定位：465–466 / pp.61–62}
+
+\textbf{题目：}
+
+某热电偶 \(E(600,0)=5.257\,\mathrm{mV}\)，冷端为 \(0\,{}^\circ\mathrm C\)，炉温测得 \(E=5.267\,\mathrm{mV}\)。求炉温 \(t\)。
+
+\textbf{解析与答案：}
+
+电势比 600 ℃ 对应值多：
+
+\[
+\Delta E=5.267-5.257=0.010\,\mathrm{mV}.
+\]
+
+在正常单调分度关系下，温度略高于 600 ℃。对该工作点一阶展开：
+
+\[
+E(t,0)\approx E(600,0)+S_{600}(t-600),
+\]
+
+\[
+\boxed{t\approx600+\frac{0.010}{S_{600}}}\quad({}^\circ\mathrm C),
+\]
+
+其中 \(S_{600}\) 单位为 \(\mathrm{mV}/{}^\circ\mathrm C\)。原题未给分度号、相邻表值或局部灵敏度，不能唯一反查精确温度。
+
+若课堂取铂铑类热电偶此处局部灵敏度约 \(0.010\,\mathrm{mV}/{}^\circ\mathrm C\)，则温度约为 \(601\,{}^\circ\mathrm C\)。若采用全段线性近似：
+
+\[
+t\approx600\times\frac{5.267}{5.257}=601.14\,{}^\circ\mathrm C.
+\]
+
+后一结果不是精确查表值。可答“约 601 ℃，精确值需分度表”，同时注明灵敏度或线性假设。
+
+{\color{accent}\textbf{一句话记忆：}局部温差 \(\Delta t=\Delta E/S\)；单个表点不能精确反查。}
+
+\subsection*{8-14　K 型热电偶冷端换算}
+
+\addcontentsline{toc}{subsection}{8-14 K 型热电偶冷端换算}
+
+{\small 原题定位：466 / p.62}
+
+\textbf{题目：}
+
+K 型镍铬—镍硅热电偶未冷端补偿，仪表显示 \(500\,{}^\circ\mathrm C\)，冷端为 \(60\,{}^\circ\mathrm C\)。求实际温度；热端不变，冷端改为 \(20\,{}^\circ\mathrm C\) 时仪表指示多少？
+
+\textbf{解析与答案：}
+
+未补偿仪表按零冷端分度表把所测电势解释成 500 ℃。采用 ITS-90 K 型表：
+
+\[
+E_K(500,0)=20.644\,\mathrm{mV},\quad E_K(60,0)=2.436\,\mathrm{mV},\quad E_K(20,0)=0.798\,\mathrm{mV}.
+\]
+
+（1）实际温度对应的零冷端电势：
+
+\[
+E_K(t_{\mathrm{实}},0)=20.644+2.436=23.080\,\mathrm{mV}.
+\]
+
+表中 557 ℃ 对应 23.075 mV，558 ℃ 对应 23.117 mV，线性插值得：
+
+\[
+t_{\mathrm{实}}\approx557+\frac{23.080-23.075}{23.117-23.075}=\boxed{557.12\,{}^\circ\mathrm C}.
+\]
+
+（2）热端不变，冷端改为 20 ℃，新测得电势：
+
+\[
+E_{\mathrm{测,新}}=23.080-0.798=22.282\,\mathrm{mV}.
+\]
+
+表中 528 ℃ 对应 22.265 mV，529 ℃ 对应 22.307 mV，所以新指示：
+
+\[
+t_{\mathrm{示,新}}\approx528+\frac{22.282-22.265}{22.307-22.265}=\boxed{528.40\,{}^\circ\mathrm C}.
+\]
+
+按整度表可写 557 ℃ 与 528 ℃。不能直接把 500 加 60，再减 20：应先在电势域加减，再查温度。不同历史分度表可能有小幅差异，参考表见文末。
+
+{\color{accent}\textbf{一句话记忆：}冷端变化先算毫伏，再查温度；禁止直接加减摄氏度。}
+
+\clearpage
+
+\section{第 9 章　光电式传感器}
+
+\subsection*{9-1　三类光电效应}
+
+\addcontentsline{toc}{subsection}{9-1 三类光电效应}
+
+{\small 原题定位：468 / p.66}
+
+\textbf{题目：}
+
+光电效应可分几类？说明其原理，并指出相应的光电器件。
+
+\textbf{解析与答案：}
+
+常用分类为外光电效应、光电导效应、光生伏特效应；后两者属于内光电效应，也可先分为“外／内”两大类。
+
+外光电效应：电子吸收足够能量后逸出材料表面，器件如光电管、光电倍增管。
+
+光电导效应：光照激发半导体内部载流子，使电导率增大、电阻降低，典型器件为光敏电阻。
+
+光生伏特效应：结内建电场分离光生电子与空穴，形成光电流和开路电压，器件如光电池、光电二极管、光电三极管。二极管可用反偏或零偏模式，三极管还利用晶体管作用放大光生电流。
+
+{\color{accent}\textbf{一句话记忆：}外逸电子，光导变阻，光伏生电。}
+
+\subsection*{9-2　光电池开路电压与短路电流}
+
+\addcontentsline{toc}{subsection}{9-2 光电池开路电压与短路电流}
+
+{\small 原题定位：468 / p.66}
+
+\textbf{题目：}
+
+何谓光电池开路电压及短路电流？为什么作为检测元件时要采用短路电流输出形式？
+
+\textbf{解析与答案：}
+
+开路电压 \(V_{\mathrm{oc}}\)：输出端开路、外电流为零时的光生端电压。短路电流 \(I_{\mathrm{sc}}\)：输出端电压近似为零时的光生输出电流。
+
+简化光电池方程为：
+
+\[
+I=I_{\mathrm{ph}}-I_0\left[\exp\left(\frac{qV}{nkT}\right)-1\right].
+\]
+
+短路时 \(V=0\)，所以 \(I_{\mathrm{sc}}\approx I_{\mathrm{ph}}\)，正常范围内近似正比于入射光功率。开路时 \(I=0\)，有：
+
+\[
+V_{\mathrm{oc}}=\frac{nkT}{q}\ln\left(1+\frac{I_{\mathrm{ph}}}{I_0}\right).
+\]
+
+开路电压呈对数关系，且受温度与暗饱和电流影响明显。定量检测通常用低负载电阻或运放虚地跨阻放大器，维持近似短路、读出线性较好的电流，再转成电压。“短路”指检测输入状态，不是没有可测信号。
+
+{\color{accent}\textbf{一句话记忆：}短路电流近似正比光强；开路电压是对数且温敏。}
+
+\subsection*{9-5　光纤组成与导光}
+
+\addcontentsline{toc}{subsection}{9-5 光纤组成与导光}
+
+{\small 原题定位：468 / p.66}
+
+\textbf{题目：}
+
+说明光导纤维的组成，并分析其传光原理。
+
+\textbf{解析与答案：}
+
+光纤由高折射率纤芯 \(n_1\)、低折射率包层 \(n_2\) 和外部保护层组成，需满足 \(n_1>n_2\)。包层形成导光边界，保护纤芯并减少串扰和表面损伤影响。
+
+对阶跃折射率光纤，芯包界面入射角大于临界角时全反射：
+
+\[
+\theta_c=\arcsin\frac{n_2}{n_1}.
+\]
+
+端面相对轴线的接收半角满足：
+
+\[
+\boxed{n_0\sin\theta_{\max}=\sqrt{n_1^2-n_2^2}=\mathrm{NA}}.
+\]
+
+在接收锥内入射的子午线光线可满足导光条件。这是几何光学解释；渐变光纤中光路连续弯曲，严格分析可用波导模式。考试画纤芯、包层和全反射光路。
+
+{\color{accent}\textbf{一句话记忆：}芯高包低，界面全反射；端面入射角要在接收锥内。}
+
+\subsection*{9-8　数值孔径与最大入射角}
+
+\addcontentsline{toc}{subsection}{9-8 数值孔径与最大入射角}
+
+{\small 原题定位：468 / p.66}
+
+\textbf{题目：}
+
+阶跃光纤 \(n_1=1.48\)、\(n_2=1.46\)，求数值孔径；外部为空气 \(n_0=1\)，求最大入射角 \(\theta_{\max}\)。
+
+\textbf{解析与答案：}
+
+数值孔径：
+
+\[
+\begin{aligned}\mathrm{NA}&=\sqrt{n_1^2-n_2^2}=\sqrt{(1.48-1.46)(1.48+1.46)}\\&=\sqrt{0.0588}=\boxed{0.242487\approx0.2425}.\end{aligned}
+\]
+
+空气中 \(n_0=1\)，所以：
+
+\[
+\theta_{\max}=\arcsin\frac{\mathrm{NA}}{n_0}=\arcsin(0.242487)=\boxed{14.033^\circ\approx14.03^\circ}.
+\]
+
+这是相对光纤轴线的最大入射半角；完整接收锥角为 \(2\theta_{\max}\approx28.07^\circ\)。不要与芯包界面相对法线的临界角混淆。
+
+{\color{accent}\textbf{一句话记忆：}数值孔径开平方；空气中半角取 \(\arcsin(\mathrm{NA})\)。}
+
+\subsection*{9-12　Y 型光纤压力计的调制}
+
+\addcontentsline{toc}{subsection}{9-12 Y 型光纤压力计的调制}
+
+{\small 原题定位：467 / p.67}
+
+\textbf{题目：}
+
+图 9-5 为 Y 型光纤压力计。光从一分支入射，经反射薄膜反射后由另一分支到光探测器，探测器输出信号与压力成正比。说明调制原理。
+
+\begin{center}\includegraphics[width=0.82\linewidth,height=65mm,keepaspectratio]{assets/fig_9_5.jpg}\end{center}
+
+\textbf{解析与答案：}
+
+压力使反射薄膜位移或曲率改变，改变它到公共光纤端面的距离及返回光分布，从而改变反射光进入接收分支的耦合效率。
+
+该结构属于反射式、光强调制、非功能型光纤传感器：受压膜片负责敏感，光纤主要传光；Y 型结构完成发射与接收分路。
+
+设位移、接收功率与检测输出为：
+
+\[
+y=K_pp,\qquad P_r=P_{\mathrm{in}}\eta(y),\qquad\Delta U=K_{\mathrm{det}}\Delta P_r.
+\]
+
+在工作点附近线性化：
+
+\[
+\Delta P_r\approx P_{\mathrm{in}}\eta'(y_0)\Delta y=P_{\mathrm{in}}\eta'(y_0)K_p\Delta p,
+\]
+
+\[
+\boxed{\Delta U\approx K_{\mathrm{det}}P_{\mathrm{in}}\eta'(y_0)K_p\Delta p\propto\Delta p}.
+\]
+
+实际需扣除零压背景；正比指选定工作区内的增量关系。主要调制的是耦合效率／光强，不应直接解释为压力必然改变材料本征反射率，也不是图中未设置的干涉相位解调。
+
+{\color{accent}\textbf{一句话记忆：}压力\(\to\)膜片位移\(\to\)回光耦合效率\(\to\)光强\(\to\)电信号。}
+
+\clearpage
+
+\section{第 10 章　磁敏传感器}
+
+\subsection*{10-1　霍尔效应、材料与尺寸}
+
+\addcontentsline{toc}{subsection}{10-1 霍尔效应、材料与尺寸}
+
+{\small 原题定位：469 / p.71}
+
+\textbf{题目：}
+
+何谓霍尔效应？制作霍尔元件应采用什么材料，为什么？如何选定霍尔元件的尺寸？
+
+\textbf{解析与答案：}
+
+通有电流的导体或半导体置于与电流垂直的磁场中，载流子受洛伦兹力偏转，建立横向电场，形成与电流、磁场都垂直的霍尔电压。
+
+平衡时 \(qE_H=qvB\)。薄片理想关系为：
+
+\[
+U_H=R_H\frac{IB}{d}=K_HIB,\qquad R_H\approx\frac1{nq},\quad K_H=\frac{R_H}{d}.
+\]
+
+材料通常选适当低载流子浓度、高迁移率的半导体，如 InSb、InAs、GaAs、Si 等。低浓度有利于大霍尔系数，高迁移率有利于低损耗与实际灵敏度，同时需考虑温漂、稳定性、工艺和成本。
+
+尺寸方面：减小厚度 \(d\) 可提高电流灵敏度；长度、宽度和电极形状需保证电流均匀、避免输出电极明显短路霍尔电场。有限长宽比有几何修正，且受机械强度、允许电流密度、自热与工艺限制，不能无限做薄。
+
+{\color{accent}\textbf{一句话记忆：}\(I\)、\(B\)、\(U_H\) 三者互相垂直；低浓度、高迁移率、薄片。}
+
+\subsection*{10-2　霍尔不等位电势与温补}
+
+\addcontentsline{toc}{subsection}{10-2 霍尔不等位电势与温补}
+
+{\small 原题定位：469 / p.71}
+
+\textbf{题目：}
+
+霍尔片不等位电势如何产生？可采用哪些方法减小？为了减小温度误差，应采用哪些补偿方法？
+
+\textbf{解析与答案：}
+
+不等位电势是零磁场而有控制电流时，霍尔输出端仍存在的电压。原因包括电极位置不对称、厚度或电阻率不均匀、接触与封装应力不对称，使输出电极不等电位。
+
+减小方法：改善片材、电极对称性与封装；调零电阻／补偿网络；交换或旋转电流与测量电极；对磁场正负反转后取：
+
+\[
+U_{H,\mathrm{提取}}=\frac{U(+B)-U(-B)}2.
+\]
+
+上式可消除不随磁场反号的偏置。仅反转控制电流并取差，普通电阻性不等位电势也反号，不能保证分离它与霍尔信号。
+
+温度误差包括 \(K_H(T)\)、电阻和偏置漂移。恒流源稳定控制电流，但不自动补偿霍尔系数温漂；可用热敏电阻／电阻网络调整控制电流或增益，选低温漂材料、恒温、数字温度标定，并控制自热。
+
+{\color{accent}\textbf{一句话记忆：}零磁场输出是偏置；恒流稳定 \(I\)，不自动稳定 \(K_H\)。}
+
+\subsection*{10-3　霍尔压力传感器}
+
+\addcontentsline{toc}{subsection}{10-3 霍尔压力传感器}
+
+{\small 原题定位：469 / p.71}
+
+\textbf{题目：}
+
+霍尔压力传感器是怎样工作的？说明其转换原理。
+
+\textbf{解析与答案：}
+
+压力作用于膜片、膜盒或波纹管，转成位移，带动磁体、磁路部件或霍尔片，使片处磁感应强度变化。控制电流固定时，霍尔电压随磁场变化，经放大标定得到压力。
+
+转换链：压力\(\to\)弹性位移\(\to\)磁场\(\to\)霍尔电压\(\to\)压力显示。
+
+在线性工作点附近：
+
+\[
+\Delta x=K_p\Delta p,\quad \Delta B=K_B\Delta x,\quad\Delta U_H=K_HI\Delta B,
+\]
+
+\[
+\boxed{\frac{\mathrm dU_H}{\mathrm dp}=K_HI\frac{\mathrm dB}{\mathrm dx}\frac{\mathrm dx}{\mathrm dp}=K_HIK_BK_p}.
+\]
+
+线性输出要求弹性元件与磁场梯度在工作区近似线性，或通过标定、电路补偿。霍尔元件直接检测磁场，压力由机械与磁路结构间接转换。
+
+{\color{accent}\textbf{一句话记忆：}压力\(\to\)位移\(\to\)磁场\(\to\)霍尔电压。}
+
+\clearpage
+
+\section*{参考资料}
+
+\href{https://www.tud.ttu.ee/im/Andrei.Dedov/Mootmised/Thermocouple_type_K.pdf}{K 型 ITS-90 热电偶参考表（OMEGA 发布，NIST Monograph 175）}\par
+
+\href{https://assets.omega.com/resources/thermocouple-ref-tables-k-f.pdf}{OMEGA 官方 K 型热电偶参考表入口}\par
+
+\href{https://ansyshelp.ansys.com/public/views/secured/corp/v252/en/ans_cou/Hlp_G_COU3_piezores.html}{ANSYS 压阻分析：半导体压阻及硅三独立系数}\par
+
+\href{https://www.efunda.com/formulae/solid_mechanics/plates/casestudy_list.cfm}{eFunda 经典薄板：周边固支圆板均布载荷入口}\par
+
+\end{document}
