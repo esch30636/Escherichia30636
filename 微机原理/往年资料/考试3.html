@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <link rel="canonical" href="https://blog.csdn.net/jiang5678900/article/details/128259462"> 
+  <meta http-equiv="content-type" content="text/html; charset=utf-8"> 
+  <meta name="renderer" content="webkit"> 
+  <meta name="force-rendering" content="webkit"> 
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta name="report" content="{&quot;pid&quot;: &quot;blog&quot;, &quot;spm&quot;:&quot;1001.2101&quot;}"> 
+  <meta name="referrer" content="always"> 
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+  <link rel="alternate" media="handheld" href="#">  
+  <meta name="applicable-device" content="pc"> 
+  <link href="https://g.csdnimg.cn/static/logo/favicon32.ico" rel="shortcut icon" type="image/x-icon"> 
+  <title>微机原理与接口技术期末复习题_微型计算机原理与接口技术期末考试-CSDN博客</title>  
+  <meta name="keywords" content="微型计算机原理与接口技术期末考试"> 
+  <meta name="csdn-baidu-search" content="{&quot;autorun&quot;:true,&quot;install&quot;:true,&quot;keyword&quot;:&quot;微型计算机原理与接口技术期末考试&quot;}"> 
+  <meta name="description" content="文章浏览阅读3.9k次，点赞7次，收藏61次。本文涵盖8086汇编语言基础知识，包括压缩BCD码表示、指令集使用、存储器设计、中断处理等内容，并通过具体实例讲解了8086 CPU的编程方法。"> 
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/release/blogv2/dist/pc/css/detail_enter-96813d3f7c.min.css">  
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/release/blogv2/dist/pc/themesSkin/skin-sea/skin-sea-d3a08c2048.min.css">    
+  <meta name="toolbar" content="{&quot;type&quot;:&quot;0&quot;,&quot;fixModel&quot;:&quot;1&quot;}">   
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/public/sandalstrap/1.4/css/sandalstrap.min.css"> 
+  <style>
+        .MathJax, .MathJax_Message, .MathJax_Preview{
+            display: none
+        }
+    </style>      
+ 	<style>
+	main div.blog-content-box pre {
+		max-height: 100%;
+		overflow-y: hidden;
+	}
+	</style>
+ </head>  
+ <body class="nodata  " style=""> 
+  <div id="toolbarBox" style="min-height: 48px;"></div>    
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/pc/css/blog_code-01256533b5.min.css"> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/chart-3456820cac.css"> 
+  <link rel="stylesheet" href="https://g.csdnimg.cn/lib/swiper/6.0.4/css/swiper.css">   
+  <div class="main_father clearfix d-flex justify-content-center mainfather-concision" style="height:100%;"> 
+   <div class="container clearfix container-concision" id="mainBox">  
+    <main>  
+     <div class="blog-content-box"> 
+      <div class="article-header-box"> 
+       <div class="article-header"> 
+        <div class="article-title-box"> 
+         <h1 class="title-article" id="articleContentId">微机原理与接口技术期末复习题</h1> 
+        </div>  
+       </div> 
+      </div> 
+      <div id="blogHuaweiyunAdvert" class=""></div> 
+      <div id="blogColumnPayAdvert" class=""> 
+       <div class="column-group"> 
+        <div class="column-group-item column-group0 column-group-item-one"> 
+         <div class="item-l"> 
+          <a class="item-target" href="https://blog.csdn.net/jiang5678900/category_12138224.html" target="_blank" title="微机原理" data-report-view="{&quot;spm&quot;:&quot;1001.2101.3001.6332&quot;}" data-report-click="{&quot;spm&quot;:&quot;1001.2101.3001.6332&quot;}"> <img class="item-target" src="https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_224,w_224" alt=""> <span class="title item-target"> <span> <span class="tit">微机原理</span> <span class="dec">专栏收录该内容</span> </span> </span> </a> 
+         </div> 
+         <div class="item-m"> 
+          <span>1 篇文章</span> 
+         </div> 
+         <div class="item-r"> 
+          <a class="item-target article-column-bt articleColumnFreeBt" data-id="12138224">订阅专栏</a> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="ai-abstract-box"> 
+       <div class="ai-abstract"> 
+        <div class="abstract-content"> 
+         <img class="lock-img" src="https://i-operation.csdnimg.cn/images/a7311a21245d4888a669ca3155f1f4e5.png" alt="">本文涵盖8086汇编语言基础知识，包括压缩BCD码表示、指令集使用、存储器设计、中断处理等内容，并通过具体实例讲解了8086 CPU的编程方法。 
+        </div> 
+       </div> 
+      </div> 
+      <article class="baidu_pl"> 
+       <div id="article_content" class="article_content clearfix"> 
+        <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/kdoc_html_views-1a98987dfd.css"> 
+        <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/ck_htmledit_views-10bf609291.css"> 
+        <div id="content_views" class="htmledit_views atom-one-dark"> 
+         <p style="margin-left:.0001pt;text-align:justify;">一、单项选择<span style="color:#000000;">题</span>（10小题，每小题2分，共20分）</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">1、某数在计算机中用压缩BCD码表示为10010011，其真值为（ &nbsp;）。 &nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;10010011B B.&nbsp;93H <span style="background-color:#ffff00;">C.93</span> D.&nbsp;147</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">2、8086/8088CPU最大和最小工作方式的主要差别是（ &nbsp;）。 &nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;数据总线的位数不同 B.&nbsp;地址总线的位数不同</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">C.&nbsp;I/O端口数的不同</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">D.</span>&nbsp;<span style="background-color:#ffff00;">单处理器与多处理器的不同</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">3、下列各条指令的源操作数均采用立即寻址方式，其中错误的是（ &nbsp;）。 &nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;MOV&nbsp;&nbsp;&nbsp;&nbsp; AX,1234 B.&nbsp;MOV&nbsp;&nbsp;&nbsp;&nbsp; AX,1234H</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">C.</span>&nbsp;<span style="background-color:#ffff00;">MOV&nbsp;&nbsp;&nbsp;&nbsp; AL,1234H</span> D.&nbsp;MOV&nbsp;&nbsp;&nbsp;&nbsp; AL,12H</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">4、下列指令中能改变AX中的内容的是（ &nbsp;）。 &nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">A.</span>&nbsp;<span style="background-color:#ffff00;">AND&nbsp;&nbsp;&nbsp;&nbsp; AX,0</span> B.&nbsp;<span style="background-color:#ffffff;"><span style="color:#000000;">XOR&nbsp;&nbsp;&nbsp;&nbsp; AX,0</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">C.&nbsp;OR &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AX,0 D.&nbsp;TEST&nbsp;&nbsp;&nbsp;&nbsp; AX,0</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">5、（ &nbsp;）的程序，程序员书写指令的顺序和CPU执行程序的顺序一致。 &nbsp;&nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">A.</span>&nbsp;<span style="background-color:#ffff00;">顺序结构</span> B.&nbsp;分支结构</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">C.&nbsp;循环结构 D.&nbsp;子程序结构</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">6、DOS功能调用中，从键盘读取一个字符并回显的是（ &nbsp;）。 &nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">A.</span>&nbsp;<span style="background-color:#ffff00;">01H</span> B.&nbsp;02H C.09H D.&nbsp;0AH</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">7、由Intel2114（1K×4bit）组成64K×8bit的存储器，需要此种芯片（ &nbsp;）片。 &nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;16 B.&nbsp;32 C.64 <span style="background-color:#ffff00;">D.</span>&nbsp;<span style="background-color:#ffff00;">128</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">8、中断源的中断请求信号被CPU拒绝响应，被称作（ &nbsp;）。 &nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;中断请求 B.&nbsp;中断响应</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">C.</span>&nbsp;<span style="background-color:#ffff00;">中断屏蔽</span> D.&nbsp;中断服务</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">9、以下对软件定时描述正确的是（ &nbsp;）。 &nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;只需要选用合适的指令和循环次数就很容易实现，具有很好的通用性和灵活性</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">B.&nbsp;占用CPU的时间，降低了CPU的利用率</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">C.&nbsp;适合于定时时间值不大，重复次数有限的场合</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">D.</span>&nbsp;<span style="background-color:#ffff00;">以上都对</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">10、某系统采用Intel8255A作为并行I/O接口，初始化时CPU所访问的端口地址为0CBH，则A端口的地址应为（ &nbsp;）。 &nbsp;&nbsp;</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">A.&nbsp;0CBH B.&nbsp;0CAH C.&nbsp;0C9H <span style="background-color:#ffff00;">D.</span>&nbsp;<span style="background-color:#ffff00;">0C8H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">二、<span style="color:#000000;">设计题</span>（3小题，第11小题4分，第12小题8分，第13小题8分，共20分）</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">试使用62512(64K×8位)的存储器芯片，在8086系统（最小工作模式）中设计128KB的RAM存储器系统，地址从0000：0000H。已知74LS138译码器的逻辑电路如图1所示。</p> 
+         <p style="margin-left:.0001pt;text-align:center;"></p> 
+         <p style="margin-left:.0001pt;text-align:center;">图1 74LS138译码器的逻辑图</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">11、需要存储器芯片几片？芯片之间的扩充关系是哪种？</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">需要存储器芯片2片，芯片之间是位扩充的关系。</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">12、计算存储系统的地址范围，并指出8086CPU的地址线哪些用于片内寻址，哪些用于片选？</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">存储系统的地址范围为：00000H-1FFFFH，8086CPU的地址线A16-A1用于片内寻址，A19-A17用于片选。</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">13、使用74LS138译码器作为片选译码电路，画出74LS138译码器的设计电路。</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">A19-C &nbsp;A18-B &nbsp;A17-A &nbsp;M/</span><u><span style="background-color:#ffff00;"><u>IO</u></span></u><span style="background-color:#ffff00;">-G &nbsp;</span><u><span style="background-color:#ffff00;"><u>G2A</u></span></u><span style="background-color:#ffff00;">,</span><u><span style="background-color:#ffff00;"><u>G2B</u></span></u><span style="background-color:#ffff00;">-地,</span><u><span style="background-color:#ffff00;"><u>Y0</u></span></u><span style="background-color:#ffff00;">连存储系统的片选信号（此处画图简略，可根据描述画图）</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">三、编程题（2小题，第14小题5分，第15小题10分，共15分）</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">编写程序，完成如下分段函数的计算（X为单字节带符号数据）：</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">14、绘制程序流程图。</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">15、编写完整的汇编源程序。</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">DATA &nbsp;&nbsp;&nbsp;SEGMENT</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;;定义变量</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">X &nbsp;DB &nbsp;-15</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">S &nbsp;DW 0</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">DATA &nbsp;&nbsp;&nbsp;ENDS</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">STACK &nbsp;&nbsp;SEGMENT STACK</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;DB 100 DUP(0)</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">STACK &nbsp;&nbsp;ENDS</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">CODE &nbsp;&nbsp;&nbsp;SEGMENT</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;ASSUME CS:CODE,DS:DATA,SS:STACK</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">START: &nbsp;MOV AX,DATA</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MOV DS,AX</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;实现相应功能</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">AL,X</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">CMP</span> <span style="background-color:#ffff00;">AL,0</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JL</span> <span style="background-color:#ffff00;">L1</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">CMP </span> <span style="background-color:#ffff00;">AL,10</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JG</span> <span style="background-color:#ffff00;">L2</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">BL,3</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JMP</span> <span style="background-color:#ffff00;">NEXT</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">L1:</span> <span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">BL,2</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JMP</span> <span style="background-color:#ffff00;">NEXT</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">L2:</span> <span style="background-color:#ffff00;">MOV</span> <span style="background-color:#ffff00;">BL,4</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">NEXT:</span> <span style="background-color:#ffff00;">IMUL</span> <span style="background-color:#ffff00;">BL</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV</span> <span style="background-color:#ffff00;">S,AX</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MOV AH,4CH</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INT 21H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">CODE &nbsp;&nbsp;&nbsp;ENDS</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END START</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">四、接口初始化编程题（2小题，第16小题5分，第17小题10分，共15分）</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">16、已知8253计数器0～2和控制端口地址依次为200H～203H。使计数器2输出频率为1KHZ的方波信号，假设输入CLK2端的信号频率为1MHZ，8253的控制字如图2所示，在设置控制字时可0可1位一律取0。8253计数器2应该工作在方式几？计数初值为什么？并按要求编写初始化程序。</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"></p> 
+         <p style="margin-left:.0001pt;text-align:center;">图2&nbsp;8253的控制字</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">8253计数器2应该工作在方式3</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">8253计数器2的初值=</span> <span style="background-color:#ffff00;">1M/1K=1000</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">初始化程序：</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV</span> <span style="background-color:#ffff00;">AL,10100111B</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV</span> <span style="background-color:#ffff00;">DX,203H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">OUT</span> <span style="background-color:#ffff00;">DX,AL</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">AL,10H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV</span> <span style="background-color:#ffff00;">DX,202H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">OUT</span> <span style="background-color:#ffff00;">DX,AL</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">(注：解题方法不唯一)</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">17、<span style="color:#000000;">已知8259A初始化时设置ICW2的值为08H，有一中断源从IR1引入，中断服务程序的首地址为INT_IR1，请写出为该中断源设置中断向量的程序段。</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">该中断源的中断类型号为：08H+1=09H</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">PUSH</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">DS</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">MOV</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">AX,SEG INT_IR1</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">MOV</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">DS,AX</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">MOV</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">DX,OFFSET INT_IR1</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">MOV</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">AL,09H</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">MOV</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">AH,25H</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">INT</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">21H</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;"><span style="color:#000000;">POP</span></span> <span style="background-color:#ffff00;"><span style="color:#000000;">DS</span></span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">(注：解题方法不唯一)</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">五、接口芯片应用题（4小题，第18小题4分，第19小题3分，第20小题3分，第21小题10分，共20分）</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">8086系统（最小工作模式）中，硬件电路如图3所示。编程实现：循环检测开关K0和K1，当K0闭合时，数码管显示0。</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"></p> 
+         <p style="margin-left:.0001pt;text-align:center;">图3 硬件电路图</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">18、8255A各端口的地址分别什么？</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">8255A数据总线和8086CPU数据总线的低8位相连，所以端口地址全偶，所以取端口A地址200H，端口B地址202H，端口C地址204H，控制端口地址206H。</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">19、8255A的控制字值为多少？（8255控制字的格式如图4所示，在设置控制字时可0可1位一律取0）</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">因为A端口连接开关，所以端口A工作在方式0作为输入口；因为B端口连接数码管，所以端口B工作在方式0作为输出口。因此，8255A的控制字值为：10010000B/90H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"></p> 
+         <p style="margin-left:.0001pt;text-align:center;">图4 8255A方式选择控制字</p> 
+         <p style="margin-left:.0001pt;text-align:justify;">20、数码管显示0时对应的字形码值为什么？</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">因为数码管共阴极，所以显示0的字形码为：3FH</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">PB7</span> <span style="background-color:#ffff00;">PB6</span> <span style="background-color:#ffff00;">PB5</span> <span style="background-color:#ffff00;">PB4</span> <span style="background-color:#ffff00;">PB3</span> <span style="background-color:#ffff00;">PB2</span> <span style="background-color:#ffff00;">PB1</span> <span style="background-color:#ffff00;">PB0</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">h</span> <span style="background-color:#ffff00;">g</span> <span style="background-color:#ffff00;">f</span> <span style="background-color:#ffff00;">e</span> <span style="background-color:#ffff00;">d</span> <span style="background-color:#ffff00;">c</span> <span style="background-color:#ffff00;">b</span> <span style="background-color:#ffff00;">a</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">0</span> <span style="background-color:#ffff00;">0</span> <span style="background-color:#ffff00;">1</span> <span style="background-color:#ffff00;">1</span> <span style="background-color:#ffff00;">1</span> <span style="background-color:#ffff00;">1</span> <span style="background-color:#ffff00;">1</span> <span style="background-color:#ffff00;">1</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;">21、编写完整的程序。</p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">CODE</span> <span style="background-color:#ffff00;">SEGMENT</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">ASSUME &nbsp;CS:CODE</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">START:</span> <span style="background-color:#ffff00;">;8255A初始化</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">AL,90H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">DX,206H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">OUT</span> <span style="background-color:#ffff00;">DX,AL</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">;读入开关值</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">L1:</span> <span style="background-color:#ffff00;">MOV </span> <span style="background-color:#ffff00;">DX,200H</span> <span style="background-color:#ffff00;">;开关连A口，所以读A口</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">L2:</span> <span style="background-color:#ffff00;">IN</span> <span style="background-color:#ffff00;">AL,DX</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">;检测开关值</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">TEST &nbsp;AL,01H</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JZ &nbsp;&nbsp;</span> <span style="background-color:#ffff00;">L3</span> <span style="background-color:#ffff00;">;开关K0闭合</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JMP</span> <span style="background-color:#ffff00;">L2 &nbsp;&nbsp;&nbsp;</span> <span style="background-color:#ffff00;">;开关未闭合，继续检测</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">L3:</span> <span style="background-color:#ffff00;">MOV DX,202H</span> <span style="background-color:#ffff00;">;数码管连B口，从B口输出</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">MOV AL,3FH</span> <span style="background-color:#ffff00;">;字形码</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">OUT DX,AL</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">JMP</span> <span style="background-color:#ffff00;">L1</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">CODE</span> <span style="background-color:#ffff00;">ENDS</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"><span style="background-color:#ffff00;">END</span> <span style="background-color:#ffff00;">START</span></p> 
+         <p style="margin-left:.0001pt;text-align:justify;"></p> 
+         <p style="margin-left:.0001pt;text-align:center;"></p> 
+        </div> 
+       </div> 
+      </article>   
+      <img src="https://img-home.csdnimg.cn/images/20211209110851.png" alt="pdf_watermark" width="0" height="0" style="display: none"> 
+      <div class="print_watermark"></div> 
+      <div class="print_watermark_info"> 
+       <p>内容来源：csdn.net</p> 
+       <p>作者昵称：IT探索</p> 
+       <p>原文链接：https://blog.csdn.net/jiang5678900/article/details/128259462</p> 
+       <p>作者主页：https://blog.csdn.net/jiang5678900</p> 
+      </div> 
+      <style>
+    .print_watermark, .print_watermark_info {
+      display: none
+    }
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact; /* Chrome, Safari */
+        color-adjust: exact; /* Firefox */
+        background-image: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+      }
+      .blog-content-box {
+        padding: 0;
+      }
+      .blog-content-box .article-header .article-info-box > div:not(.article-bar-top){
+        display: none !important;
+      }
+      .blog-content-box .article-header .article-info-box  .article-bar-top img{
+          display:none
+      }
+      .blog-content-box .article-header .article-info-box > .article-bar-top .bar-content > *:not(.follow-nickName):not(.time){
+          display: none !important;
+      }
+      .print_watermark {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        z-index: 999;
+        background-image: url('https://img-home.csdnimg.cn/images/20211209110851.png');
+        background-size: 180px auto;
+        background-repeat: repeat;
+      }
+      .print_watermark_info {
+        display: block;
+        position: fixed;
+        bottom: 16px;
+        right: 0;
+        z-index: 1000;
+        color: #e8e8ed;
+        font-size: 12px;
+        ocapity: .5
+      }
+      @page {
+        margin: 0 10mm 10mm;
+        size: landscape;
+      }
+      body, article {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #csdn-toolbar,.main_father > *:not(#mainBox), .csdn-side-toolbar, .main_father aside {
+        display: none !important;
+      }
+      .main_father > #mainBox {
+        width: unset
+      }
+      .main_father > #mainBox > main > *:not(.blog-content-box){
+        display: none !important;
+      }
+    }
+  </style> 
+     </div>       
+     <div id="pcCommentBox" class="comment-box comment-box-new2 login-comment-box-new" style="display:none"> 
+      <div class="has-comment" style="display:block"> 
+       <div class="one-line-box"> 
+        <div class="has-comment-tit go-side-comment"> 
+         <span class="count">0</span>&nbsp;条评论 
+        </div> 
+        <div class="has-comment-con comment-operate-item"></div> 
+        <a class="has-comment-bt-right go-side-comment focus">写评论</a> 
+       </div> 
+      </div> 
+     </div>     
+     <div class="blog-footer-bottom" style="margin-top:10px;"></div>   
+    </main> 
+    <aside class="blog_container_aside "> 
+     <div id="asideProfile" class="aside-box active"> 
+      <div class="profile-intro d-flex"> 
+       <div class="avatar-box d-flex justify-content-center flex-column"> 
+        <a href="https://blog.csdn.net/jiang5678900" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;spm&quot;:&quot;3001.4121&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900&quot;,&quot;ab&quot;:&quot;new&quot;}"> <img src="https://profile-avatar.csdnimg.cn/de4c03a71640456a9b7fa101e59d9c42_jiang5678900.jpg!1" class="avatar_pic"> </a> 
+       </div> 
+       <div class="user-info d-flex flex-column profile-intro-name-box"> 
+        <div class="profile-intro-name-boxTop"> 
+         <a href="https://blog.csdn.net/jiang5678900" target="_blank" class="" id="uid" title="IT探索" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;spm&quot;:&quot;3001.4122&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900&quot;,&quot;ab&quot;:&quot;new&quot;}"> <span class="name" username="jiang5678900">IT探索</span> </a> 
+        </div> 
+        <div class="profile-intro-name-boxFooter-new"> 
+         <p class="profile-intro-name-leve"> <span> 博客等级 </span> <img class="level" src="https://csdnimg.cn/identity/blog3.png"> </p> 
+         <span class="profile-intro-name-years" title="已加入 CSDN 5年">码龄5年</span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="profile-intro-rank-information"> 
+       <dl> 
+        <a href="https://blog.csdn.net/jiang5678900" data-report-click="{&quot;mod&quot;:&quot;1598321000_001&quot;,&quot;spm&quot;:&quot;3001.4310&quot;}" data-report-query="t=1"> 
+         <dd>
+          <span>23</span>
+         </dd> 
+         <dt>
+          原创
+         </dt> </a> 
+       </dl> 
+       <dl title="197"> 
+        <dd>
+         197
+        </dd> 
+        <dt>
+         点赞
+        </dt> 
+       </dl> 
+       <dl title="343"> 
+        <dd>
+         343
+        </dd> 
+        <dt>
+         收藏
+        </dt> 
+       </dl> 
+       <dl id="fanBox" title="62"> 
+        <dd>
+         <span id="fan">62</span>
+        </dd> 
+        <dt>
+         粉丝
+        </dt> 
+       </dl> 
+      </div> 
+      <div class="profile-intro-name-boxOpration"> 
+       <div class="opt-letter-watch-box"> 
+        <a class="personal-watch bt-button" id="btnAttent">已关注</a> 
+       </div> 
+       <div class="opt-letter-watch-box"> 
+        <a rel="noopener" class="bt-button personal-letter" href="https://im.csdn.net/chat/jiang5678900" target="_blank">私信</a> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="swiper-remuneration-container" id="swiper-remuneration-container"> 
+      <div class="swiper-wrapper"> 
+       <!-- 这里可以添加多个Swiper幻灯片 --> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;0&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;0&quot;}}" href="https://activity.csdn.net/writing?id=11002" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/7507485b3f07424682705675dd2505d5.png" alt=""> </a> 
+       </div> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;1&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;1&quot;}}" href="https://mall.csdn.net/vip?utm_source=251024_vip_blogleftbanner" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/244d7aa2c02e48218bc313200b7a5e00.png" alt=""> </a> 
+       </div> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;2&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;2&quot;}}" href="https://mp.csdn.net/edit?utm_source=blog" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/bfc20af708654cc689adbb6361f6dc98.png" alt=""> </a> 
+       </div> 
+      </div> 
+      <div class="swiper-remuneration-pagination"></div> 
+      <!-- 如果需要导航按钮 --> 
+      <div class="swiper-remuneration-button-prev"></div> 
+      <div class="swiper-remuneration-button-next"></div> 
+     </div> 
+     <div id="asideHotArticle" class="aside-box"> 
+      <h3 class="aside-title">热门文章</h3> 
+      <div class="aside-content"> 
+       <ul class="hotArticle-list"> 
+        <li> <a href="https://blog.csdn.net/jiang5678900/article/details/128259462" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259462&quot;,&quot;ab&quot;:&quot;new&quot;}"> 微机原理与接口技术期末复习题 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">3938</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/jiang5678900/article/details/128259951" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951&quot;,&quot;ab&quot;:&quot;new&quot;}"> [2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">3725</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/jiang5678900/article/details/139683833" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/139683833&quot;,&quot;ab&quot;:&quot;new&quot;}"> 浅谈FC卡 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">3281</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/jiang5678900/article/details/128259417" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259417&quot;,&quot;ab&quot;:&quot;new&quot;}"> 计算机操作系统 选择、填空和简答题 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">2226</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/jiang5678900/article/details/139732961" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/139732961&quot;,&quot;ab&quot;:&quot;new&quot;}"> 阵列卡分类、工作模式、关键技术及 RAID 等级 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">1970</span> </a> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideCategory" class="aside-box aside-box-column flexible-box-new"> 
+      <h3 class="aside-title">分类专栏</h3> 
+      <div class="aside-content" id="aside-content"> 
+       <ul> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13042253.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13042253.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756754.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> Python </span> </a> <span class="special-column-num">1篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13004981.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13004981.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 服务器 </span> </a> <span class="special-column-num">6篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13010789.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13010789.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 自动化测试 </span> </a> <span class="special-column-num">1篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13004983.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13004983.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756927.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 测试 </span> </a> <span class="special-column-num">2篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_12138220.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_12138220.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 操作系统 </span> </a> <span class="special-column-num">4篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13004982.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13004982.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756926.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 网卡 </span> </a> <span class="special-column-num">3篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_12138224.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_12138224.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 微机原理 </span> </a> <span class="special-column-num">1篇</span> </li> 
+       </ul> 
+      </div> 
+      <p class="text-center"> <a class="flexible-btn-new" data-report-click="{&quot;spm&quot;:&quot;3001.10779&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-maxheight="0" data-minheight="208px" data-fbox="#aside-content" data-flag="flag"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></a> <a class="flexible-btn-new-close" data-report-click="{&quot;spm&quot;:&quot;3001.10779&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-minheight="208px" data-fbox="#aside-content" data-scroll="true" data-flag="flag"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></a> </p> 
+     </div> 
+     <div class="article-previous" id="article-previous"> 
+      <dl data-report-click="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}"> 
+       <dt>
+         上一篇： 
+       </dt> 
+       <dd> 
+        <a href="https://blog.csdn.net/jiang5678900/article/details/128259417" data-report-query="spm=3001.10752"> 计算机操作系统 选择、填空和简答题 </a> 
+       </dd> 
+      </dl> 
+      <dl class="next" data-report-click="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}"> 
+       <dt>
+         下一篇： 
+       </dt> 
+       <dd> 
+        <a href="https://blog.csdn.net/jiang5678900/article/details/128259951" data-report-query="spm=3001.10796"> [2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示 </a> 
+       </dd> 
+      </dl> 
+     </div> 
+     <div id="asideNewComments" class="aside-box"> 
+      <h3 class="aside-title">最新评论</h3> 
+      <div class="aside-content"> 
+       <ul class="newcomment-list"> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/jiang5678900/article/details/128259951#comments_34000350" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_34000350&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_34000350&quot;,&quot;ab&quot;:&quot;new&quot;}">[2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/Me__handsome" class="user-name" target="_blank">Me__foolish bird: </a> <span class="code-comments">10^8</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/jiang5678900/article/details/128259951#comments_29797593" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_29797593&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_29797593&quot;,&quot;ab&quot;:&quot;new&quot;}">[2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/qq_64944374" class="user-name" target="_blank">或许丶明天: </a> <span class="code-comments">1565H的108指10^8</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/jiang5678900/article/details/128259951#comments_27178661" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_27178661&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_27178661&quot;,&quot;ab&quot;:&quot;new&quot;}">[2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/qq_53967603" class="user-name" target="_blank">你我九天共揽月。: </a> <span class="code-comments">为什么10+100+108+100约等于108？</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/jiang5678900/article/details/128259951#comments_27000279" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_27000279&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/128259951#comments_27000279&quot;,&quot;ab&quot;:&quot;new&quot;}">[2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/m0_63470033" class="user-name" target="_blank">m0_63470033: </a> <span class="code-comments">博主，这个答案是正确的吗</span> </p> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideHotArticle" class="aside-box"> 
+      <h3 class="aside-title">大家在看</h3> 
+      <div class="aside-content"> 
+       <ul class="hotArticle-list"> 
+        <li> <a href="https://blog.csdn.net/weixin_41939376/article/details/153780703" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/weixin_41939376/article/details/153780703&quot;,&quot;strategy&quot;:&quot;202_1052723-3459433_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/weixin_41939376/article/details/153780703&quot;,&quot;strategy&quot;:&quot;202_1052723-3459433_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> IEC 62264 与 IEC 61512的模型统一要点 </a> </li> 
+        <li> <a href="https://blog.csdn.net/2501_91974903/article/details/153780783" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/2501_91974903/article/details/153780783&quot;,&quot;strategy&quot;:&quot;202_1052723-3459429_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/2501_91974903/article/details/153780783&quot;,&quot;strategy&quot;:&quot;202_1052723-3459429_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 鸿蒙：将Resource类型的image转成 image.PixelMap 类型 </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_40303030/article/details/153780850" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_40303030/article/details/153780850&quot;,&quot;strategy&quot;:&quot;202_1052723-3459423_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_40303030/article/details/153780850&quot;,&quot;strategy&quot;:&quot;202_1052723-3459423_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> （第二篇）Spring AI 基础入门：从环境搭建到模型接入全攻略（覆盖国内外模型 + 本地部署） </a> </li> 
+        <li> <a href="https://blog.csdn.net/m0_61703951/article/details/153721857" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/m0_61703951/article/details/153721857&quot;,&quot;strategy&quot;:&quot;202_1052723-3459418_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/m0_61703951/article/details/153721857&quot;,&quot;strategy&quot;:&quot;202_1052723-3459418_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 动态凭据与细粒度权限：构建面向国产数据库的安全访问新范式 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">371</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/weixin_61580694/article/details/153780401" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/weixin_61580694/article/details/153780401&quot;,&quot;strategy&quot;:&quot;202_1052723-3459422_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/weixin_61580694/article/details/153780401&quot;,&quot;strategy&quot;:&quot;202_1052723-3459422_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> LangChain4j+SpringBoot 实战：打造智能医疗助手 “小智” </a> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideArchive" class="aside-box" style="display:block!important; width:300px;"> 
+      <h3 class="aside-title">最新文章</h3> 
+      <div class="aside-content"> 
+       <ul class="inf_list clearfix"> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/jiang5678900/article/details/152927384" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/152927384&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/152927384&quot;,&quot;ab&quot;:&quot;left&quot;}">创作纪念日</a> </li> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/jiang5678900/article/details/151221304" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/151221304&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/151221304&quot;,&quot;ab&quot;:&quot;left&quot;}">Python基础知识总结</a> </li> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/jiang5678900/article/details/151214051" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/151214051&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/article/details/151214051&quot;,&quot;ab&quot;:&quot;left&quot;}"> 服务器硬盘“Unconfigured Bad“状态解决方案</a> </li> 
+       </ul> 
+       <div class="archive-bar"></div> 
+       <div class="archive-box"> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/jiang5678900?type=blog&amp;year=2025&amp;month=10" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900?type=blog&amp;year=2025&amp;month=10&quot;}"><span class="year">2025年</span><span class="num">13篇</span></a>
+        </div> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/jiang5678900?type=blog&amp;year=2024&amp;month=06" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900?type=blog&amp;year=2024&amp;month=06&quot;}"><span class="year">2024年</span><span class="num">4篇</span></a>
+        </div> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/jiang5678900?type=blog&amp;year=2023&amp;month=06" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900?type=blog&amp;year=2023&amp;month=06&quot;}"><span class="year">2023年</span><span class="num">1篇</span></a>
+        </div> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/jiang5678900?type=blog&amp;year=2022&amp;month=12" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900?type=blog&amp;year=2022&amp;month=12&quot;}"><span class="year">2022年</span><span class="num">6篇</span></a>
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 详情页显示目录 --> 
+     <!--文章目录--> 
+     <div id="asidedirectory" class="aside-box"> 
+      <div class="groupfile groupfile-active" id="directory"> 
+       <h3 class="aside-title">目录</h3> 
+       <div class="align-items-stretch group_item" id="align-items-stretch"> 
+        <div class="pos-box"> 
+         <div class="scroll-box"> 
+          <div class="toc-box"></div> 
+         </div> 
+        </div> 
+       </div> 
+       <p class="flexible-btn-new active" id="flexible-btn-groupfile" data-report-click="{&quot;spm&quot;:&quot;3001.10780&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></p> 
+       <p class="flexible-btn-new-close active" data-report-click="{&quot;spm&quot;:&quot;3001.10780&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></p> 
+      </div> 
+     </div> 
+    </aside>    
+   </div> 
+   <div class="recommend-right align-items-stretch clearfix" id="rightAside" data-type="recommend"> 
+    <aside class="recommend-right_aside"> 
+     <div class="rightside-fixed-hide"> 
+     </div> 
+     <div id="recommend-right"> 
+      <div class="flex-column aside-box groupfile groupfile-active " id="groupfile"> 
+       <div class="groupfile-div"> 
+        <h3 class="aside-title">目录</h3> 
+        <div class="align-items-stretch group_item" id="align-items-stretch-right"> 
+         <div class="pos-box"> 
+          <div class="scroll-box"> 
+           <div class="toc-box"></div> 
+          </div> 
+         </div> 
+        </div> 
+        <p class="flexible-btn-new" id="flexible-btn-groupfile" data-report-click="{&quot;spm&quot;:&quot;3001.10782&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-traigger="true" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch-right"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></p> 
+        <p class="flexible-btn-new-close close" data-report-click="{&quot;spm&quot;:&quot;3001.10782&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-traigger="true" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch-right"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></p> 
+       </div> 
+      </div> 
+      <div class="article-previous" id="article"> 
+       <dl data-report-click="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}"> 
+        <dt>
+          上一篇： 
+        </dt> 
+        <dd> 
+         <a href="https://blog.csdn.net/jiang5678900/article/details/128259417" data-report-query="spm=3001.10752"> 计算机操作系统 选择、填空和简答题 </a> 
+        </dd> 
+       </dl> 
+       <dl class="next" data-report-click="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}"> 
+        <dt>
+          下一篇： 
+        </dt> 
+        <dd> 
+         <a href="https://blog.csdn.net/jiang5678900/article/details/128259951" data-report-query="spm=3001.10796"> [2009统考真题]请求分页管理系统中，假设某进程的页表内容如下表所示 </a> 
+        </dd> 
+       </dl> 
+      </div> 
+      <div class="aside-box kind_person d-flex flex-column flexible-box-new"> 
+       <h3 class="aside-title">分类专栏</h3> 
+       <div class="align-items-stretch kindof_item" id="kind_person_column"> 
+        <div class="aside-content" id="aside-content-column"> 
+         <ul> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13042253.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13042253.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756754.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> Python </span> </a> <span class="special-column-num">1篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13004981.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13004981.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 服务器 </span> </a> <span class="special-column-num">6篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13010789.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13010789.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 自动化测试 </span> </a> <span class="special-column-num">1篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13004983.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13004983.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756927.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 测试 </span> </a> <span class="special-column-num">2篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_12138220.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_12138220.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 操作系统 </span> </a> <span class="special-column-num">4篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_13004982.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_13004982.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756926.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 网卡 </span> </a> <span class="special-column-num">3篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/jiang5678900/category_12138224.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900/category_12138224.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 微机原理 </span> </a> <span class="special-column-num">1篇</span> </li> 
+         </ul> 
+        </div> 
+        <p class="text-center"> <a class="flexible-btn-new" data-report-click="{&quot;spm&quot;:&quot;3001.10783&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-traigger="true" data-maxheight="0" data-minheight="208px" data-fbox="#aside-content-column" data-flag="flag"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></a> <a class="flexible-btn-new-close" data-report-click="{&quot;spm&quot;:&quot;3001.10783&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-traigger="true" data-minheight="208px" data-fbox="#aside-content-column" data-scroll="true" data-flag="flag"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></a> </p> 
+       </div> 
+      </div> 
+     </div> 
+    </aside> 
+   </div> 
+   <div class="recommend-right1  align-items-stretch clearfix" id="rightAsideConcision" data-type="recommend"> 
+    <aside class="recommend-right_aside"> 
+     <div id="recommend-right-concision"> 
+      <div class="flex-column aside-box groupfile" id="groupfileConcision"> 
+       <div class="groupfile-div1"> 
+        <h3 class="aside-title">目录</h3> 
+        <div class="align-items-stretch group_item"> 
+         <div class="pos-box"> 
+          <div class="scroll-box"> 
+           <div class="toc-box"></div> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </aside> 
+   </div> 
+  </div> 
+  <div class="mask-dark"></div> 
+  <div class="skin-boxshadow"></div> 
+  <div class="directory-boxshadow"></div> 
+  <div class="comment-side-box-shadow comment-side-tit-close" id="commentSideBoxshadow"> 
+   <div class="comment-side-content"> 
+    <div class="comment-side-tit"> 
+     <span class="comment-side-tit-count">评论</span> 
+     <img class="comment-side-tit-close" src="https://csdnimg.cn/release/blogv2/dist/pc/img/closeBt.png">
+    </div> 
+    <div id="pcCommentSideBox" class="comment-box comment-box-new2 " style="display:block"> 
+     <div class="comment-edit-box d-flex"> 
+      <div class="user-img"> 
+       <a href="https://blog.csdn.net/2501_93895926" target="_blank"> <img src="https://profile-avatar.csdnimg.cn/default.jpg!1"> </a> 
+      </div> 
+      <form id="commentform"> 
+       <textarea class="comment-content" name="comment_content" id="comment_content" placeholder="欢迎高质量的评论，低质的评论会被折叠" maxlength="1000"></textarea> 
+       <div class="comment-reward-box" style="background-image: url('https://img-home.csdnimg.cn/images/20230131025301.png');"> 
+        <a class="btn-remove-reward"></a> 
+        <div class="form-reward-box"> 
+         <div class="info">
+           成就一亿技术人! 
+         </div> 
+         <div class="price-info">
+           拼手气红包
+          <span class="price">6.0元</span> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="comment-operate-box"> 
+        <div class="comment-operate-l"> 
+         <span id="tip_comment" class="tip">还能输入<em>1000</em>个字符</span> 
+        </div> 
+        <div class="comment-operate-c">
+          &nbsp; 
+        </div> 
+        <div class="comment-operate-r"> 
+         <div class="comment-operate-item comment-reward"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentReward.png" alt="红包"> 
+          <span class="comment-operate-tip">添加红包</span> 
+         </div> 
+         <div class="comment-operate-item comment-emoticon"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentEmotionIcon.png" alt="表情包"> 
+          <span class="comment-operate-tip">插入表情</span> 
+          <div class="comment-emoticon-box comment-operate-isshow"> 
+           <div class="comment-emoticon-img-box"></div> 
+          </div> 
+         </div> 
+         <div class="comment-operate-item comment-code"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentCodeIcon.png" alt="表情包"> 
+          <span class="comment-operate-tip">代码片</span> 
+          <div class="comment-code-box comment-operate-isshow"> 
+           <ul id="commentCode"> 
+            <li><a data-code="html">HTML/XML</a></li> 
+            <li><a data-code="objc">objective-c</a></li> 
+            <li><a data-code="ruby">Ruby</a></li> 
+            <li><a data-code="php">PHP</a></li> 
+            <li><a data-code="csharp">C</a></li> 
+            <li><a data-code="cpp">C++</a></li> 
+            <li><a data-code="javascript">JavaScript</a></li> 
+            <li><a data-code="python">Python</a></li> 
+            <li><a data-code="java">Java</a></li> 
+            <li><a data-code="css">CSS</a></li> 
+            <li><a data-code="sql">SQL</a></li> 
+            <li><a data-code="plain">其它</a></li> 
+           </ul> 
+          </div> 
+         </div> 
+         <div class="comment-operate-item"> 
+          <input type="hidden" id="comment_replyId" name="comment_replyId"> 
+          <input type="hidden" id="article_id" name="article_id" value="128259462"> 
+          <input type="hidden" id="comment_userId" name="comment_userId" value=""> 
+          <input type="hidden" id="commentId" name="commentId" value=""> 
+          <a data-report-click="{&quot;mod&quot;:&quot;1582594662_003&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4227&quot;,&quot;ab&quot;:&quot;new&quot;}"> <input type="submit" class="btn-comment btn-comment-input" value="评论"> </a> 
+         </div> 
+        </div> 
+       </div> 
+      </form> 
+     </div> 
+     <div class="comment-list-container"> 
+      <div class="comment-list-box comment-operate-item"> 
+      </div> 
+      <div id="lookFlodComment" class="look-flod-comment"> 
+       <span class="count"></span>&nbsp;条评论被折叠&nbsp;
+       <a class="look-more-flodcomment">查看</a> 
+      </div> 
+      <div class="opt-box text-center"> 
+       <div class="btn btn-sm btn-link-blue" id="btnMoreComment"></div> 
+      </div> 
+     </div> 
+    </div> 
+    <div id="pcFlodCommentSideBox" class="pc-flodcomment-sidebox"> 
+     <div class="comment-fold-tit">
+      <span id="lookUnFlodComment" class="back"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowLeftWhite.png" alt=""></span>被折叠的&nbsp;
+      <span class="count"></span>&nbsp;条评论 
+      <a href="https://blogdev.blog.csdn.net/article/details/122245662" class="tip" target="_blank">为什么被折叠?</a> 
+      <a href="https://bbs.csdn.net/forums/FreeZone" class="park" target="_blank"> <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/iconPark.png">到【灌水乐园】发言</a> 
+     </div> 
+     <div class="comment-fold-content"></div> 
+     <div id="lookBadComment" class="look-bad-comment side-look-comment"> 
+      <a class="look-more-comment">查看更多评论<img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowDownWhite.png" alt=""></a> 
+     </div> 
+    </div> 
+   </div> 
+   <div class="comment-rewarddialog-box"> 
+    <div class="form-box"> 
+     <div class="title-box">
+       添加红包 
+      <a class="btn-form-close"></a> 
+     </div> 
+     <form id="commentRewardForm"> 
+      <div class="ipt-box"> 
+       <label for="txtName">祝福语</label> 
+       <div class="ipt-btn-box"> 
+        <input type="text" name="name" id="txtName" autocomplete="off" maxlength="50"> 
+        <a class="btn-ipt btn-random"></a> 
+       </div> 
+       <p class="notice">请填写红包祝福语或标题</p> 
+      </div> 
+      <div class="ipt-box"> 
+       <label for="txtSendAmount">红包数量</label> 
+       <div class="ipt-txt-box"> 
+        <input type="text" name="sendAmount" maxlength="4" id="txtSendAmount" placeholder="请填写红包数量(最小10个)" autocomplete="off"> 
+        <span class="after-txt">个</span> 
+       </div> 
+       <p class="notice">红包个数最小为10个</p> 
+      </div> 
+      <div class="ipt-box"> 
+       <label for="txtMoney">红包总金额</label> 
+       <div class="ipt-txt-box error"> 
+        <input type="text" name="money" maxlength="5" id="txtMoney" placeholder="请填写总金额(最低5元)" autocomplete="off"> 
+        <span class="after-txt">元</span> 
+       </div> 
+       <p class="notice">红包金额最低5元</p> 
+      </div> 
+      <div class="balance-info-box"> 
+       <label>余额支付</label> 
+       <div class="balance-info">
+         当前余额
+        <span class="balance">3.43</span>元 
+        <a href="https://i.csdn.net/#/wallet/balance/recharge" class="link-charge" target="_blank">前往充值 &gt;</a> 
+       </div> 
+      </div> 
+      <div class="opt-box"> 
+       <div class="pay-info">
+         需支付：
+        <span class="price">10.00</span>元 
+       </div> 
+       <button type="button" class="ml-auto btn-cancel">取消</button> 
+       <button type="button" class="ml8 btn-submit" disabled="true">确定</button> 
+      </div> 
+     </form> 
+    </div> 
+   </div> 
+   <div class="rr-guide-box"> 
+    <div class="rr-first-box"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/guideRedReward02.png" alt=""> 
+     <button class="btn-guide-known next">下一步</button> 
+    </div> 
+    <div class="rr-second-box"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/guideRedReward03.png" alt=""> 
+     <button class="btn-guide-known known">知道了</button> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="redEnvolope" id="redEnvolope"> 
+   <div class="env-box"> 
+    <div class="env-container"> 
+     <div class="pre-open" id="preOpen"> 
+      <div class="top"> 
+       <header> 
+        <img class="clearTpaErr" :src="redpacketAuthor.avatar" alt=""> 
+        <div class="author">
+         成就一亿技术人!
+        </div> 
+       </header> 
+       <div class="bot-icon"></div> 
+      </div> 
+      <footer> 
+       <div class="red-openbtn open-start"></div> 
+       <div class="tip">
+         领取后你会自动成为博主和红包主的粉丝 
+        <a class="rule" target="_blank">规则</a> 
+       </div> 
+      </footer> 
+     </div> 
+     <div class="opened" id="opened"> 
+      <div class="bot-icon"> 
+       <header> 
+        <a class="creatorUrl" href="" target="_blank"> <img class="clearTpaErr" src="https://profile-avatar.csdnimg.cn/default.jpg!2" alt=""> </a> 
+        <div class="author"> 
+         <div class="tt">
+          hope_wisdom
+         </div> 发出的红包 
+        </div> 
+       </header> 
+      </div> 
+      <div class="receive-box"> 
+       <header></header> 
+       <div class="receive-list"> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="close-btn"></div> 
+   </div> 
+  </div> 
+  <div id="rewardNew" class="reward-popupbox-new"> 
+   <p class="rewad-title">打赏作者<span class="reward-close"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/closeBt.png"></span></p> 
+   <dl class="profile-box"> 
+    <dd> 
+     <a href="https://blog.csdn.net/jiang5678900" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/jiang5678900&quot;,&quot;ab&quot;:&quot;new&quot;}"> <img src="https://profile-avatar.csdnimg.cn/de4c03a71640456a9b7fa101e59d9c42_jiang5678900.jpg!1" class="avatar_pic"> </a> 
+    </dd> 
+    <dt> 
+     <p class="blog-name">IT探索</p> 
+     <p class="blog-discript">你的鼓励将是我创作的最大动力</p> 
+    </dt> 
+   </dl> 
+   <div class="reward-box-new"> 
+    <div class="reward-content">
+     <div class="reward-right"></div>
+    </div> 
+   </div> 
+   <div class="money-box"> 
+    <span class="choose-money choosed" data-id="1">¥1</span> 
+    <span class="choose-money " data-id="2">¥2</span> 
+    <span class="choose-money " data-id="4">¥4</span> 
+    <span class="choose-money " data-id="6">¥6</span> 
+    <span class="choose-money " data-id="10">¥10</span> 
+    <span class="choose-money " data-id="20">¥20</span> 
+   </div> 
+   <div class="sure-box"> 
+    <div class="sure-box-money"> 
+     <div class="code-box"> 
+      <div class="code-num-box"> 
+       <span class="code-name">扫码支付：</span>
+       <span class="code-num">¥1</span> 
+      </div> 
+      <div class="code-img-box"> 
+       <div class="renovate"> 
+        <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-time-out.png"> 
+        <span>获取中</span> 
+       </div> 
+      </div> 
+      <div class="code-pay-box"> 
+       <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/newWeiXin.png" alt=""> 
+       <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/newZhiFuBao.png" alt=""> 
+       <span>扫码支付</span> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="sure-box-blance"> 
+     <p class="tip">您的余额不足，请更换扫码支付或<a target="_blank" data-report-click="{&quot;mod&quot;:&quot;1597646289_003&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4302&quot;}" href="https://i.csdn.net/#/wallet/balance/recharge?utm_source=RewardVip" class="go-invest">充值</a></p> 
+     <p class="is-have-money"><a class="reward-sure">打赏作者</a></p> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="pay-code"> 
+   <div class="pay-money">
+    实付
+    <span class="pay-money-span" data-nowprice="" data-oldprice="">元</span>
+   </div> 
+   <div class="content-blance">
+    <a class="blance-bt" href="javascript:;">使用余额支付</a>
+   </div> 
+   <div class="content-code"> 
+    <div id="payCode" data-id=""> 
+     <div class="renovate"> 
+      <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-time-out.png"> 
+      <span>点击重新获取</span> 
+     </div> 
+    </div> 
+    <div class="pay-style">
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/weixin.png"></span>
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/zhifubao.png"></span>
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/jingdong.png"></span>
+     <span class="text">扫码支付</span>
+    </div> 
+   </div> 
+   <div class="bt-close"> 
+    <svg t="1567152543821" class="icon" viewbox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="10924" xmlns:xlink="http://www.w3.org/1999/xlink" width="12" height="12"> 
+     <defs> 
+      <style type="text/css"></style> 
+     </defs> 
+     <path d="M512 438.378667L806.506667 143.893333a52.032 52.032 0 1 1 73.6 73.621334L585.621333 512l294.485334 294.485333a52.074667 52.074667 0 0 1-73.6 73.642667L512 585.621333 217.514667 880.128a52.053333 52.053333 0 1 1-73.621334-73.642667L438.378667 512 143.893333 217.514667a52.053333 52.053333 0 1 1 73.621334-73.621334L512 438.378667z" fill="" p-id="10925"></path> 
+    </svg> 
+   </div> 
+   <div class="pay-balance"> 
+    <input type="radio" class="pay-code-radio" data-type="details"> 
+    <span class="span">钱包余额</span> 
+    <span class="balance" style="color:#FC5531;font-size:14px;">0</span> 
+    <div class="pay-code-tile"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-help.png" alt=""> 
+     <div class="pay-code-content"> 
+      <div class="span"> 
+       <p class="title">抵扣说明：</p> 
+       <p> 1.余额是钱包充值的虚拟货币，按照1:1的比例进行支付金额的抵扣。<br> 2.余额无法直接购买下载，可以购买VIP、付费专栏及课程。</p> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <a class="pay-balance-con" href="https://i.csdn.net/#/wallet/balance/recharge" target="_blank"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/recharge.png" alt=""><span>余额充值</span></a> 
+  </div>  
+  <div class="keyword-dec-box" id="keywordDecBox"></div>  
+  <!-- 富文本柱状图  --> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/chart/chart.css">        
+  <link rel="stylesheet" href="https://g.csdnimg.cn/lib/cboxEditor/1.1.6/embed-editor.min.css"> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/codesnippet/lib/highlight/styles/atom-one-dark.css">                  
+ </body>
+</html>

@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <link rel="canonical" href="https://blog.csdn.net/Chen59_2328/article/details/146566913"> 
+  <meta http-equiv="content-type" content="text/html; charset=utf-8"> 
+  <meta name="renderer" content="webkit"> 
+  <meta name="force-rendering" content="webkit"> 
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta name="report" content="{&quot;pid&quot;: &quot;blog&quot;, &quot;spm&quot;:&quot;1001.2101&quot;}"> 
+  <meta name="referrer" content="always"> 
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+  <link rel="alternate" media="handheld" href="#">  
+  <meta name="applicable-device" content="pc"> 
+  <link href="https://g.csdnimg.cn/static/logo/favicon32.ico" rel="shortcut icon" type="image/x-icon"> 
+  <title>【微机原理与接口技术】期末A4半开卷精选_计算机网络半开卷a4重点-CSDN博客</title>   
+  <meta name="keywords" content="计算机网络半开卷a4重点"> 
+  <meta name="csdn-baidu-search" content="{&quot;autorun&quot;:true,&quot;install&quot;:true,&quot;keyword&quot;:&quot;计算机网络半开卷a4重点&quot;}"> 
+  <meta name="description" content="文章浏览阅读1.5k次，点赞45次，收藏18次。本文详细介绍了微机原理与接口技术，重点讲解了8086/8088架构的基础概念和技术细节。主要内容涵盖计算机数据表示（位、字节、字）、总线（地址总线、数据总线、控制总线）、冯·诺依曼结构、8086/8088的内部结构（执行部件EU、总线接口部件BIU）、存储器寻址机制、指令系统、寻址方式、输入输出指令、中断处理、DMA传送方式以及相关外围设备（8282、8284、8286、8288、8253、8255A）。此外，还包括了存储器与CPU的连接、I/O端口地址译码、读写控制等方面的技术要点。_计算机网络半开卷a4重点"> 
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/release/blogv2/dist/pc/css/detail_enter-96813d3f7c.min.css">  
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/release/blogv2/dist/pc/themesSkin/skin-1024/skin-1024-ecd36efea2.min.css">    
+  <meta name="toolbar" content="{&quot;type&quot;:&quot;0&quot;,&quot;fixModel&quot;:&quot;1&quot;}">   
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/public/sandalstrap/1.4/css/sandalstrap.min.css"> 
+  <style>
+        .MathJax, .MathJax_Message, .MathJax_Preview{
+            display: none
+        }
+    </style>      
+ 	<style>
+	main div.blog-content-box pre {
+		max-height: 100%;
+		overflow-y: hidden;
+	}
+	</style>
+ </head>  
+ <body class="nodata  " style=""> 
+  <div id="toolbarBox" style="min-height: 48px;"></div>    
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/pc/css/blog_code-01256533b5.min.css"> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/chart-3456820cac.css"> 
+  <link rel="stylesheet" href="https://g.csdnimg.cn/lib/swiper/6.0.4/css/swiper.css">   
+  <div class="main_father clearfix d-flex justify-content-center mainfather-concision" style="height:100%;"> 
+   <div class="container clearfix container-concision" id="mainBox">  
+    <main>  
+     <div class="blog-content-box"> 
+      <div class="article-header-box"> 
+       <div class="article-header"> 
+        <div class="article-title-box"> 
+         <h1 class="title-article" id="articleContentId">【微机原理与接口技术】期末A4半开卷精选</h1> 
+        </div>  
+       </div> 
+      </div> 
+      <div id="blogHuaweiyunAdvert" class=""></div> 
+      <article class="baidu_pl"> 
+       <div id="article_content" class="article_content clearfix"> 
+        <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/kdoc_html_views-1a98987dfd.css"> 
+        <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/ck_htmledit_views-10bf609291.css"> 
+        <div id="content_views" class="htmledit_views atom-one-dark"> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>位(bit)</strong>:计算机所能表示的<strong>最小的数据单元</strong>,每个位有两种状态,0和1</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>字(word)</strong>:计算机内部进行<strong>数据处理的基本单位</strong>.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>字长</strong>:每个字所包含的二进制位数.<strong><span style="color:#c00000">与计算机内部寄存器、运算器、总线的宽度一致.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>字节(byte)</strong>:相邻8位二进制位,<strong>1byte=8bit(1B=8b)</strong>.一个存储单元可以存储 8 个位,即 8 位二进制数.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">8086/8088</span></strong><strong><span style="color:#c71d31">是32位字长的, 1字=2字节,1字节=8位,1字=16位</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>总线(bus)</strong>:指传递信息的一组公用导线.是传送信息的公共通道.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>地址总线(AB)</strong>:传送地址信息.输出将要访问的内存单元或I/O端口的地址.<strong><span style="color:#c71d31">n</span></strong><strong><span style="color:#c71d31">根地址总线能访问2的n次方个字节(存储单元)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">地址线的多少决定系统直接寻址存储器的范围,CPU通过地址总线来指定存储单元.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>数据总线(DB)</strong>:传送数据信息.数据线的多少决定一次能够传送数据的位数.<strong><span style="color:#c71d31">假设数据总线的宽度是8位,则一次最多只能传送8位的二进制数(即一个字节).</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>汇编程序是用于汇编汇编原程序的程序.</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">1KB=210 bytes&nbsp; 1MB=220 bytes&nbsp; 1GB=230 bytes&nbsp; 1TB=240 bytes</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">冯·诺依曼结构:</span></strong><strong>运算器、控制器、存储器、输入、输出设备</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="78" src="https://i-blog.csdnimg.cn/direct/6eb0c310ece04afcb8e8b57b5e5afd89.jpeg" width="230"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">总线的优缺点</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>优点:</strong>①减少机器中的信息传送线的根数，从而简化了系统结构，提高了机器的可靠性。②方便对存储器芯片及I/O接口芯片进行扩充。</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>缺点:</strong>分时传送操作为代价，降低了系统的工作速度。</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>原码:</strong>其余各数值位不变. <strong>反码:</strong>其余各数值位按位取反.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>补码:</strong>其余各数值位按位取反再加1.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">8086/16</span></strong><strong><span style="color:#c71d31">位： 16条地址总线，20条数据总线</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">8088/</span></strong><strong><span style="color:#c71d31">准16位：8条地址总线，20条数据总线</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">16</span></strong><strong><span style="color:#c71d31">位I/O端口地址最多可寻址64K个端口地址[偏移地址都是64KB]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8086/8088</span></strong><strong><span style="color:#2d53a0">内部结构</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="158" src="https://i-blog.csdnimg.cn/direct/688a99fe9d5947728bf90c239445164f.png" width="205"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>执行部件EU:</strong>负责指令的译码、执行和数据的运算</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>总线接口部件BIU:</strong>管理CPU与系统总线的接口;负责CPU对存储器和外设进行访问(总线控制逻辑器、地址加法器∑实现逻辑地址向物理地址的转变、程序计数器PC存放下一条指令的地址</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">SP和BP与SS联合使用以确定堆栈段中的存储单元地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">4个段寄存器<strong>(存放段基地址)(放<span style="color:#c71d31">理论20位,实际16位</span>首地址/起始地址、内存地址,其他寄存器放的都是偏移地址)</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">CS(不可随意更改)、DS、ES、SS均:指明<strong>当前XX段的起始地址</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">1</span></strong><strong><span style="color:#2d53a0">个标志寄存器FR(控制标志位3 + 状态标志位6)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">1</span></strong><strong><span style="color:#2d53a0">个指令指针寄存器(不可人为修改)[IP]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">指示主存储器指令的位置.指令执行,IP将自动修改以指示下一条指令所在的存储器位置.IP寄存器是一个专用寄存器,程序中不能直接使用IP寄存器.[CS:IP] IP寄存器与CS段寄存器联合使用以确定下一条指令的存储单元地址. [地址]=数据</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="88" src="https://i-blog.csdnimg.cn/direct/930a9d61ca6245b4a314a703e595ed08.jpeg" width="185"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8086/8088</span></strong><strong><span style="color:#2d53a0">存储器寻址机制</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">1.计算机内存储器的地址是由8位二进制数编码.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">2.<strong>每个存储单元</strong>存放<strong>一个字节</strong>的内容.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">3.多字节数据在存储器中占连续的多个字节存储单元</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①存放时,小端模式，低对低高对高；</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②表达时,用<strong>低地址表示多字节数据占据的地址空间</strong>.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">4.<strong>8086/8088 CPU</strong><strong>有20条地址线</strong>①最大可寻址空间为220＝1MB</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②物理地址范围从00000H~FFFFFH③地址信息为20位</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">BUT内部寄存器最多只能处理16位数据216 =64KB&nbsp; 解决:分段</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">5.<strong><span style="color:#c00000">绝对地址/物理(实际)地址PA=段起始地址+段内偏移地址</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">=</span></strong><strong><span style="color:#c00000">段基地址×16+偏移地址/有效地址EA</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①偏移地址(有效地址EA):指明存储器单元距离段起始位置的偏移量.每段不超过64KB,偏移地址也可用16位数据表示.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②段起始地址--&gt;逻辑段,主存储器中的起始位置[20位,低4位均0H]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">③段基地址:预设段起始地址后四位为0,即:xxxx0H.<strong>省略低4位0000B,段起始地址可用16位数据表示, 称为段基地址</strong>.[16位]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">6.编程时运用的<strong>逻辑地址</strong>(用2个16位地址来表示1个存储单元的地址)<strong><span style="color:#c00000">段基地址 : 段内偏移地址&nbsp; 一个物理地址可以有多个逻辑地址</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">段寄存器提供段基地址,IP提供偏移地址</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①程序的指令序列必须安排在代码段②程序使用的堆栈must堆栈段③程序中的数据默认是安排在数据段,也经常安排在附加段④串操作的目的区必须是附加段⑤数据存放灵活,可存放在任一逻辑段</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">★存储器各逻辑段之间可以连接、分开、部分重叠或完全重叠★</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">7.段超越(相当于把逻辑地址写完整)一般的数据在没有指明时,默认在DS段.数据在其他非默认段时,需要使用段超越.<strong>代码段不可超越.</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">e.g. MOV AX,ES:[2000H]; AX←ES:[2000H];从指定的ES附加段取数据</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="235" src="https://i-blog.csdnimg.cn/direct/f022a540c0f44b1b888b7a2140ef0aac.png" width="405"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8088</span></strong><strong><span style="color:#2d53a0">引脚的功能--</span></strong><strong>分时复用</strong>的目的是减少外引脚个数.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">地址/数据总线</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①AD7 ~ AD0——<strong><span style="color:red">地址/数据分时复用</span>,双向、三态</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">T1时刻输出低8位地址A7 ~ A0,其他时间用于传送8位数据D7 ~ D0</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②A15 ~ A8——<strong><span style="color:red">提供20位地址的中间8位地址</span>,输出、三态</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">地址/状态总线</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">③A19/S6 ~ A16/S3——<strong><span style="color:red">地址/状态分时复用</span>,输出、三态</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">访问存储器的T1输出高4位地址A19 ~ A16</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">访问外设的T1时刻全部输出低电平,其他时间输出状态信号S6 ~ S3</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">控制总线</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">ALE</span></strong><strong>——<span style="color:red">地址锁存允许</span>,输出、三态、高电平有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">有效时,表示引脚AD7 ~ AD0和A19/S6 ~ A16/S3正在传送地址信息.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">地址信息在复用引脚上出现时间短暂,利用ALE引脚锁存地址</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><a name="_Hlk162000082"><strong><span style="color:red">IO/</span></strong></a><strong><span style="color:red">M</span></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/9b9715cad51343e5a249d162a8101594.png" width="7"><strong>——<span style="color:red">I/O</span><span style="color:red">或存储器访问选择</span>,输出、三态</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">高(低)电平,地址总线提供16(20)位I/O口地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">16</span></strong><strong><span style="color:#c00000">位I/O端口地址最多可寻址64K个端口地址</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><em><span style="color:red">WR</span></em></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/a0a2318b6479466ebb57d681526e8775.png" width="14"><strong>——<span style="color:red">写控制</span>,输出、三态、低电平有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">有效时,表示CPU正在输出数据给存储器或I/O端口.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><em><span style="color:red">RD</span></em></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/c5098ddf69c149658a00906b137b9e72.png" width="12"><strong>——<span style="color:red">读控制</span>,输出、三态、低电平有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>★</strong><strong>IO/<em>M</em></strong><img alt="" height="8" src="https://i-blog.csdnimg.cn/direct/c96487ba992640b0ad44243f5b3edfad.png" width="6"><strong>、<em>WR</em></strong><strong>、<em>RD</em></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/a9a90f510ca748adbda7605d4773e651.png" width="28">最基本的控制信号 组合后控制4种基本总线周期</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="59" src="https://i-blog.csdnimg.cn/direct/dcff461ab58d4d95858f0cc3d1d21b0d.png" width="139"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><em><span style="color:red">DEN</span></em></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/dfd25b57674d471bbf83c16abf878ea2.png" width="18"><strong>——<span style="color:red">数据允许</span>,输出、三态、低电平有效&nbsp;&nbsp; 打开缓存器</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">有效时,表当前数据总线上正传送数据,用来控制对数据总线的驱动.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">DT/</span><em><span style="color:red">R</span></em></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/afa32e9cf1bc4ebf89ad75374249a021.png" width="6"><strong>——<span style="color:red">数据发送/接收</span>,输出、三态</strong>(当前总线上数据的流向</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">高电平时数据自CPU输出(发送).低电平时数据输入CPU(接收).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">READY</span></strong><strong>——<span style="color:red">存储器或I/O口就绪</span>,输入、高电平有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">总线操作周期中,CPU测试引脚<strong>:</strong>测到有效,CPU直接下一步;测到无效,CPU插入等待周期.期间仍要监测信号,确定是否继续插入TW</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">INTR</span></strong><strong>——<span style="color:red">可屏蔽中断请求</span>,输入、高电平有效--&gt;IF</strong>(中断允许标志)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><em><span style="color:red">INTA</span></em></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/a9dcc7eed1ad47fdb5faf971c6921c90.png" width="21"><strong>——<span style="color:red">可屏蔽中断响应</span>,输出、低电平有效</strong>CPU--&gt;中断响应周期</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">NMI</span></strong><strong>——<span style="color:red">非屏蔽中断请求</span>,输入、上升沿有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">有效,表示外界向CPU申请非屏蔽中断该中断请求不能被CPU屏蔽,所以优先级别高于INTR(可屏蔽中断).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>HOLD</strong><strong>——<span style="color:red">总线保持(即总线请求)</span>,输入、高电平有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">有效时,表总线请求设备向CPU申请占有总线;从有效回到无效时,表总线请求设备对总线的使用已结束,通知CPU收回对总线的控制权.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>HLDA</strong><strong>——<span style="color:red">总线保持响应(总线响应)</span>,输出、高电平有效</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">有效,表示CPU已响应总线请求并已将总线释放.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#00b050">8088</span></strong><strong><span style="color:#00b050">复位后CS＝FFFFH,IP＝0000H--程序入口在物理地址FFFF0H</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><a name="_Hlk162015489"><strong>MN/</strong></a><strong>MX</strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/a0ac14dacfd145598b9cd45e62e1b1e8.png" width="12"><strong>——<span style="color:red">组态选择</span>,输入</strong>高/低电平,8088引脚工作在最小/大组态</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>最小组态模式</strong><strong>à</strong>8088本身提供所有的系统总线信号</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>最大组态模式</strong><strong>à</strong>8088和总线控制器8288共同形成系统总线信号</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>最大模式vs最小模式的不同：MN/MX</strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/f0f34c1f54a64ffaa77a4c60e196f34c.png" width="12">信号高低不同；模式时序组成不同；总线直接提供者不同(小àcpu;大à8288)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">判断最大模式vs最小模式：</span></strong>cpu个数;<strong>MN/MX</strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/be05784a6b9148c8b1a39f2189a93400.png" width="12">接地or高电平(+Vcc)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><em>S</em></strong><strong>2</strong><strong>、</strong><strong><em>S</em></strong><strong>1</strong><strong>、</strong><strong><em>S</em>0</strong><img alt="" height="13" src="https://i-blog.csdnimg.cn/direct/c05d6aa7d4d54701a753beed5e54bdcf.png" width="42"><strong>——<span style="color:red">总线周期状态标志</span>,输出、三态</strong>CPU总线周期的操作类型</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>BHE</strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/10954d15ed3c4c0ab6bae8c8b123afda.png" width="17"><strong>——奇地址存储体的选择信号(相当于一根地址线),输出</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>[</strong><strong>以字节组织地址,字从偶字节开始存储]{按“规则字”存储}</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">规则字(非):低8位在偶(奇)地址中,高8位在奇(偶)地址中,1(2)个总线周期完成数据传输，选择信号是最低位地址A0。</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">第1个总线周期传送低字节,用到高8位数据线, 第2个总线周期传送高字节,用到低8 位数据线.<strong>8088</strong><strong>没有BHE</strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/10c87ea41f1349e1a069dc68e5bad571.png" width="17"><strong>信号</strong>.8086存储器结构</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#186059">8282</span></strong><strong><span style="color:#186059">三态锁存器[8位]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">锁存地址信息,为防止总线复用时,将数据/地址/状态给覆盖了</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#186059">8284</span></strong><strong><span style="color:#186059">时钟发生器</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">提供系统时钟CLK和其他系统时钟;同步RESET、同步READY</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#186059">8286</span></strong><strong><span style="color:#186059">并行双向总线驱动器/数据缓存器[8位]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">数据缓冲,增强数据总线的负载能力;控制数据传送方向;T2开始有效</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#186059">8288</span></strong><strong><span style="color:#186059">总线控制器(最大模式才用)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">最大模式时根据<strong><em>S</em></strong><strong>2</strong><strong>、</strong><strong><em>S</em></strong><strong>1</strong><strong>、</strong><strong><em>S</em>0</strong><img alt="" height="13" src="https://i-blog.csdnimg.cn/direct/93b1a6b03d9643b0b67844f6ba77bc52.png" width="42">的信号输出系统控制信号</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8086</strong>至少要<strong>3个8282</strong>来锁存8086的<strong>地址</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8088</strong>至少要<strong>2个8282</strong>来锁存8088的<strong>地址</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8086</strong>至少要<strong>2个8286</strong>来锁存8086的<strong>数据</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8088</strong>至少要<strong>1个8286</strong>来锁存8088的<strong>数据</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">8282</span></strong><strong><span style="color:#578d31">、8286都是8位的.8086的20条AB都在复用,16条DB也都在复用;8088的20条AB有12条在复用,8条DB也都在复用.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">8086</span></strong><strong><span style="color:#578d31">的第34脚为</span></strong><strong><span style="color:#578d31">BHE</span></strong><strong><span style="color:#578d31">/</span></strong><strong><span style="color:#578d31">S7</span></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/b1687aabee1f48e19b58a63566354e52.png" width="29"><strong><span style="color:#578d31">,是高8位数据总线的允许和状态信息复用引脚.8088为</span></strong><strong><span style="color:#578d31">SS0</span></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/b8e0ec9b90244421820e9f70e6ba2b24.png" width="13"><strong><span style="color:#578d31">.8086</span></strong><strong><span style="color:#578d31">的M/IO</span></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/fd1343b2d79b4378bfb1059702e80e38.png" width="9"><strong><span style="color:#578d31">与8088的IO/M</span></strong><img alt="" height="10" src="https://i-blog.csdnimg.cn/direct/0644b9c32d3347f58f6e00091debd9fa.png" width="7"><strong><span style="color:#578d31">意义正好相反.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">8088数据总线是8位的[在访问16位数据/地址的时间是8086的两倍],只有AD7~AD0是地址/数据复用线,A15~A8是8根地址线.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8086/8088</span></strong><strong><span style="color:#2d53a0">总线时序及形成</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>1.</strong><strong>指令周期</strong>①完整地执行完一条指令所用的时间②不同指令的指令周期时间长短可能不同③由若干总线周期组成</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>2.</strong><strong>总线周期(CPU周期)</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">CPU通过系统总线对存储器或接口进行一次访问所需要的时间</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>3.</strong><strong>时钟周期</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①CLK时钟信号的周期,也称T状态②CPU最小时间单位,一般等于时钟频率的倒数③IBM PC/XT时钟频率为4.77MHz,则T=210ns</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>4.</strong>8086/8088<strong>基本总线周期</strong>需要<strong>4个时钟周期</strong> T1、T2、T3和T4</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>5.</strong>当需要<strong>延长总线周期</strong>时插入<strong>等待状态Tw</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①若存储器的数据传输速度与CPU存取<strong>速度不匹配</strong>,<strong>READY</strong>在<strong>T2</strong>下降沿之前变为低.②CPU在T3的上升沿采样<strong>READY</strong>线.READY为低,自动插入1个Tw状态;READY为高,不插入TW,自动进入T4.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>6.<span style="color:#c00000">CPU</span></strong><strong><span style="color:#c00000">进行内部操作</span></strong>,无对外操作(不用总线)时,引脚处于<strong>空闲状态Ti</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①寄存器之间传输数据②没有总线控制权时</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8086/8088</span></strong><strong><span style="color:#2d53a0">寻址方式(针对操作数)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>立即数:</strong>常数/符号地址MOV AX, STRING 而STRING为存储单元的符号地址,若STRING代表的数值地址是2000H, 则该指令等同于MOV AX, [2000H]<strong>相对寻址中偏移量可用符号来表示</strong>;只可作源操作数,不可作目的操作数.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>立即寻址(其数据无物理地址）<span style="color:red">e.g. MOV AX 5678H</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">常用来给寄存器和存储单元赋值,操作数与操作码一起放在代码段.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>寄存器寻址(其数据无物理地址）<span style="color:red">e.g. MOV DS, AX</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">执行速度快, 用于存取寄存器中的数据,在指令中直接给出寄存器名.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>存储器寻址 </strong>操作数在主存储器中,指令需要给出操作数的地址信息</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>1.</strong><strong>直接寻址<span style="color:red">e.g. MOV AX, ES: [2000H]&nbsp; ;AX</span><span style="color:red">←ES:[2000H]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">操作数在存储单元中, 指令中操作数字段给出的是操作数的16位偏移地址EA.默认的段基地址在DS段寄存器, 可使用段超越前缀改变.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">用中括号包含有效地址, 表达存储单元的内容</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>2.</strong><strong>寄存器间接寻址<span style="color:red">e.g. MOV&nbsp; AH, [BP] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ;AH</span><span style="color:red">←SS:[BP]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">操作数在主存储器中,操作数的EA由<strong><span style="color:#c00000">BX</span><span style="color:#c00000">、BP、SI、DI</span></strong>中的一个指出</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#00b050">BX</span></strong><strong><span style="color:#00b050">、SI、DI,默认的段基地址在DS段寄存器, 可用段超越前缀改变</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#00b050">BP,</span></strong><strong><span style="color:#00b050">默认的段基地址在SS段寄存器, 可使用段超越前缀改变</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>3.</strong><strong>寄存器相对寻址<span style="color:red">e.g. MOV AX, [SI+06H]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ;AX</span><span style="color:red">←DS:[SI+06H]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">操作数在主存储器中, 操作数的<strong><span style="color:#c00000">EA = BX/BP/SI/DI + 8/16</span><span style="color:#c00000">位偏移量</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>4.</strong><strong>基址加变址寻址<span style="color:red">e.g. MOV AX, [BP][DI]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ;AX</span><span style="color:red">←SS:[BP+DI]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">操作数在主存储器中, 操作数的<strong><span style="color:#c00000">EA = BX/BP + SI/DI</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">由基址寄存器决定默认段寄存器,与变址寄存器无关.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#00b050">BX,</span></strong><strong><span style="color:#00b050">默认的段基地址在DS段寄存器, 可使用段超越前缀改变</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#00b050">BP,</span></strong><strong><span style="color:#00b050">默认的段基地址在SS段寄存器, 可使用段超越前缀改变</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>5.</strong><strong>相对基址加变址寻址<span style="color:red">eg.MOV AX,[BX+DI+6];AX</span><span style="color:red">←DS:[BX+DI+6]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">操作数在主存储器中, 操作数的<strong><span style="color:#c00000">EA=BX/BP+ SI/DI + 8/16</span><span style="color:#c00000">位偏移量</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>[</strong><strong>不允许将两个基址寄存器或两个变址寄存器组合在一起寻址]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>隐含寻址<span style="color:red">e.g. DAA&nbsp; [DAA</span><span style="color:red">的指令操作数为AL, 结果也存于AL中]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8086/8088</span></strong><strong><span style="color:#2d53a0">指令系统[99条指令]</span></strong><strong>复杂指令集计算机CISC;精简指令集计算机RISC</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#248f86">只有标志传送指令影响标志位</span></strong><strong><span style="color:red">e.g. MOV AX,0H&nbsp; ;ZF=0</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>数据传送指令(7条)[数据传送是最基本、最重要、最常使用的操作]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">通用传送指令(4)[提供方便灵活的通用传送操作]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">基本传送指令MOV[MOV dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">可完成8、16位数的传送;可使用各种寻址方式;不影响标志位</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①立即数传送 <strong><span style="color:red">MOV DX,0FFH&nbsp; ;DX</span><span style="color:red">←00FFH字</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②寄存器传送<strong><span style="color:red"> MOV CH, DL&nbsp; &nbsp; ;CH</span><span style="color:red">←DL 字节</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">③存储器传送 <strong><span style="color:red">MOV AL,[BX] ;AL</span><span style="color:red">←DS:[BX] </span></strong>&nbsp;<strong><span style="color:#578d31">[</span></strong><strong><span style="color:#578d31">存储器地址8位]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">④段寄存器传送 <strong><span style="color:red">MOV ES,AX ;ES</span><span style="color:red">←AX←DS</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">MOV指令传送功能图<strong>[明确指令是字节操作还是字操作]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="264" src="https://i-blog.csdnimg.cn/direct/213e71a078a040a584c1b19fdbbc765b.png" width="432">①存储单元之间不能直接传送[仅串操作指令可]②立即数不能作为目的操作数③段寄存器之间不能直接传送④不能将立即数直接传送给段寄存器⑤CS和IP不能作目的操作数[不能直接给CS赋值,CS,IP事关指令执行顺序]⑥源操作数和目的操作数的数据类型必须一致[同为字,或者同为字节]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">MOV BL,1000</span></strong><strong><span style="color:red">错误指令,因为1000&gt;256,为1个字</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">MOV AL, 0FFH</span></strong><strong><span style="color:red">正确指令,16进制数在计算机中想表示就must以数值开头,must在开头补0,这个0不占位</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">MOV AX, 0FFH</span></strong><strong><span style="color:red">正确指令&nbsp; MOV AX, 0FFFFH正确指令</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">字地址VS字节地址</span></strong>:XX地址是指内存中按照XX为单位划分的地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">字节地址是字地址的基本单位,一个字地址包含两个字节地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">e.g.字地址0x0000包含字节地址0x0000和0x0001.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">字节地址用于数据读写和操作,字地址用于存储指令和程序代码.&nbsp;</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">交换指令XCHG[XCHG dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">操作数可以是8、16位数;源和目的操作数可以是寄存器或存储器,但不能同时为存储器操作数;段寄存器、立即数不能参加交换</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">堆栈操作---建立堆栈,初始化SS和SP</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">[SS</span></strong><strong><span style="color:red">为16的倍数;SP是栈的大小=存储单元个数=字节的个数]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">[初始化时,SP不指向栈内,指向栈底再往下一个存储单元处e.g.堆栈(0000H-1FFFH),SP初始2000H,开始压入第一份数据,到1FFEH处]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">堆栈以<strong><span style="color:#c71d31">字</span></strong>为单位,采用<strong><span style="color:#c71d31">“先进后出”或“后进先出”</span></strong>存取操作方式.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>SP:</strong><strong>永远指向有数据的地方,在最开始的时候先指向栈底</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>BP</strong><strong>随机寻找;SP指定寻找栈顶&nbsp; </strong>字数据压入和弹出时,都小端模式</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">堆栈段常用来①临时存放数据②传递参数③保存和恢复寄存器</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">进栈指令PUSH[PUSH src] </span></strong>隐含操作数:目的操作数(默认)SS:[SP]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">① SP ← SP – 2② SS:[SP] ← src</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">src、dst可以是通用寄存器、段寄存器和存储单元.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">出栈指令POP[POP dst]</span></strong> 隐含操作数:源操作数(默认)SS:[SP]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">① dst← SS:[SP] ② SP ← SP + 2</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>CS</strong><strong>可入栈, 但不能从堆栈弹出数据到CS.</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">输入输出指令(2)[完成CPU与外设I/O端口的信息传送]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>PS:</strong><strong>存储器指令不可用于外设;外设指令不可用于存储器</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>端口寻址1.直接端口寻址</strong>:由指令中的8位数决定, 范围<strong>0~255</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>2.</strong><strong>间接端口寻址</strong>:由<strong>DX</strong>决定, 范围<strong>0~65535<span style="color:red">[</span><span style="color:red">端口地址超过2个字节,必须用间接,送去DX] </span></strong>使用间接端口寻址时, 应将端口地址给DX</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">输入或输出的数据必须放在累加器(AX/AL)中[CPU只能用累加器和端口进行传送]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">输入指令IN[IN ac,port]</span></strong>从端口输入字节或字到累加器</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">如果累加器为AL, 则从端口输入1字节</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">如果累加器为AX, 则从端口输入2字节,即 AL←port , AH ←port+1</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">输出指令OUT[OUT port,ac]</span></strong>将累加器的内容输出到端口</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">如果累加器为AL, 则输出AL内容→port[1字节]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">如果累加器为AX, 则AL → port, AH→ port+1[2字节]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">地址传送指令(1)[传送操作数的地址]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">地址传送指令LEA[LEA reg,src]</span></strong>将存储器操作数src的有效地址送至指定的16位通用寄存器reg [只有存储器操作数才有有效地址EA]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">对比e.g.&nbsp; </span></strong><strong><span style="color:#c00000">LEA</span></strong><strong><span style="color:#c00000">指令取地址;MOV指令取内容</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">符号地址BUFFER 内容:1234H;地址:0100H&nbsp; [0100H]=1234H</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">LEA &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BX, BUFFER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MOV &nbsp; BX, BUFFER</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">LEA指令的结果: (BX)=0100H&nbsp;&nbsp; MOV指令的结果: (BX)=1234H</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>算术运算指令(8条)[使用时留心有关状态标志]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">加减法指令(‘3+’&amp;‘5-’)[执行字或字节的加法、减法运算]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="68" src="https://i-blog.csdnimg.cn/direct/3d0b7b7c0954461a95998f4753c8fafb.jpeg" width="194"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">不带进(借)位的加减法指令ADD/SUB[ADD dst,src&nbsp; SUB dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">带进(借)位的加减法指令ADC/SBB[ADC dst,src&nbsp; SBB dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">主要用途是完成多字节加、减法</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">ADC加法: dst ← dst + src + CF SBB减法: dst ← dst - src – CF</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">加1和减1指令INC/DEC[INC dst&nbsp; DEC dst]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">求补指令NEG[NEG dst]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">比较指令CMP[CMP dst,src] </span></strong>功能: dst - src;比较指令通过减法运算<strong>影响状态标志</strong>, 比较两个操作数的大小关系;<strong>常与转移指令结合使用</strong>.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>逻辑运算和移位指令(13条)[按位进行操作,位与位之间无进或借位]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">AND</span></strong><strong><span style="color:#578d31">可用于复位(同0相与)某些位而不影响其他位.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">OR</span></strong><strong><span style="color:#578d31">可用于置位(同1相或)某些位而不影响其他位.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">XOR</span></strong><strong><span style="color:#578d31">可用于求反(同1相异或)某些位而不影响其他位.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">逻辑运算指令(5)[执行与、或、非等逻辑运算]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>NOT</strong><strong>指令对标志位无影响</strong>.其余指令执行后,总是使<strong>CF=OF=0,</strong>根据运算结果设置SF、ZF、PF.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">AND</span></strong><strong><span style="color:#c71d31">指令[AND dst,src]&nbsp;&nbsp; OR指令[OR dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">测试指令TEST[TEST dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">功能: dst &amp; src;对两个操作数执行逻辑与运算, 结果<strong>不送回</strong>给目的操作数;仅影响标志位.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">[AND与TEST指令的关系,同SUB与CMP指令的关系一样.]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">XOR</span></strong><strong><span style="color:#c71d31">指令[XOR dst,src]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">逻辑异或运算[只有相异或的两位不相同,结果才是1;否则,结果为0]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">NOT</span></strong><strong><span style="color:#c71d31">指令[NOT dst]&nbsp; </span></strong>功能: 按位取反</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">移位指令(2+2)[将操作数移动1位或多位, 分别具有左或右移操作]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">移位指令的操作数可以是8/16位的通用寄存器或存储器.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>移位次数要么1,要么CL. </strong>影响CF、OF,根据结果影响SF、PF、ZF</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">逻辑左移1位=无符号数乘以2&nbsp; 逻辑右移1位=无符号数除以2</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">逻辑左移指令SHL[SHL dst,1或CL]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">功能:dst左移1/CL位, 最低位补0, 最高位→CF</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">逻辑右移指令SHR[SHR dst,1或CL]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">功能:dst右移1/CL位, 最高位补0, 最低位→CF</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">算术左移指令SAL[SAL dst,1或CL]&nbsp;&nbsp;&nbsp; </span></strong><strong>=SHL</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">算术右移指令SAR[SAR dst,1或CL]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">功能:dst右移1/CL位, 最高位不变[相当于补充符号位], 最低位→CF</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>移位指令的应用</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">e.g. 将AL寄存器中的无符号数乘以10[10=8+2=移3位+移1位]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>实现寄存器清零:</strong>①和自身异或(CF=0)②和自身相减③和0逻辑相与</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">循环移位指令(2+2)[类似移位指令, 但要将从一端移出的位返回到另一端形成循环]</span></strong>影响标志CF, 但不影响SF、ZF、PF、AF标志.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">不带进位的循环移位-小循环ROL/ROR[ROL dst,1或CL&nbsp; ROR dst,1或CL]CF不参与循环</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="88" src="https://i-blog.csdnimg.cn/direct/517b94b35a7840d68f5771e0df3b88af.png" width="100"><img alt="" height="87" src="https://i-blog.csdnimg.cn/direct/4c584c91a7be46618be7ef96e1c164ca.png" width="86"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">带进位的循环移位-大循环RCL/RCR[RCL dst,1或CL&nbsp; RCR dst,1或CL]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></strong><strong>CF</strong><strong>参与循环</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>循环移位指令的应用 </strong>e.g. 将DX.AX中32位无符号数左移一位[注意进位] SHL AX,1&nbsp;&nbsp;&nbsp;&nbsp; RCL DX,1</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>控制转移指令(22)[改变指令的顺序执行(改变IP或CS值), 用于实现分支、循环等程序结构]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">除中断指令外, 其他指令均不影响标志位.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">★8086/8088中, 指令的执行顺序是由</span></strong><strong><span style="color:red">CS:IP</span></strong><strong><span style="color:#2d53a0">决定的.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>转移地址寻址</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">控制转移指令需要确定转移的目标地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">目标地址可以在段内, 也可以跨段(段间).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">段内转移只修改IP, 而段间转移要修改CS和IP.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>1.</strong><strong>段内直接寻址(相对寻址) <span style="color:red">段内转移只修改IP, CS内容不变</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">指令码中包含一个8/16位偏移量disp.<strong><span style="color:red">转移的目标地址=IP+disp</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">段内短转移:disp为8位, -128～+127</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">段内近转移:disp为16位, -32768～+32767</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">①IP的当前值是指从存储器中取出转移指令后的IP值, 实际上是下一条指令的地址.②disp为带符号数, 用补码表示.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>2.</strong><strong>段内间接寻址 </strong>转移的目标地址在<strong>16位寄存器或存储单元</strong>中</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>3.</strong><strong>段间直接寻址 <span style="color:red">段间转移, 需要修改CS和IP</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">转移的目标地址直接由<strong>指令码形式地址</strong>提供.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>4.</strong><strong>段间间接寻址 </strong>转移的目标地址由<strong>4个连续字节存储单元(32位)</strong>提供.前2个字节单元送入IP, 后2个字节单元送入CS.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">无条件转移指令(1)</span></strong><strong><span style="color:#c71d31">JMP[JMP label]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">条件转移指令(18)</span></strong><strong><span style="color:#c71d31">Jcc [Jcc label]</span></strong><strong>(cc</strong><strong>表示某种条件,若条件满足, 发生转移(IP←IP＋8位位移量(label));否则, 顺序执行)</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">label只支持段内直接短转移寻址方式, 即相对短转移.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">Jcc指令不影响标志, 但利用标志.根据利用的标志位不同, 分三种情况:①判断单标志位状态②比较无符号数高低③比较带符号数大小</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="87" src="https://i-blog.csdnimg.cn/direct/8e296be769a44e8ebbd10857b342cefb.png" width="119"><img alt="" height="87" src="https://i-blog.csdnimg.cn/direct/00c30b87cc66406688f23942b9ab0687.png" width="122"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">循环控制指令(1)[一段程序代码多次重复执行就是循环]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">隐含使用<strong>CX</strong>作为循环计数器.转移的目标操作数用相对短转移寻址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">LOOP[LOOP label]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①CX←CX-1[虽然有减1操作, 但不影响标志位！]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②若CX≠0, 则转移; 否则, 顺序执行.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">过程调用与返回指令(2)[主程序可以调用一个子程序, 子程序执行完毕后要返回主程序调用处继续往下执行]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">调用指令CALL[CALL label](入栈方式与PUSH类似)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①保存断点地址</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">段内调用只需要保存断点IP.&nbsp;&nbsp; SS←SP-2&nbsp;&nbsp; SS:[SP]←当前IP</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">段间调用需要保存断点地址的CS:IP.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">SP←SP-2, SS:[SP]←当前CS&nbsp;&nbsp; SP←SP-2, SS:[SP]←当前IP</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②转移, 类似JMP&nbsp;&nbsp; 段内调用只改变IP, 段间调用改变CS和IP.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">返回指令RET[RET [n]](相当于C语言的return)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">如果带参数n, 在弹出断点地址后, 还需执行 SP ←SP + n.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">JMP指令有去无回CALL指令需返回,利用堆栈保存返回地址</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">中断指令(2)[改变程序执行顺序]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">8088CPU支持256个中断, 每个中断用一个编号(中断向量号)区别.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">中断调用指令INT[INT n]</span></strong>产生n号中断.主程序使用, n为中断向量号</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">中断返回指令IRET[IRET]</span></strong>实现中断返回.中断服务程序使用.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>处理器控制指令(2)[对CPU进行控制, 如控制状态标志位、暂停等]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">空操作(1)[通常用来延时, 或者取代其他指令以便调试]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">NOP</span></strong><strong><span style="color:#c71d31">指令功能:空操作, 占用3个时钟周期.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">操作数类型(数据是操作数的基本组成部分)</span></strong><strong><span style="color:red">操作数必须以数字开头</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">常量(出现在汇编程序中的固定值)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">数字常量;字符串常量，数值是每个字符对应的ASCII码值,<strong>每一个字符占一个存储空间.按字符顺序存储</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">变量(实质上是指内存单元的数据) 类型:BYTE、WORD、DWORD</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>使用变量[变量具有存储单元的逻辑地址] </strong>通过变量名<strong>引用其指向的首个数据;</strong>通过变量名加减位移量存取以首个数据为基地址的前后数据;<strong><span style="color:red">加减位移量的单位是字节</span></strong>,跟变量类型无关.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>数值表达式结果=1个确定的数值,地址表达式结果=1个存储器地址</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">算术运算符(5)[+、-、*、/、MOD(取余)]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">逻辑运算符(4)[AND、OR、NOT、XOR]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>对常量进行按位逻辑运算, 对地址进行逻辑运算没有意义</strong>.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">不要把逻辑运算符与同样名称的CPU指令相混淆！</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">e.g.MOV AX, 12H AND 0FH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ;MOV AX,02H</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">OR&nbsp; BX,&nbsp; 01H OR 20H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ;OR BX, 21H</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">分析运算符(5)[OFFSET、SEG、TYPE、SIZE、LENGTH] </span></strong>运算对象=存储器操作数.运算符加在存储器操作数之前, 返回结果为一个数值.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">OFFSET[</span></strong><strong><span style="color:#c71d31">返回变量或标号的偏移地址]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">SEG[</span></strong><strong><span style="color:#c71d31">返回变量或标号的段基地址]&nbsp; SIZE[返回变量所占的字节数]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">合成运算符[PTR](类似C语言中的强制转换)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">修改变量或标号的属性.为同个存储单元赋予不同的类型属性.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">只在当前指令内有效. <strong><span style="color:red">e.g. INC&nbsp; BYTE PTR [BX][SI]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c55e10">短转移运算符(1)[SHORT] </span></strong>转移的范围为<strong>-128～+127</strong>.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>数据定义语句(4)</strong><strong>[</strong><strong>定义变量, 为变量分配存储空间, 也可给存储单元赋初值]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">定义字节DB</span></strong>--每个操作数占1个字节,可以是0 ~ 255的无符号数,或是-128 ~ +127带符号数,也可以是字符串常数</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">定义字&nbsp; DW</span></strong>--每个操作数占2个字节,可以是0~65535的无符号数,或是-32768 ~ +32767带符号数...</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">定义双字DD</span></strong>--每个操作数占4个字节</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>[</strong><strong>变量名] 伪指令 [操作数,…]</strong>操作数从变量名地址按字节连续存放</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">问号? [可作数据定义语句操作数]</span></strong><strong><span style="color:#578d31">仅给变量分配存储单元, 不赋初值</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">重复操作符DUP[n DUP(初值表)]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>符号定义语句(1)[给一个符号重新命名,类似C语言中的宏定义]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">等值语句EQU[符号名&nbsp; EQU&nbsp; 表达式]</span></strong><strong><span style="color:#578d31">[PS:</span></strong><strong><span style="color:#578d31">该语句不占用存储空间]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">[不允许对同一个符号重复定义]<strong>段定义语句(3)</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">定义语句SEGMENT,ENDS[段名SEGMENT [参数] ...... 段名 ENDS]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">段内偏移地址默认从0000H开始,段名DATA具有段基地址的数值</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">一个可执行程序必须至少有一个代码段。</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">ASSUME</span></strong><strong><span style="color:#c71d31">语句[ASSUME 段寄存器名 : 段名,……]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">明确段寄存器与逻辑段之间的对应关系.<strong>并不是给段寄存器赋初值</strong>！</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">段寄存器初值的装入</span></strong>1.DS、ES和SS--段寄存器赋值的指令</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">2.CS和IP--汇编程序,按照END伪指令指定的地址来完成.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>其他伪指令(3)<span style="color:#c71d31">程序计数器$[表示位置计数器的当前值]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">记录正在汇编的数据或指令目标代码的段内偏移量.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">定位语句ORG[ORG 表达式][控制位置计数器]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">把表达式的值赋给当前位置计数器$.汇编程序将表达式的值作为新的起始地址, 连续存放数据, 直到出现一个新的ORG.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c71d31">汇编结束语句END[END 标号] </span></strong>标志整个源程序的结束, 标号提供CS和IP的初值, 作为程序执行时第一条要执行的指令的地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">程序终止和汇编结束是两码事！</span></strong>程序的开始--标号指明</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">程序的终止--应用程序执行结束, 将控制权交还操作系统.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="77" src="https://i-blog.csdnimg.cn/direct/006b105b311647a28b17382feddced6e.png" width="134"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">汇编结束--源程序的最后一条END伪指令, 如:END START</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="155" src="https://i-blog.csdnimg.cn/direct/d689ec23959446bca3f9fc5869b2f0c9.png" width="188"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">系统功能调用</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="32" src="https://i-blog.csdnimg.cn/direct/f519842b1f164eba92adeff2dd6ec6e8.png" width="83"><img alt="" height="32" src="https://i-blog.csdnimg.cn/direct/5660379aedee47329c563452e1736337.png" width="82"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>双分支结构</strong>-注意第1个分支体后一定要有JMP指令跳到第2个分支体后.<strong>[n</strong><strong>个分支语句,n个标号]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>循环程序设计</strong>-3个部分:循环初始化、循环体、循环控制[关键]</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>1.</strong><strong>计数控制循环[循环指令LOOP][利用循环次数作为控制条件]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">方法:初始化: 将循环次数送入CX;循环体;循环控制:用LOOP指令对CX减1,并判断是否为0</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>2.</strong><strong>条件控制循环[条件转移指令][利用特定条件判断循环是否结束]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#248f86">综合案例[在N个16位带符号数中找出其中的最大、小值,分别放在MAX、MIN单元中]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">思路:取第一个数送到MAX、MIN;依次取出后面的数, 并分别与MAX、MIN比较;如果大于MAX, 则用此数更新MAX;如果小于MIN, 则用此数更新MIN.寄存器安排:BX: 存放存储器地址,AX: 当前最大值, DX: 当前最小值,CX: 循环次数</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="81" src="https://i-blog.csdnimg.cn/direct/791bd4723d2d49cd81a2def45f26844e.png" width="107"><img alt="" height="70" src="https://i-blog.csdnimg.cn/direct/c49c2405755a4aa7afa649007dbe3135.png" width="110"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="80" src="https://i-blog.csdnimg.cn/direct/1addc783a3ba45ad8143e06a88e2a86e.png" width="106"><img alt="" height="95" src="https://i-blog.csdnimg.cn/direct/bb801c6bbd3c422d8a898098b2db5828.png" width="116"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="134" src="https://i-blog.csdnimg.cn/direct/555f2afe001e471fa21231f2eaedf8c1.jpeg" width="239"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>cache</strong><strong>的速度与cpu同一数量级,与内存相差2个数量级.</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>RAM</strong><img alt="" height="57" src="https://i-blog.csdnimg.cn/direct/dbba920ef4ab4e28a0233235e9cc7aa3.png" width="183"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>ROM </strong>掩膜ROM:信息在出厂时制作在芯片中,不可更改.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">PROM:允许一次编程,此后不可更改.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">EPROM:用紫外光擦除,擦除后可编程,允许用户多次擦除和编程.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">EEPROM:采用加电方法在线进行擦除和编程,也可多次擦写.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">Flash Memory(闪存):能快速擦写的EEPROM,但只能按块(Block)擦除.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">存储器的性能指标[容量、存取速度、可靠性、功耗]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">容量是指存储器芯片上能存储的二进制数位数,一般用<strong><span style="color:#c00000">n</span><span style="color:#c00000">×m</span></strong>表示</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">芯片的存储容量 = 存储单元数×存储单元的位数＝2n×m</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">n:</span></strong><strong><span style="color:#578d31">地址线根数</span></strong><strong><span style="color:red">多少个单元</span></strong><strong><span style="color:#578d31">m:</span></strong><strong><span style="color:#578d31">数据线根数</span></strong><strong><span style="color:red">每单元可存储的二进制位数</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">每个存储单元具有一个唯一的地址,可存储1位或多位二进制数据.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>静态RAM(SRAM)</strong>“字结构”存储矩阵</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">每个存储单元存放多位(4、8、16等);每个存储单元具有一个地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>动态RAM(DRAM)</strong>“位结构”存储体</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">“读出再生放大电路”刷新.每个存储单元存放1位;8个存储芯片构成一个字节单元;每个字节存储单元具有一个地址</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">芯片与CPU连接 </span></strong><strong><span style="color:#c00000">位扩充=“分组”&nbsp; 地址扩充或字扩充=“每组多少个”</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>片内寻址的地址范围为数据总线从全0变到全1的范围.</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>线选法优缺点</strong>:构成简单;有地址重叠,地址空间严重浪费;地址有可能不连续. 原因:有些高位地址线没有用、可任意.&nbsp; <strong>局部/部分译码:</strong>仍存在地址重叠.可简化电路的设计.但系统部分地址空间将被浪费.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">★★★存储器与CPU连接基本步骤</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①选择合适的芯片,计算所需要芯片的数量②确定分组,即进行数据位的扩充③画出地址分配图/表④确定片选、字选所需要的地址线</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">⑤画出片选译码电路⑥画出存储器与AB、DB、CB的接口连线图</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">★全译码方法总结</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①连地址线(片内译码全部从低地址线开始连)②未用的地址线从低往高3条分别连A、B、C③顺序为CBA-&gt;连芯片的片选④剩余全部地址线,“1”全用与门连到高使能端;“0”全用或门连到低使能端;连到低使能端⑤PS:若是全“1”/“0”,单独拉1条地址线出来用非门连接即可</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8088/8086</span></strong><strong><span style="color:#2d53a0">的I/O端口&nbsp; </span></strong>地址线为16根</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">端口最多为216＝65536(64K)个端口号为0000H ~ FFFFH</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">每个端口用于传送一个字节的外设数据. 地址线只用10条A0～A9</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>输入输出传送方式</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">查询传送方式(条件传送方式)</span></strong>CPU需要先查询外设的工作状态,然后在外设就绪后实现数据输入或输出.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>就绪的含义&nbsp; 输入场合[READY] </strong>说明输入接口已准备好送往CPU的数据,正等着CPU来读取.也可用接口中数据缓冲器已“满”来描述.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>输出场合[BUSY] </strong>说明输出接口已做好准备,等待接收CPU要输出的数据.也可用接口数据缓冲器已“空”、或外设“闲”或不“忙”来描述.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">1 查询环节--寻址状态端口;读取状态寄存器的标志位;若不就绪就继续查询,直至就绪</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">2 传送环节--寻址数据端口;输入:通过输入指令从数据端口读入数据;输出:通过输出指令向数据端口输出数据</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">!!![</span></strong><strong><span style="color:#c00000">查询输入/出接口]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="138" src="https://i-blog.csdnimg.cn/direct/3fb42ea1b47f4fb3ac8e9df09fa2f37e.png" width="225"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="130" src="https://i-blog.csdnimg.cn/direct/9141218825cc418482201bb241eb79d0.jpeg" width="230"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">[查询接口综合举例]<img alt="" height="39" src="https://i-blog.csdnimg.cn/direct/c615ef1bb20847c098f430e1f9f75a9a.png" width="138"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="90" src="https://i-blog.csdnimg.cn/direct/9ac099b303c64f7c8af4c357259f47be.png" width="242"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">DMA传送方式：CPU对DMA控制器进行初始化设置.外设、DMAC和CPU三者通过应答信号建立联系后,CPU将总线交给DMAC控制.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">DMA读存储器:存储器 → 外设 DMA写存储器:存储器 ← 外设</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>无条件传送方式小结</strong><img alt="" height="13" src="https://i-blog.csdnimg.cn/direct/60432ea40b6a48c09bc46f648efb7061.png" width="83"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">硬件结构与软件设计均很简单,但传送可靠性差.常用于同步传送系统和开放式传送系统中.如广告牌、LED灯.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>查询传送方式小结</strong><img alt="" height="31" src="https://i-blog.csdnimg.cn/direct/7531d4fb80c84ab1b2cac2d803c78d5d.png" width="100"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">传送数据可靠性很高,效率不高.常用在任务比较单一的系统中.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>中断传送方式小结</strong><img alt="" height="59" src="https://i-blog.csdnimg.cn/direct/6bf96b17faa94605aeac968074ef8207.png" width="114">可靠性高,效率也高.常用于外设工作速度比CPU慢很多且传送数据量不大的系统中.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>DMA传送方式小结</strong><img alt="" height="72" src="https://i-blog.csdnimg.cn/direct/446ae0ff010648938b260cbeac0ae1eb.png" width="135"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">可靠性和效率都很高,但硬件电路复杂.常用于传送速度高、数据量大的系统.如硬盘,光盘,高速数据采集系统、高速通信系统、图像处理等.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">I/O端口地址译码与读写控制</span></strong><img alt="" height="49" src="https://i-blog.csdnimg.cn/direct/c7cc3afe0cc443139f9ab098e29080b1.png" width="132"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#578d31">开关式的可选择地址译码--&gt;开关闭合,电阻连通,连接芯片处的信号Q0~Q5值为0</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">中断种类:外部事件,程序的预先安排;中断作用:速度匹配、分时操作、实时处理、故障处理;中断源:引起中断的原因或发出中断申请的来源<img alt="" height="14" src="https://i-blog.csdnimg.cn/direct/6edc586006d742bcb5e28cf9ae035de7.png" width="108"><img alt="" height="32" src="https://i-blog.csdnimg.cn/direct/bb78b62cdc73492481313aecd628ad21.png" width="108">;异常</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">PC</span></strong><strong><span style="color:#2d53a0">系列机的中断结构</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①采用矢量中断机制;②能够处理256个中断;③用中断矢量号0 ~ 255区别;④可屏蔽中断采用中断控制器8259A实现优先权管理.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8086/8088的中断优先权</strong><img alt="" height="62" src="https://i-blog.csdnimg.cn/direct/e48617d507aa4a38ae42a9dffabfbf7c.png" width="87"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>中断处理过程(以外部中断请求为例)</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>中断请求 </strong>外部设备发出中断请求信号要具备以下两个条件:外部设备工作已经告一段落;系统允许该外设发出中断请求.多个中断源同时提出中断申请,按照预先设定的优先级顺序排队.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>中断排队 </strong>CPU识别中断源:软件方法(中断查询) 硬件方法(矢量中断)<strong>中断响应 </strong>经中断排队后, CPU收到一个当前申请中断的中断源中优先级别最高的中断请求信号,若满足条件,则中止执行现行程序,响应中断申请.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="47" src="https://i-blog.csdnimg.cn/direct/38c1f2974eb343a88914872e57ae936f.png" width="92"><img alt="" height="39" src="https://i-blog.csdnimg.cn/direct/7e0e810deb27478097b2d98ce37f5b27.png" width="92"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>响应步骤:</strong>①标志寄存器内容入栈(硬件自动完成)②IF清零(硬件自动完成)③保护断点,即当前CS、IP入栈(硬件自动完成)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:red">④寻找中断服务程序入口地址(软件查询、<u>矢量中断8086/8088</u>)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8086/8088</span></strong><strong><span style="color:#2d53a0">的中断矢量表</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①中断矢量:中断服务程序的入口地址(段基址:偏移地址).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②每一个中断服务程序都有一个唯一确定的入口地址.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">③每个入口地址占用4个字节.[偏移地址在低位字;段地址在高位字</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">④8086/8088 CPU把所有中断矢量集中放到物理地址为00000H~003FFH的存储区域内.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">⑤256个中断占用1KB区域,就形成中断矢量表.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">中断服务程序入口地址:</span></strong><strong><span style="color:#578d31">矢量号为N的中断矢量的存放地址＝N×4</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8253</strong><strong>的特点:3个独立的16位计数器通道;每个计数器有6种工作方式;可按二进制或十进制(BCD码)计数</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>计数器</strong>①计数初值存于<strong><span style="color:#c00000">初值寄存器</span></strong>;②在计数过程中,<strong><span style="color:#c00000">减1计数器</span></strong>的值不断递减,而初值寄存器中的初值不变;③<strong><span style="color:#c00000">输出锁存器</span></strong>用于写入锁存命令时,锁定当前计数值.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="59" src="https://i-blog.csdnimg.cn/direct/caa21143ee7f42ab8f0e39285391e98b.png" width="198"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8253</span></strong><strong><span style="color:#2d53a0">的编程&nbsp;&nbsp; </span></strong>8253必须初始化编程,才能正常工作</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">写入方式控制字[控制字写入控制字I/O地址(A1A0＝11]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>[</strong><strong>控制端口地址是I/O端口地址的最高位]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>写入计数初值[计数值写入计数器各自的I/O地址]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">选择二进制,计数值范围:0000H~FFFFH;0000H是最大值,代表65536</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>读取计数值[注意读写格式和计数数制]</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">对8位数据线,读取16位计数值需分两次.由于计数在不断进行,因此应将当前计数值<strong>先锁存,然后读取</strong>.向控制字I/O地址:给8253写入锁存命令[D5D4=00]；从计数器I/O地址:读取锁存的计数值.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>读装入的初始值[直接读操作] </strong>8253的每种工作方式的过程类似:⑴设定工作方式⑵设定计数初值⑶启动⑷计数初值进入减1计数器⑸每输入一个时钟计数器减1的计数过程⑹计数过程结束</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">！方式2-频率发生器[OUT的频率为CLK的1/n]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="78" src="https://i-blog.csdnimg.cn/direct/001c53318c4049b58e64f760d870fc73.png" width="150"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#c00000">！方式3-方波发生器[OUT的频率为CLK的1/n]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">与方式2基本相同,不同之处在于:①工作在方式3对 OUT 引脚输出的不是一个时钟周期的低电平,而是占空比为1:1或近似1∶1的方波.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②当计数初值为偶数时,输出在前一半的计数过程中为高电平,在后一半的计数过程中为低电平;当计数初值为奇数时,在前一半加1的计数过程中,输出为高电平,后一半减1的计数过程中为低电平.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#248f86">案例[某应用系统中8253端口地址为304H～307H,输入时钟CLK为1MHz周期脉冲信号,利用8253做一个秒信号发生器,要求输出占空比为1:1的1Hz方波信号]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">输入频率:1MHz 输出波形:<img alt="" height="22" src="https://i-blog.csdnimg.cn/direct/c1a30887519846c0ac5d2c5cef197e13.png" width="115"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">工作方式:采用方式3;分频系数: N=1000000/1=1000,000&gt;65536</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">解决方法:采用两个计数通道;计数器0/1分频系数均为1000</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="91" src="https://i-blog.csdnimg.cn/direct/9ed8046324654ee2b283b876cdddb236.png" width="113"><img alt="" height="67" src="https://i-blog.csdnimg.cn/direct/be39d8b4fc11498fa9571e8f7dca9ee4.png" width="113"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8255A</span></strong><strong><span style="color:#2d53a0">与系统的连接图</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="94" src="https://i-blog.csdnimg.cn/direct/1312d44925374302ad0d0dca596a4240.png" width="173"><img alt="" height="54" src="https://i-blog.csdnimg.cn/direct/a6dd451057c3415ab6669cd5caf0d28a.png" width="169"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8255A</span></strong><strong><span style="color:#2d53a0">的内部结构</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="120" src="https://i-blog.csdnimg.cn/direct/ba71c22910ad460fb1bb61ac5cfa1479.png" width="194"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="26" src="https://i-blog.csdnimg.cn/direct/b076c54d4e524c58ba3419c95422808b.png" width="103"><img alt="" height="25" src="https://i-blog.csdnimg.cn/direct/3203f6796b054069af500b2d59b0553c.png" width="99"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">PA口和PB口的输入/输出都具有数据锁存能力;PC口输出有锁存能力,而输入没有锁存能力(仅有缓冲能力).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8255</span></strong><strong><span style="color:#2d53a0">的输入输出工作方式</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>方式0:基本输入输出方式,适于无条件传送和查询方式的接口电路</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①8255A的24条I/O线全部由用户分配功能.②端口信号线之间无固定的时序关系.③<strong>输出锁存,输入只有缓冲能力而无锁存功能</strong>.④<strong>单向</strong> I/O,一次初始化只能指定某一端口作输入或作输出,不能使该端口同时既作输入又作输出.⑤分成彼此独立的两个8位和两个4位并行口.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">⑥只能把C口的高4位为一组或低4位为一组同时输入或输出.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8255</span></strong><strong><span style="color:#2d53a0">的编程控制</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">8255A的控制寄存器控制着它3个端口的工作方式和数据传送方式.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">8255A的编程①初始化编程:设置工作方式,写入控制端口(A1A0=11)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">②工作过程中:读写数据端口</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#3a5e21">8255A</span></strong><strong><span style="color:#3a5e21">的初始化编程——方式控制字(D7=1)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">初始化的程序段: MOV DX, 63H ;假设控制端口为63H</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">MOV AL, 9BH ;方式控制字为9BH&nbsp;&nbsp; OUT DX, AL;送到控制端口</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">读写数据端口(A、B)——通过各个数据端口进行</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">初始化编程后:当数据端口作为输入接口时,执行输入IN指令得到外设数据;当数据端口作为输出接口时,执行输出OUT指令将数据送给输出设备.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">8255A具有锁存输出数据的能力;对输出方式的端口同样可以输入;但不是读取外设数据,而是读取上次CPU给外设的数据.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#248f86">案例[对输出端口B的PB5位置位,假设端口B的地址为301H]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">1.mov&nbsp; dx, 301h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.in&nbsp; al, dx;读出B端口原输出内容</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">3.or&nbsp; al, 20h&nbsp; ;使PB5＝1&nbsp; 4.out&nbsp; dx, al&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ;输出新的内容</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#3a5e21">读写端口C——按位置位/复位控制字(D7=0)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">C端口被分成两个4位端口.这两个端口只能以方式0工作,可分别选择输入或输出.&nbsp;&nbsp; 对端口C的数据输出有两种办法:</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">(1)通过端口C的I/O地址:向C端口直接写入字节数据,数据被写进C端口的输出锁存器,并从输出引脚输出,但对设置为输入的引脚无效.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">(2)通过控制端口:向C端口写入按位置位/复位控制字,使C端口的某个引脚输出1或0.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">按位置位/复位控制字写入控制端口(A1A0=11);特别便于置位/复位内部中断允许触发器</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>读取的C端口数据有两种情况:</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">(1)未被A和B端口征用的引脚--将从定义为输入的端口读到引脚输入信息;将从定义为输出的端口读到输出锁存器中的信息.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">(2)被A和B端口征用的引脚--将读到反映8255A状态的状态字.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#248f86">案例[若需要禁止中断请求,则置INTEA=0,则PC4=0]</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">MOV&nbsp;&nbsp; DX,303H&nbsp;&nbsp;&nbsp; ;8255A命令口</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">MOV&nbsp;&nbsp; AL,00001000B;PC4=0,禁止中断请求&nbsp;&nbsp; OUT&nbsp;&nbsp;&nbsp; DX,AL</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">8255A</span></strong><strong><span style="color:#2d53a0">的应用——驱动LED数码管</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">①发光二极管LED是最简单的显示设备.由7－8段LED就可以组成的LED显示器.②顺时针分别称为a、b、c、d、e、f、g.有的产品还附带有一个小数点dp.③通过7或8个发光段的不同组合:主要显示0~9;可以显示A~F;还可显示个别特殊字符,如－、P 等</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>8</strong><strong>段LED数码管的结构</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="80" src="https://i-blog.csdnimg.cn/direct/d1426bfb5fd7419b86d52495510695eb.png" width="160"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>字形码/段码</strong>:为了达到显示某一字形的目的,需要从接口中输出不同的数码.LED显示器与数据线的连接有如下对应关系:a~g分别接数据线D0~D6 ,dp接D7.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">例如,显示“2”,<img alt="" height="17" src="https://i-blog.csdnimg.cn/direct/f665cbd9820a443ab3728377d01ee335.png" width="10">用共阴极接法,应D7D6D5D4D3D2D1D0=01011011B</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">用共阳极接法,应D7D6D5D4D3D2D1D0=10100100B</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>单个LED数码管的显示</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="74" src="https://i-blog.csdnimg.cn/direct/100e4d9fe99a4db4a3819a271552566c.png" width="135"><img alt="" height="31" src="https://i-blog.csdnimg.cn/direct/a44a69068e004c59971562d8c0d86159.png" width="92"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>多位LED显示器接口</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>2</strong><strong>种基本方法:</strong>采用多个独立的并行输出端口来驱动;动态扫描、分时循环显示</p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="116" src="https://i-blog.csdnimg.cn/direct/f13835b4076244c181e5e87af559b88a.png" width="190"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>位控制端口(端口B) </strong>控制哪个(位)数码管显示;当位控制端口的控制码某位为低电平时,经反相驱动,便在相应数码管的阳极加上了高电平,这个数码管就可以显示数据.<img alt="" height="29" src="https://i-blog.csdnimg.cn/direct/6238bd1abb564b46afc54fd72b0901d7.png" width="142"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>段码控制端口(端口A) </strong>控制哪些段显示,决定具体显示什么数码;此端口由8个数码管共用.<strong><span style="color:#c00000">通过位、段码控制端口的共同作用才能确定哪个数码管显示什么数码.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="31" src="https://i-blog.csdnimg.cn/direct/4b8121e35a7d4dc4beb20a4071fb1da4.png" width="130">利用上述接口电路,只要设计相应的接口驱动软件加以控制,就可实现所需要的动态扫描、分时显示.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>准备工作:</strong>建立显示数据缓冲区,保存要显示的字符;建立段码表,以供查询要显示字符所对应的段码.<img alt="" height="76" src="https://i-blog.csdnimg.cn/direct/a982931d550a448db30da7ed8f664732.png" width="51"><img alt="" height="80" src="https://i-blog.csdnimg.cn/direct/0b13da79dae94914ac3d6f14d00240f4.png" width="49"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>接口程序</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="82" src="https://i-blog.csdnimg.cn/direct/d21e1e32ffe34d15945770f47009d0d6.png" width="111"><img alt="" height="100" src="https://i-blog.csdnimg.cn/direct/587ba3fbeceb41828a653332c8bbb009.png" width="129"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><img alt="" height="108" src="https://i-blog.csdnimg.cn/direct/ca0c169e5c334b3d87dd985970fdac16.png" width="162"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong><span style="color:#2d53a0">异步通信协议(起步式异步协议)</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>特点:</strong>通信双方<strong>以一个字符作为数据传输单位</strong>, 发送方传送字符的间隔时间不定.在传输1个字符时总是<strong>以起始位开始, 以停止位结束</strong>.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"><strong>异步通信字符传输帧格式</strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:center"><img alt="" height="105" src="https://i-blog.csdnimg.cn/direct/87ca55126d4f4469a9815b5a01312419.png" width="218"></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">字符:起始位(1位, 值恒为0)、数据位(位长度5～8位可选)、奇偶位(可选有无)、停止位(长度1、1.5和2可选, 值恒为1).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">帧:字符必须以起始位开始, 以停止位结束.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">数据传输——规定最低位在前(左), 最高位在后(右).</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">帧传送-<strong><span style="color:#248f86">举例:某异步通信中每秒传送960个字符, 而每个字符由10位(1个起始位、7个数据位、1个奇校验位、1个停止位)组成, 则传送的波特率为: 10×960=9600baud, 传送一位的时间为1/9600=0.104ms.</span></strong></p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">错误检测——奇偶校验规则</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">偶(奇)校验:一个字符连同配上的奇偶位, 其含1的个数为偶(奇)数.</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify">数字/模拟转换器(DAC);模拟/数字转换器(ADC)</p> 
+         <p style="margin-left:0; margin-right:0; text-align:justify"></p> 
+        </div> 
+       </div> 
+      </article>  
+     </div>       
+     <div id="pcCommentBox" class="comment-box comment-box-new2 login-comment-box-new" style="display:none"> 
+      <div class="has-comment" style="display:block"> 
+       <div class="one-line-box"> 
+        <div class="has-comment-tit go-side-comment"> 
+         <span class="count">0</span>&nbsp;条评论 
+        </div> 
+        <div class="has-comment-con comment-operate-item"></div> 
+        <a class="has-comment-bt-right go-side-comment focus">写评论</a> 
+       </div> 
+      </div> 
+     </div>     
+     <div class="blog-footer-bottom" style="margin-top:10px;"></div>   
+    </main> 
+    <aside class="blog_container_aside "> 
+     <div id="asideProfile" class="aside-box active"> 
+      <div class="profile-intro d-flex"> 
+       <div class="avatar-box d-flex justify-content-center flex-column"> 
+        <a href="https://blog.csdn.net/Chen59_2328" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;spm&quot;:&quot;3001.4121&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328&quot;,&quot;ab&quot;:&quot;new&quot;}"> <img src="https://i-avatar.csdnimg.cn/86c8145685a64418ae0e9b13ae67ff28_Chen59_2328.jpg!1" class="avatar_pic"> </a> 
+       </div> 
+       <div class="user-info d-flex flex-column profile-intro-name-box"> 
+        <div class="profile-intro-name-boxTop"> 
+         <a href="https://blog.csdn.net/Chen59_2328" target="_blank" class="" id="uid" title="Chen59_2328" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;spm&quot;:&quot;3001.4122&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328&quot;,&quot;ab&quot;:&quot;new&quot;}"> <span class="name" username="Chen59_2328">Chen59_2328</span> </a> 
+        </div> 
+        <div class="profile-intro-name-boxFooter-new"> 
+         <p class="profile-intro-name-leve"> <span> 博客等级 </span> <img class="level" src="https://csdnimg.cn/identity/blog4.png"> </p> 
+         <span class="profile-intro-name-years" title="已加入 CSDN 3年">码龄3年</span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="profile-intro-rank-information"> 
+       <dl> 
+        <a href="https://blog.csdn.net/Chen59_2328" data-report-click="{&quot;mod&quot;:&quot;1598321000_001&quot;,&quot;spm&quot;:&quot;3001.4310&quot;}" data-report-query="t=1"> 
+         <dd>
+          <span>57</span>
+         </dd> 
+         <dt>
+          原创
+         </dt> </a> 
+       </dl> 
+       <dl title="762"> 
+        <dd>
+         762
+        </dd> 
+        <dt>
+         点赞
+        </dt> 
+       </dl> 
+       <dl title="650"> 
+        <dd>
+         650
+        </dd> 
+        <dt>
+         收藏
+        </dt> 
+       </dl> 
+       <dl id="fanBox" title="309"> 
+        <dd>
+         <span id="fan">309</span>
+        </dd> 
+        <dt>
+         粉丝
+        </dt> 
+       </dl> 
+      </div> 
+      <div class="profile-intro-name-boxOpration"> 
+       <div class="opt-letter-watch-box"> 
+        <a class="personal-watch bt-button" id="btnAttent">已关注</a> 
+       </div> 
+       <div class="opt-letter-watch-box"> 
+        <a rel="noopener" class="bt-button personal-letter" href="https://im.csdn.net/chat/Chen59_2328" target="_blank">私信</a> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="swiper-remuneration-container" id="swiper-remuneration-container"> 
+      <div class="swiper-wrapper"> 
+       <!-- 这里可以添加多个Swiper幻灯片 --> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;0&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;0&quot;}}" href="https://activity.csdn.net/writing?id=11002" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/7507485b3f07424682705675dd2505d5.png" alt=""> </a> 
+       </div> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;1&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;1&quot;}}" href="https://mall.csdn.net/vip?utm_source=251024_vip_blogleftbanner" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/244d7aa2c02e48218bc313200b7a5e00.png" alt=""> </a> 
+       </div> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;2&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;2&quot;}}" href="https://mp.csdn.net/edit?utm_source=blog" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/bfc20af708654cc689adbb6361f6dc98.png" alt=""> </a> 
+       </div> 
+      </div> 
+      <div class="swiper-remuneration-pagination"></div> 
+      <!-- 如果需要导航按钮 --> 
+      <div class="swiper-remuneration-button-prev"></div> 
+      <div class="swiper-remuneration-button-next"></div> 
+     </div> 
+     <div id="asideHotArticle" class="aside-box"> 
+      <h3 class="aside-title">热门文章</h3> 
+      <div class="aside-content"> 
+       <ul class="hotArticle-list"> 
+        <li> <a href="https://blog.csdn.net/Chen59_2328/article/details/146915802" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/146915802&quot;,&quot;ab&quot;:&quot;new&quot;}"> 【STM32操作问题】STLINK识别不成功的最详细解决方案（No ST-LINK Detected） <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">9752</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/Chen59_2328/article/details/146566913" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/146566913&quot;,&quot;ab&quot;:&quot;new&quot;}"> 【微机原理与接口技术】期末A4半开卷精选 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">1597</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/Chen59_2328/article/details/146566200" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/146566200&quot;,&quot;ab&quot;:&quot;new&quot;}"> 【微机原理与接口技术】 第八章 定时与计数技术 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">1355</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/Chen59_2328/article/details/146692105" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/146692105&quot;,&quot;ab&quot;:&quot;new&quot;}"> 【天线与电波传播】电波传播部分 第7章 电波传播的基础知识3 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">1211</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/Chen59_2328/article/details/147461686" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461686&quot;,&quot;ab&quot;:&quot;new&quot;}"> 【天线与电波传播】电波传播部分 第10章 天波传播5 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">1055</span> </a> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideCategory" class="aside-box aside-box-column flexible-box-new"> 
+      <h3 class="aside-title">分类专栏</h3> 
+      <div class="aside-content" id="aside-content"> 
+       <ul> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12929472.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12929472.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 电子信息专业课 </span> </a> <span class="special-column-num">48篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930457.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930457.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756916.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 微机原理与接口技术（完结） </span> </a> <span class="special-column-num">13篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930460.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930460.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 数据库系统原理（完结） </span> </a> <span class="special-column-num">11篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12937788.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12937788.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 数字信号处理（双语） </span> </a> <span class="special-column-num">3篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930671.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930671.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756724.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 现代通信技术（双语） </span> </a> <span class="special-column-num">1篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930524.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930524.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 天线与电波传播 </span> </a> <span class="special-column-num">20篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12933426.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12933426.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756918.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> STM32操作问题 </span> </a> <span class="special-column-num">1篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930678.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930678.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756926.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 微波技术基础 </span> </a> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12931613.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12931613.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756754.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 管理信息系统（完结） </span> </a> <span class="special-column-num">7篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12937762.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12937762.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756918.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 大学毕业季 </span> </a> <span class="special-column-num">1篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12937763.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12937763.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756930.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 就业 </span> </a> <span class="special-column-num">1篇</span> </li> 
+       </ul> 
+      </div> 
+      <p class="text-center"> <a class="flexible-btn-new" data-report-click="{&quot;spm&quot;:&quot;3001.10779&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-maxheight="0" data-minheight="208px" data-fbox="#aside-content" data-flag="flag"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></a> <a class="flexible-btn-new-close" data-report-click="{&quot;spm&quot;:&quot;3001.10779&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-minheight="208px" data-fbox="#aside-content" data-scroll="true" data-flag="flag"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></a> </p> 
+     </div> 
+     <div class="article-previous" id="article-previous"> 
+      <dl data-report-click="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}"> 
+       <dt>
+         上一篇： 
+       </dt> 
+       <dd> 
+        <a href="https://blog.csdn.net/Chen59_2328/article/details/146566554" data-report-query="spm=3001.10752"> 【微机原理与接口技术】 第十章 串行接口 </a> 
+       </dd> 
+      </dl> 
+      <dl class="next" data-report-click="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}"> 
+       <dt>
+         下一篇： 
+       </dt> 
+       <dd> 
+        <a href="https://blog.csdn.net/Chen59_2328/article/details/146568598" data-report-query="spm=3001.10796"> 【数据库系统原理】 第一章 数据库系统概述★★★★ </a> 
+       </dd> 
+      </dl> 
+     </div> 
+     <div id="asideHotArticle" class="aside-box"> 
+      <h3 class="aside-title">大家在看</h3> 
+      <div class="aside-content"> 
+       <ul class="hotArticle-list"> 
+        <li> <a href="https://blog.csdn.net/2401_86443763/article/details/153748379" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/2401_86443763/article/details/153748379&quot;,&quot;strategy&quot;:&quot;202_1052723-3459411_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/2401_86443763/article/details/153748379&quot;,&quot;strategy&quot;:&quot;202_1052723-3459411_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 基于SSM的校园快递代取系统【源码+文档+调试】 </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_29050863/article/details/153780651" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_29050863/article/details/153780651&quot;,&quot;strategy&quot;:&quot;202_1052723-3459400_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_29050863/article/details/153780651&quot;,&quot;strategy&quot;:&quot;202_1052723-3459400_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 飞书、钉钉多维表格风头更劲，WPS紧追！微软该不该退场了？ </a> </li> 
+        <li> <a href="https://blog.csdn.net/yiqixxb/article/details/153739038" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/yiqixxb/article/details/153739038&quot;,&quot;strategy&quot;:&quot;202_1052723-3459410_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/yiqixxb/article/details/153739038&quot;,&quot;strategy&quot;:&quot;202_1052723-3459410_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> MT5 交易下单校验过程 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">362</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/whh_bjqy/article/details/153692288" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/whh_bjqy/article/details/153692288&quot;,&quot;strategy&quot;:&quot;202_1052723-3459352_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/whh_bjqy/article/details/153692288&quot;,&quot;strategy&quot;:&quot;202_1052723-3459352_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 开源EtherCAT主站方案-最大抖动低至1微秒 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">435</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/m0_71262076/article/details/153733543" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/m0_71262076/article/details/153733543&quot;,&quot;strategy&quot;:&quot;202_1052723-3459398_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/m0_71262076/article/details/153733543&quot;,&quot;strategy&quot;:&quot;202_1052723-3459398_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 计算机毕设Java酒店信息管理系统 基于Java的酒店综合信息管理平台设计与实现 Java驱动的酒店信息化管理系统开发 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">655</span> </a> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideArchive" class="aside-box" style="display:block!important; width:300px;"> 
+      <h3 class="aside-title">最新文章</h3> 
+      <div class="aside-content"> 
+       <ul class="inf_list clearfix"> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/Chen59_2328/article/details/147461751" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461751&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461751&quot;,&quot;ab&quot;:&quot;left&quot;}">【天线与电波传播】电波传播部分 第11章 外层空间传播2</a> </li> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/Chen59_2328/article/details/147461738" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461738&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461738&quot;,&quot;ab&quot;:&quot;left&quot;}">【天线与电波传播】电波传播部分 第11章 外层空间传播1</a> </li> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/Chen59_2328/article/details/147461721" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461721&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328/article/details/147461721&quot;,&quot;ab&quot;:&quot;left&quot;}">【天线与电波传播】电波传播部分 第10章 天波传播6</a> </li> 
+       </ul> 
+       <div class="archive-bar"></div> 
+       <div class="archive-box"> 
+        <div class="archive-title">
+         2025
+        </div> 
+        <div class="archive-content"> 
+         <div class="archive-item"> 
+          <a href="https://blog.csdn.net/Chen59_2328?type=blog&amp;year=2025&amp;month=04" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328?type=blog&amp;year=2025&amp;month=04&quot;}"> <span class="time">04月</span> <span class="count">22篇</span> </a> 
+         </div> 
+         <div class="archive-item"> 
+          <a href="https://blog.csdn.net/Chen59_2328?type=blog&amp;year=2025&amp;month=03" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/Chen59_2328?type=blog&amp;year=2025&amp;month=03&quot;}"> <span class="time">03月</span> <span class="count">35篇</span> </a> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 详情页显示目录 --> 
+     <!--文章目录--> 
+     <div id="asidedirectory" class="aside-box"> 
+      <div class="groupfile groupfile-active" id="directory"> 
+       <h3 class="aside-title">目录</h3> 
+       <div class="align-items-stretch group_item" id="align-items-stretch"> 
+        <div class="pos-box"> 
+         <div class="scroll-box"> 
+          <div class="toc-box"></div> 
+         </div> 
+        </div> 
+       </div> 
+       <p class="flexible-btn-new active" id="flexible-btn-groupfile" data-report-click="{&quot;spm&quot;:&quot;3001.10780&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></p> 
+       <p class="flexible-btn-new-close active" data-report-click="{&quot;spm&quot;:&quot;3001.10780&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></p> 
+      </div> 
+     </div> 
+    </aside>    
+   </div> 
+   <div class="recommend-right align-items-stretch clearfix" id="rightAside" data-type="recommend"> 
+    <aside class="recommend-right_aside"> 
+     <div class="rightside-fixed-hide"> 
+     </div> 
+     <div id="recommend-right"> 
+      <div class="flex-column aside-box groupfile groupfile-active " id="groupfile"> 
+       <div class="groupfile-div"> 
+        <h3 class="aside-title">目录</h3> 
+        <div class="align-items-stretch group_item" id="align-items-stretch-right"> 
+         <div class="pos-box"> 
+          <div class="scroll-box"> 
+           <div class="toc-box"></div> 
+          </div> 
+         </div> 
+        </div> 
+        <p class="flexible-btn-new" id="flexible-btn-groupfile" data-report-click="{&quot;spm&quot;:&quot;3001.10782&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-traigger="true" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch-right"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></p> 
+        <p class="flexible-btn-new-close close" data-report-click="{&quot;spm&quot;:&quot;3001.10782&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-traigger="true" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch-right"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></p> 
+       </div> 
+      </div> 
+      <div class="article-previous" id="article"> 
+       <dl data-report-click="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}"> 
+        <dt>
+          上一篇： 
+        </dt> 
+        <dd> 
+         <a href="https://blog.csdn.net/Chen59_2328/article/details/146566554" data-report-query="spm=3001.10752"> 【微机原理与接口技术】 第十章 串行接口 </a> 
+        </dd> 
+       </dl> 
+       <dl class="next" data-report-click="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}"> 
+        <dt>
+          下一篇： 
+        </dt> 
+        <dd> 
+         <a href="https://blog.csdn.net/Chen59_2328/article/details/146568598" data-report-query="spm=3001.10796"> 【数据库系统原理】 第一章 数据库系统概述★★★★ </a> 
+        </dd> 
+       </dl> 
+      </div> 
+      <div class="aside-box kind_person d-flex flex-column flexible-box-new"> 
+       <h3 class="aside-title">分类专栏</h3> 
+       <div class="align-items-stretch kindof_item" id="kind_person_column"> 
+        <div class="aside-content" id="aside-content-column"> 
+         <ul> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12929472.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12929472.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 电子信息专业课 </span> </a> <span class="special-column-num">48篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930457.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930457.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756916.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 微机原理与接口技术（完结） </span> </a> <span class="special-column-num">13篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930460.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930460.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 数据库系统原理（完结） </span> </a> <span class="special-column-num">11篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12937788.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12937788.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 数字信号处理（双语） </span> </a> <span class="special-column-num">3篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930671.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930671.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756724.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 现代通信技术（双语） </span> </a> <span class="special-column-num">1篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930524.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930524.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756757.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 天线与电波传播 </span> </a> <span class="special-column-num">20篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12933426.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12933426.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756918.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> STM32操作问题 </span> </a> <span class="special-column-num">1篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12930678.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12930678.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756926.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 微波技术基础 </span> </a> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12931613.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12931613.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756754.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 管理信息系统（完结） </span> </a> <span class="special-column-num">7篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12937762.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12937762.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756918.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 大学毕业季 </span> </a> <span class="special-column-num">1篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/chen59_2328/category_12937763.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/chen59_2328/category_12937763.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar special-column-bar-second"></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756930.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 就业 </span> </a> <span class="special-column-num">1篇</span> </li> 
+         </ul> 
+        </div> 
+        <p class="text-center"> <a class="flexible-btn-new" data-report-click="{&quot;spm&quot;:&quot;3001.10783&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-traigger="true" data-maxheight="0" data-minheight="208px" data-fbox="#aside-content-column" data-flag="flag"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></a> <a class="flexible-btn-new-close" data-report-click="{&quot;spm&quot;:&quot;3001.10783&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-traigger="true" data-minheight="208px" data-fbox="#aside-content-column" data-scroll="true" data-flag="flag"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></a> </p> 
+       </div> 
+      </div> 
+     </div> 
+    </aside> 
+   </div> 
+   <div class="recommend-right1  align-items-stretch clearfix" id="rightAsideConcision" data-type="recommend"> 
+    <aside class="recommend-right_aside"> 
+     <div id="recommend-right-concision"> 
+      <div class="flex-column aside-box groupfile" id="groupfileConcision"> 
+       <div class="groupfile-div1"> 
+        <h3 class="aside-title">目录</h3> 
+        <div class="align-items-stretch group_item"> 
+         <div class="pos-box"> 
+          <div class="scroll-box"> 
+           <div class="toc-box"></div> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </aside> 
+   </div> 
+  </div> 
+  <div class="mask-dark"></div> 
+  <div class="skin-boxshadow"></div> 
+  <div class="directory-boxshadow"></div> 
+  <div class="comment-side-box-shadow comment-side-tit-close" id="commentSideBoxshadow"> 
+   <div class="comment-side-content"> 
+    <div class="comment-side-tit"> 
+     <span class="comment-side-tit-count">评论</span> 
+     <img class="comment-side-tit-close" src="https://csdnimg.cn/release/blogv2/dist/pc/img/closeBt.png">
+    </div> 
+    <div id="pcCommentSideBox" class="comment-box comment-box-new2 " style="display:block"> 
+     <div class="comment-edit-box d-flex"> 
+      <div class="user-img"> 
+       <a href="https://blog.csdn.net/2501_93895926" target="_blank"> <img src="https://profile-avatar.csdnimg.cn/default.jpg!1"> </a> 
+      </div> 
+      <form id="commentform"> 
+       <textarea class="comment-content" name="comment_content" id="comment_content" placeholder="欢迎高质量的评论，低质的评论会被折叠" maxlength="1000"></textarea> 
+       <div class="comment-reward-box" style="background-image: url('https://img-home.csdnimg.cn/images/20230131025301.png');"> 
+        <a class="btn-remove-reward"></a> 
+        <div class="form-reward-box"> 
+         <div class="info">
+           成就一亿技术人! 
+         </div> 
+         <div class="price-info">
+           拼手气红包
+          <span class="price">6.0元</span> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="comment-operate-box"> 
+        <div class="comment-operate-l"> 
+         <span id="tip_comment" class="tip">还能输入<em>1000</em>个字符</span> 
+        </div> 
+        <div class="comment-operate-c">
+          &nbsp; 
+        </div> 
+        <div class="comment-operate-r"> 
+         <div class="comment-operate-item comment-reward"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentReward.png" alt="红包"> 
+          <span class="comment-operate-tip">添加红包</span> 
+         </div> 
+         <div class="comment-operate-item comment-emoticon"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentEmotionIcon.png" alt="表情包"> 
+          <span class="comment-operate-tip">插入表情</span> 
+          <div class="comment-emoticon-box comment-operate-isshow"> 
+           <div class="comment-emoticon-img-box"></div> 
+          </div> 
+         </div> 
+         <div class="comment-operate-item comment-code"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentCodeIcon.png" alt="表情包"> 
+          <span class="comment-operate-tip">代码片</span> 
+          <div class="comment-code-box comment-operate-isshow"> 
+           <ul id="commentCode"> 
+            <li><a data-code="html">HTML/XML</a></li> 
+            <li><a data-code="objc">objective-c</a></li> 
+            <li><a data-code="ruby">Ruby</a></li> 
+            <li><a data-code="php">PHP</a></li> 
+            <li><a data-code="csharp">C</a></li> 
+            <li><a data-code="cpp">C++</a></li> 
+            <li><a data-code="javascript">JavaScript</a></li> 
+            <li><a data-code="python">Python</a></li> 
+            <li><a data-code="java">Java</a></li> 
+            <li><a data-code="css">CSS</a></li> 
+            <li><a data-code="sql">SQL</a></li> 
+            <li><a data-code="plain">其它</a></li> 
+           </ul> 
+          </div> 
+         </div> 
+         <div class="comment-operate-item"> 
+          <input type="hidden" id="comment_replyId" name="comment_replyId"> 
+          <input type="hidden" id="article_id" name="article_id" value="146566913"> 
+          <input type="hidden" id="comment_userId" name="comment_userId" value=""> 
+          <input type="hidden" id="commentId" name="commentId" value=""> 
+          <a data-report-click="{&quot;mod&quot;:&quot;1582594662_003&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4227&quot;,&quot;ab&quot;:&quot;new&quot;}"> <input type="submit" class="btn-comment btn-comment-input" value="评论"> </a> 
+         </div> 
+        </div> 
+       </div> 
+      </form> 
+     </div> 
+     <div class="comment-list-container"> 
+      <div class="comment-list-box comment-operate-item"> 
+      </div> 
+      <div id="lookFlodComment" class="look-flod-comment"> 
+       <span class="count"></span>&nbsp;条评论被折叠&nbsp;
+       <a class="look-more-flodcomment">查看</a> 
+      </div> 
+      <div class="opt-box text-center"> 
+       <div class="btn btn-sm btn-link-blue" id="btnMoreComment"></div> 
+      </div> 
+     </div> 
+    </div> 
+    <div id="pcFlodCommentSideBox" class="pc-flodcomment-sidebox"> 
+     <div class="comment-fold-tit">
+      <span id="lookUnFlodComment" class="back"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowLeftWhite.png" alt=""></span>被折叠的&nbsp;
+      <span class="count"></span>&nbsp;条评论 
+      <a href="https://blogdev.blog.csdn.net/article/details/122245662" class="tip" target="_blank">为什么被折叠?</a> 
+      <a href="https://bbs.csdn.net/forums/FreeZone" class="park" target="_blank"> <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/iconPark.png">到【灌水乐园】发言</a> 
+     </div> 
+     <div class="comment-fold-content"></div> 
+     <div id="lookBadComment" class="look-bad-comment side-look-comment"> 
+      <a class="look-more-comment">查看更多评论<img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowDownWhite.png" alt=""></a> 
+     </div> 
+    </div> 
+   </div> 
+   <div class="comment-rewarddialog-box"> 
+    <div class="form-box"> 
+     <div class="title-box">
+       添加红包 
+      <a class="btn-form-close"></a> 
+     </div> 
+     <form id="commentRewardForm"> 
+      <div class="ipt-box"> 
+       <label for="txtName">祝福语</label> 
+       <div class="ipt-btn-box"> 
+        <input type="text" name="name" id="txtName" autocomplete="off" maxlength="50"> 
+        <a class="btn-ipt btn-random"></a> 
+       </div> 
+       <p class="notice">请填写红包祝福语或标题</p> 
+      </div> 
+      <div class="ipt-box"> 
+       <label for="txtSendAmount">红包数量</label> 
+       <div class="ipt-txt-box"> 
+        <input type="text" name="sendAmount" maxlength="4" id="txtSendAmount" placeholder="请填写红包数量(最小10个)" autocomplete="off"> 
+        <span class="after-txt">个</span> 
+       </div> 
+       <p class="notice">红包个数最小为10个</p> 
+      </div> 
+      <div class="ipt-box"> 
+       <label for="txtMoney">红包总金额</label> 
+       <div class="ipt-txt-box error"> 
+        <input type="text" name="money" maxlength="5" id="txtMoney" placeholder="请填写总金额(最低5元)" autocomplete="off"> 
+        <span class="after-txt">元</span> 
+       </div> 
+       <p class="notice">红包金额最低5元</p> 
+      </div> 
+      <div class="balance-info-box"> 
+       <label>余额支付</label> 
+       <div class="balance-info">
+         当前余额
+        <span class="balance">3.43</span>元 
+        <a href="https://i.csdn.net/#/wallet/balance/recharge" class="link-charge" target="_blank">前往充值 &gt;</a> 
+       </div> 
+      </div> 
+      <div class="opt-box"> 
+       <div class="pay-info">
+         需支付：
+        <span class="price">10.00</span>元 
+       </div> 
+       <button type="button" class="ml-auto btn-cancel">取消</button> 
+       <button type="button" class="ml8 btn-submit" disabled="true">确定</button> 
+      </div> 
+     </form> 
+    </div> 
+   </div> 
+   <div class="rr-guide-box"> 
+    <div class="rr-first-box"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/guideRedReward02.png" alt=""> 
+     <button class="btn-guide-known next">下一步</button> 
+    </div> 
+    <div class="rr-second-box"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/guideRedReward03.png" alt=""> 
+     <button class="btn-guide-known known">知道了</button> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="redEnvolope" id="redEnvolope"> 
+   <div class="env-box"> 
+    <div class="env-container"> 
+     <div class="pre-open" id="preOpen"> 
+      <div class="top"> 
+       <header> 
+        <img class="clearTpaErr" :src="redpacketAuthor.avatar" alt=""> 
+        <div class="author">
+         成就一亿技术人!
+        </div> 
+       </header> 
+       <div class="bot-icon"></div> 
+      </div> 
+      <footer> 
+       <div class="red-openbtn open-start"></div> 
+       <div class="tip">
+         领取后你会自动成为博主和红包主的粉丝 
+        <a class="rule" target="_blank">规则</a> 
+       </div> 
+      </footer> 
+     </div> 
+     <div class="opened" id="opened"> 
+      <div class="bot-icon"> 
+       <header> 
+        <a class="creatorUrl" href="" target="_blank"> <img class="clearTpaErr" src="https://profile-avatar.csdnimg.cn/default.jpg!2" alt=""> </a> 
+        <div class="author"> 
+         <div class="tt">
+          hope_wisdom
+         </div> 发出的红包 
+        </div> 
+       </header> 
+      </div> 
+      <div class="receive-box"> 
+       <header></header> 
+       <div class="receive-list"> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="close-btn"></div> 
+   </div> 
+  </div> 
+  <div class="pay-code"> 
+   <div class="pay-money">
+    实付
+    <span class="pay-money-span" data-nowprice="" data-oldprice="">元</span>
+   </div> 
+   <div class="content-blance">
+    <a class="blance-bt" href="javascript:;">使用余额支付</a>
+   </div> 
+   <div class="content-code"> 
+    <div id="payCode" data-id=""> 
+     <div class="renovate"> 
+      <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-time-out.png"> 
+      <span>点击重新获取</span> 
+     </div> 
+    </div> 
+    <div class="pay-style">
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/weixin.png"></span>
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/zhifubao.png"></span>
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/jingdong.png"></span>
+     <span class="text">扫码支付</span>
+    </div> 
+   </div> 
+   <div class="bt-close"> 
+    <svg t="1567152543821" class="icon" viewbox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="10924" xmlns:xlink="http://www.w3.org/1999/xlink" width="12" height="12"> 
+     <defs> 
+      <style type="text/css"></style> 
+     </defs> 
+     <path d="M512 438.378667L806.506667 143.893333a52.032 52.032 0 1 1 73.6 73.621334L585.621333 512l294.485334 294.485333a52.074667 52.074667 0 0 1-73.6 73.642667L512 585.621333 217.514667 880.128a52.053333 52.053333 0 1 1-73.621334-73.642667L438.378667 512 143.893333 217.514667a52.053333 52.053333 0 1 1 73.621334-73.621334L512 438.378667z" fill="" p-id="10925"></path> 
+    </svg> 
+   </div> 
+   <div class="pay-balance"> 
+    <input type="radio" class="pay-code-radio" data-type="details"> 
+    <span class="span">钱包余额</span> 
+    <span class="balance" style="color:#FC5531;font-size:14px;">0</span> 
+    <div class="pay-code-tile"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-help.png" alt=""> 
+     <div class="pay-code-content"> 
+      <div class="span"> 
+       <p class="title">抵扣说明：</p> 
+       <p> 1.余额是钱包充值的虚拟货币，按照1:1的比例进行支付金额的抵扣。<br> 2.余额无法直接购买下载，可以购买VIP、付费专栏及课程。</p> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <a class="pay-balance-con" href="https://i.csdn.net/#/wallet/balance/recharge" target="_blank"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/recharge.png" alt=""><span>余额充值</span></a> 
+  </div>  
+  <div class="keyword-dec-box" id="keywordDecBox"></div>  
+  <!-- 富文本柱状图  --> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/chart/chart.css">        
+  <link rel="stylesheet" href="https://g.csdnimg.cn/lib/cboxEditor/1.1.6/embed-editor.min.css"> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/codesnippet/lib/highlight/styles/atom-one-dark.css">                  
+ </body>
+</html>
