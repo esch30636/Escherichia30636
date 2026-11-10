@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <link rel="canonical" href="https://blog.csdn.net/qq_59779173/article/details/135549151"> 
+  <meta http-equiv="content-type" content="text/html; charset=utf-8"> 
+  <meta name="renderer" content="webkit"> 
+  <meta name="force-rendering" content="webkit"> 
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta name="report" content="{&quot;pid&quot;: &quot;blog&quot;, &quot;spm&quot;:&quot;1001.2101&quot;}"> 
+  <meta name="referrer" content="always"> 
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+  <link rel="alternate" media="handheld" href="#">  
+  <meta name="applicable-device" content="pc"> 
+  <link href="https://g.csdnimg.cn/static/logo/favicon32.ico" rel="shortcut icon" type="image/x-icon"> 
+  <title>(全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第2章微处理器的结构和工作模式-中国科学技术大学出版社_微型计算机原理与接口技术第六版答案-CSDN博客</title>   
+  <meta name="keywords" content="微型计算机原理与接口技术第六版答案"> 
+  <meta name="csdn-baidu-search" content="{&quot;autorun&quot;:true,&quot;install&quot;:true,&quot;keyword&quot;:&quot;微型计算机原理与接口技术第六版答案&quot;}"> 
+  <meta name="description" content="文章浏览阅读6.2k次，点赞45次，收藏150次。第2章微处理器的结构和工作模式_微型计算机原理与接口技术第六版答案"> 
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/release/blogv2/dist/pc/css/detail_enter-96813d3f7c.min.css">  
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/release/blogv2/dist/pc/themesSkin/skin-whitemove/skin-whitemove-2af9149bdc.min.css">    
+  <meta name="toolbar" content="{&quot;type&quot;:&quot;0&quot;,&quot;fixModel&quot;:&quot;1&quot;}">   
+  <link rel="stylesheet" type="text/css" href="https://csdnimg.cn/public/sandalstrap/1.4/css/sandalstrap.min.css"> 
+  <style>
+        .MathJax, .MathJax_Message, .MathJax_Preview{
+            display: none
+        }
+    </style>      
+ 	<style>
+	main div.blog-content-box pre {
+		max-height: 100%;
+		overflow-y: hidden;
+	}
+	</style>
+ </head>  
+ <body class="nodata  " style=""> 
+  <div id="toolbarBox" style="min-height: 48px;"></div>    
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/pc/css/blog_code-01256533b5.min.css"> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/chart-3456820cac.css"> 
+  <link rel="stylesheet" href="https://g.csdnimg.cn/lib/swiper/6.0.4/css/swiper.css">   
+  <div class="main_father clearfix d-flex justify-content-center mainfather-concision" style="height:100%;"> 
+   <div class="container clearfix container-concision" id="mainBox">  
+    <main>  
+     <div class="blog-content-box"> 
+      <div class="article-header-box"> 
+       <div class="article-header"> 
+        <div class="article-title-box"> 
+         <h1 class="title-article" id="articleContentId">(全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第2章微处理器的结构和工作模式-中国科学技术大学出版社</h1> 
+        </div>  
+       </div> 
+      </div> 
+      <div id="blogHuaweiyunAdvert" class=""></div> 
+      <div id="blogColumnPayAdvert" class=""> 
+       <div class="column-group"> 
+        <div class="column-group-item column-group0 column-group-item-one"> 
+         <div class="item-l"> 
+          <a class="item-target" href="https://blog.csdn.net/qq_59779173/category_12552241.html" target="_blank" title="计算机接口技术" data-report-view="{&quot;spm&quot;:&quot;1001.2101.3001.6332&quot;}" data-report-click="{&quot;spm&quot;:&quot;1001.2101.3001.6332&quot;}"> <img class="item-target" src="https://i-blog.csdnimg.cn/columns/default/20201014180756925.png?x-oss-process=image/resize,m_fixed,h_224,w_224" alt=""> <span class="title item-target"> <span> <span class="tit">计算机接口技术</span> <span class="dec">专栏收录该内容</span> </span> </span> </a> 
+         </div> 
+         <div class="item-m"> 
+          <span>13 篇文章</span> 
+         </div> 
+         <div class="item-r"> 
+          <a class="item-target article-column-bt articleColumnFreeBt" data-id="12552241">订阅专栏</a> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+      <article class="baidu_pl"> 
+       <div id="article_content" class="article_content clearfix"> 
+        <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/kdoc_html_views-1a98987dfd.css"> 
+        <link rel="stylesheet" href="https://csdnimg.cn/release/blogv2/dist/mdeditor/css/editerView/ck_htmledit_views-10bf609291.css"> 
+        <div id="content_views" class="htmledit_views atom-one-dark"> 
+         <p style="margin-left:0;text-align:justify;">第二章</p> 
+         <p style="margin-left:0;text-align:justify;"><img alt="" height="201" src="https://i-blog.csdnimg.cn/blog_migrate/2dfa28fdc47bc3ce59b861418aaae1ea.png" width="503"></p> 
+         <h2 style="margin-left:0px;text-align:justify;">1.8086/8088CPU可直接寻址多少个内存（字节）单元？多少个I/O端口？它们的外部数据总线各有多少根？</h2> 
+         <p style="margin-left:0;text-align:justify;">解；</p> 
+         <p style="margin-left:0;text-align:justify;">8086 CPU：</p> 
+         <p style="margin-left:0;text-align:justify;">内存寻址：8086 CPU可以直接寻址1MB（2²⁰字节）的内存单元。</p> 
+         <p style="margin-left:0;text-align:justify;">I/O端口：8086 CPU可以直接寻址64KB（2¹⁶）个I/O端口。</p> 
+         <p style="margin-left:0;text-align:justify;">8088 CPU：</p> 
+         <p style="margin-left:0;text-align:justify;">内存寻址：8088 CPU也可以直接寻址1MB（2²⁰ 字节）的内存单元。</p> 
+         <p style="margin-left:0;text-align:justify;">I/O端口：与8086一样，8088 CPU可以直接寻址64KB（2¹⁶）个I/O端口。</p> 
+         <p style="margin-left:0;text-align:justify;">外部数据总线：</p> 
+         <p style="margin-left:0;text-align:justify;">8086：外部数据总线有16根，允许一次性传输16位数据。</p> 
+         <p style="margin-left:0;text-align:justify;">8088：由于8088是8086的降频版本，它只有8根外部数据总线，一次只能传输8位数据。</p> 
+         <p style="margin-left:0;text-align:justify;">需要注意的是，尽管8088的外部数据总线只有8根，但它仍然可以访问1MB的内存，这是通过多次访问来实现的。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;"><a name="t1"></a>2.8086CPU内部由哪两部分组成？它们的大致是如何工作的?</p> 
+         <p style="margin-left:0;text-align:justify;">8086CPU由指令执行部件EU和总线接口部件BIU两部分组成</p> 
+         <p style="margin-left:0;text-align:justify;">①BIU先执行读存储器操作，从给定地址单元中取出指令，送到先进先出的指令队列中等待执行。存储器的<a href="https://so.csdn.net/so/search?q=%E7%89%A9%E7%90%86%E5%9C%B0%E5%9D%80&amp;spm=1001.2101.3001.7020" title="物理地址">物理地址</a>=CS×16+IP，在地址加法器∑中形成</p> 
+         <p style="margin-left:0;text-align:justify;">②EU从指令队列中取走指令，经EU控制器译码分析后，向各部件发控制命令，以完成执行指令的操作。BIU与EU是并行工作方式</p> 
+         <p style="margin-left:0;text-align:justify;">③当指令队列已满，EU在执行指令，未向总线接口单元BIU申请读/写内存或I/O操作时，BIU处于空闲状态</p> 
+         <p style="margin-left:0;text-align:justify;">④指令执行过程中，若需对存储器或I/O端口存取数据，EU就要求BIU去完成相应的总线周期</p> 
+         <p style="margin-left:0;text-align:justify;">⑤EU执行完当前指令，如果指令队列空，EU处于空闲状态</p> 
+         <p style="margin-left:0;text-align:justify;"><a name="t2"></a>3。CPU、EU和BIU的英文全称和中文含义各是什么?</p> 
+         <p style="margin-left:0;text-align:justify;">CPU:</p> 
+         <p style="margin-left:0;text-align:justify;">英文全称：Central Processing Unit</p> 
+         <p style="margin-left:0;text-align:justify;">中文含义：中央处理器，是计算机的核心组件，负责执行指令、进行数据处理和控制各个硬件组件的运行。</p> 
+         <p style="margin-left:0;text-align:justify;">EU:</p> 
+         <p style="margin-left:0;text-align:justify;">英文全称：Execution Unit</p> 
+         <p style="margin-left:0;text-align:justify;">中文含义：执行单元，是CPU的一个功能模块，负责执行指令中的运算和逻辑操作。</p> 
+         <p style="margin-left:0;text-align:justify;">BIU:</p> 
+         <p style="margin-left:0;text-align:justify;">英文全称：Bus Interface Unit</p> 
+         <p style="margin-left:0;text-align:justify;">中文含义：总线接口单元，是CPU的一个功能模块，负责处理与总线相关的操作，包括指令和数据的读取、写入等。</p> 
+         <p style="margin-left:0;text-align:justify;">EU和BIU是8086和8088等x86架构CPU的两个重要功能模块，它们协同工作以执行指令、访问内存和进行数据处理。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">4。8086CPU内部有哪些寄存器？各有什么用途？</p> 
+         <p style="margin-left:0;text-align:justify;">见书本24页和25页，2.1.2节8086CPU内部寄存器</p> 
+         <p style="margin-left:0;text-align:justify;">5. 两个带符号数 1011 0100B 和 1100 0111B 相加，运算后各<a href="https://so.csdn.net/so/search?q=%E6%A0%87%E5%BF%97%E4%BD%8D&amp;spm=1001.2101.3001.7020" title="标志位">标志位</a>的值等于多少？哪些标志<a name="t3"></a>位是有意义的？如果把这两个数当成无符号数，相加后哪些标志位是有意义的？</p> 
+         <p style="margin-left:0;text-align:justify;">（1）两个带符号数：不考虑CF标志</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;1011 0100</p> 
+         <p style="margin-left:0;text-align:justify;">+ 1100 0111</p> 
+         <p style="margin-left:0;text-align:justify;">——————</p> 
+         <p style="margin-left:0;text-align:justify;">1 0111 1011</p> 
+         <p style="margin-left:0;text-align:justify;">运算后各标志位状态如下：</p> 
+         <p style="margin-left:0;text-align:justify;">CF=1，有进位，对于带符号数，无意义。</p> 
+         <p style="margin-left:0;text-align:justify;">PF=1，结果有偶数个 1</p> 
+         <p style="margin-left:0;text-align:justify;">AF=0，无半进位，非 BCD 码运算，无意义。</p> 
+         <p style="margin-left:0;text-align:justify;">ZF=0，结果非 0</p> 
+         <p style="margin-left:0;text-align:justify;">SF =0，结果为正数</p> 
+         <p style="margin-left:0;text-align:justify;">OF=1，溢出（两个负数相加，结果变成了正数）</p> 
+         <p style="margin-left:0;text-align:justify;">（2）两个无符号数：不考虑 SF 和 OF 标志</p> 
+         <p style="margin-left:0;text-align:justify;">1011 0100</p> 
+         <p style="margin-left:0;text-align:justify;">+ 1100 0111</p> 
+         <p style="margin-left:0;text-align:justify;">——————</p> 
+         <p style="margin-left:0;text-align:justify;">1 0111 1011</p> 
+         <p style="margin-left:0;text-align:justify;">运算后各标志位状态如下：</p> 
+         <p style="margin-left:0;text-align:justify;">CF=1，有进位</p> 
+         <p style="margin-left:0;text-align:justify;">PF=1，结果有偶数个 1</p> 
+         <p style="margin-left:0;text-align:justify;">ZF=0，结果非 0</p> 
+         <p style="margin-left:0;text-align:justify;">AF=0，无半进位，非 BCD 码运算，无意义。</p> 
+         <p style="margin-left:0;text-align:justify;">SF、 OF 无意义。</p> 
+         <p style="margin-left:0;text-align:justify;">6。说明下列8086引脚信号的功能：AD15~AD0、A19/S6~A16/S3、RD、WR 、M/IO 、 CLK、 RESET、INTR、NMI、ALE、DT/R 、DEN .</p> 
+         <p style="margin-left:0;text-align:justify;">见书本27至30页，2.1.3节8086/8088CPU的引脚功能</p> 
+         <p style="margin-left:0;text-align:justify;">7。已知段地址：偏移地址分别为如下数值，它们的物理地址各是什么？（参考图2.4。)</p> 
+         <p style="margin-left:0;text-align:justify;">要计算给定的段地址和偏移地址的物理地址，需要将段地址左移4位（相当于乘以16），然后将偏移地址加到结果上。下面是每个情况的计算：</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">1)对于段地址：1200H 和偏移地址：3500H，</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = (1200H &lt;&lt; 4) + 3500H</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = (12000H) + 3500H</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = 15500H</p> 
+         <p style="margin-left:0;text-align:justify;">2) 对于段地址：FF00H 和偏移地址：0458H，</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = (FF00H &lt;&lt; 4) + 0458H</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = (FF000H) + 0458H</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = FF458H</p> 
+         <p style="margin-left:0;text-align:justify;">3)对于段地址：3A60H 和偏移地址：0100H，</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = (3A60H &lt;&lt; 4) + 0100H</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = (3A600H) + 0100H</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; 物理地址 = 3A700H</p> 
+         <p style="margin-left:0;text-align:justify;">因此，给定的段地址和偏移地址的物理地址分别是：</p> 
+         <p style="margin-left:0;text-align:justify;">1)15500H</p> 
+         <p style="margin-left:0;text-align:justify;">2) FF458H</p> 
+         <p style="margin-left:0;text-align:justify;">3) 3A700H</p> 
+         <p style="margin-left:0;text-align:justify;">8。段基地址装入如下数值，则每段的起始地址和结束地址各是什么？（参考例2.4。)</p> 
+         <p style="margin-left:0;text-align:justify;">(1) 1200H (2) 3F05H (3) 0FFEH</p> 
+         <p style="margin-left:0;text-align:justify;">已知段基地址装入如下数值时，每段的起始地址和结束地址如下：</p> 
+         <p style="margin-left:0;text-align:justify;">1)1200H：段的起始地址为 1200H x 16 = 12000H，结束地址为 1200H x 16 + FFFFH = 21FFFH。</p> 
+         <p style="margin-left:0;text-align:justify;">2) 3F05H：段的起始地址为 3F05H x 16 = 3F050H，结束地址为 3F05H x 16 + FFFFH = 4F04FH。</p> 
+         <p style="margin-left:0;text-align:justify;">3) OFFEH：段的起始地址为 OFFEH x 16 = 0FFE0H，结束地址为 OFFEH x 16 + FFFFH = 1FFDFH。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">9.已知CS：IP=3456H：0210H，CPU要执行的下条指令的物理地址是多少？</p> 
+         <p style="margin-left:0;text-align:justify;">段起始地址：3456H×16=34560H</p> 
+         <p style="margin-left:0;text-align:justify;">下条地址：34560H+0210H=34770H</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <h2 style="background-color:transparent;margin-left:0px;text-align:justify;">10。什么叫堆栈？它有什么用处？如何设置堆栈?</h2> 
+         <p style="margin-left:0;text-align:justify;">解；</p> 
+         <p style="margin-left:0;text-align:justify;">堆栈是一个按照后进先出的原则存取数据的部件，它是由栈区和栈指针组成的。</p> 
+         <p style="margin-left:0;text-align:justify;">堆栈的作用是：当主程序调用子程序、子程序调用子程序或中断时转人中断服务程序时，能把断点地址及有关的寄存器、标志位及时正确地保存下来，并能保证逐次正确地返回。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">设置堆栈：</p> 
+         <p style="margin-left:0;text-align:justify;">堆栈的操作通常由计算机的指令集提供支持。8086/8088 CPU 中，堆栈通过栈指针（Stack Pointer，SP）寄存器来管理。</p> 
+         <p style="margin-left:0;text-align:justify;">1)初始化堆栈 ：在程序开始运行时，需要先初始化堆栈。可以通过将堆栈底部的地址加载到 SP 寄存器来实现，通常是将栈的起始地址（即堆栈段的基地址）加载到 SP 中。</p> 
+         <p style="margin-left:0;text-align:justify;">2)&nbsp; 入栈操作 ：将数据压入堆栈。可以使用指令 `PUSH` 或者先减小 SP 再将数据写入 SP 指向的内存地址来实现。</p> 
+         <p style="margin-left:0;text-align:justify;">3)出栈操作 ：将数据从堆栈中弹出。可以使用指令 `POP` 来实现，它会先将 SP 指向的内存中的数据取出，然后将 SP 加上相应的偏移量。</p> 
+         <p style="margin-left:0;text-align:justify;">4)堆栈段的设置 ：在 8086/8088 中，堆栈是由一个单独的段来管理的，这个段叫做堆栈段（Stack Segment）。可以使用 `SS` 寄存器来指定堆栈段的地址。</p> 
+         <p style="margin-left:0;text-align:justify;">在汇编语言中，设置堆栈的一般流程如下：</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp; MOV AX, StackSegment&nbsp; ; 将堆栈段的基地址加载到 AX 寄存器</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp; MOV SS, AX&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ; 设置堆栈段</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp; MOV SP, StackAddress&nbsp; ; 将堆栈起始地址加载到 SP 寄存器</p> 
+         <p style="margin-left:0;text-align:justify;">在实际编程中，需要根据具体的编程环境和需求来合理使用堆栈。</p> 
+         <p style="margin-left:0;text-align:justify;">11。设SS：SP=2000：0300H，则堆栈在内存中的物理地址范围是什么？执行两条 PUSH指令后，SS：SP=？再执行一条POP指令后，SS：SP=？（参考图2.6。）</p> 
+         <p style="margin-left:0;text-align:justify;">堆栈在内存中的物理地址范围为2000：0000H~2000:(0300H-1)=20000H~202FFH</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">执行两条 PUSH 指令后，每次 PUSH 指令会先减小 SP 的值，然后将数据写入 SP 指向的内存地址。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">假设 PUSH 的数据为 1234H 和 5678H：</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">1). 第一条 PUSH 操作：</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; - 将数据 1234H 压入堆栈，SP 减小 2，所以 SS:SP = 2000:02FEH。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">2). 第二条 PUSH 操作：</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; - 将数据 5678H 压入堆栈，SP 再次减小 2，所以 SS:SP = 2000:02FCH。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">执行一条 POP 指令后，POP 操作会先将 SP 指向的内存中的数据取出，然后将 SP 加上相应的偏移量。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">假设 POP 的数据为 5678H：</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">执行 POP 操作：</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp; - 将堆栈顶部的数据 5678H 弹出，SP 增加 2，所以 SS:SP = 2000:02FEH。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">即：</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">- 执行两条 PUSH 指令后，SS:SP = 2000:02FCH。</p> 
+         <p style="margin-left:0;text-align:justify;">- 执行一条 POP 指令后，SS:SP = 2000:02FEH。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;"><a name="t4"></a>12. 如果从存储单元2000H开始存放的字节数据为：3AH,28H,56H,4FH，试画出示意图<a name="t5"></a>说明。从2000H和2001H开始取出一个字的数据各要进行几次操作？取出的数据分别等于多少？（参考图2.8。）</p> 
+         <p style="margin-left:0;text-align:justify;">2000H=3AH</p> 
+         <p style="margin-left:0;text-align:justify;">2001H=28H</p> 
+         <p style="margin-left:0;text-align:justify;">2002H=56H</p> 
+         <p style="margin-left:0;text-align:justify;">2003H=4FH</p> 
+         <p style="margin-left:0;text-align:justify;">(1)从2000H取出一个字的数据需要一次操作，数据为283AH</p> 
+         <p style="margin-left:0;text-align:justify;">(2)从2001H取出一个字的数据需要两次操作，数据为5628H</p> 
+         <p style="margin-left:0;text-align:justify;">需要注意的是，8086CPU对存储器进行存取操作时，都是从偶地址体开始的，如果存放的字数据从偶地址单元开始，则存取一个字只需要进行一次操作，如果从奇地址单元开始存放，则需要进行两次操作。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;"><a name="t6"></a>13. 8086 工作于最小模式时，硬件电路主要由哪几部分组成？为什么要用地址锁存器、数据<a name="t7"></a>缓冲器和时钟发生器。</p> 
+         <p style="margin-left:0;text-align:justify;">解：</p> 
+         <p style="margin-left:0;text-align:justify;">8086工作于最小模式时，硬件电路主要由以下部件组成：</p> 
+         <p style="margin-left:0;text-align:justify;">- 1片8086 CPU，它是系统的核心，执行指令和控制数据传输。</p> 
+         <p style="margin-left:0;text-align:justify;">- 1片8284A时钟产生器，它产生系统时钟信号，并同步READY和RESET信号。</p> 
+         <p style="margin-left:0;text-align:justify;">- 3片74LS373锁存器，它们用作地址锁存器，保持CPU在每个总线周期的前半部分输出的地址信号，因为它们与数据和状态信号复用在CPU的AD₁₅~AD₀引脚上。</p> 
+         <p style="margin-left:0;text-align:justify;">- 2片74LS245缓冲器，它们用作双向数据总线缓冲器，增加数据总线的负载能力，并隔离CPU和外部设备。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">使用地址锁存器、数据缓冲器和时钟产生器的原因如下：</p> 
+         <p style="margin-left:0;text-align:justify;">- 地址锁存器用于保持CPU在每个总线周期的前半部分输出的地址信号，因为它们与数据和状态信号复用在同一组引脚上。如果不锁存，它们会在CPU在总线周期的后半部分输出其他信号时丢失。</p> 
+         <p style="margin-left:0;text-align:justify;">- 数据缓冲器用于提高数据总线的驱动能力，因为CPU只能驱动总线上的10个负载。如果总线上有超过10个负载，例如存储芯片和I/O接口芯片，数据总线就需要通过总线驱动器进行缓冲，以确保可靠的数据传输。</p> 
+         <p style="margin-left:0;text-align:justify;">- 时钟产生器用于产生决定CPU运行速度和总线周期时序的系统时钟信号。它还同步影响CPU运行的READY和RESET信号，使它们能够在适当的时间被CPU采样。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">14。8086/8088CPU各用几片地址锁存器、数据缓冲器构成最小模式系统？为什么？<br> 8086中使用3片74LS373地址锁存器，将地址/数据线AD₁₅~AD₀、地址状态线A₁₉/S₆~A₁₆/S₃和BHE/S₇，信号进行分离，在这些总线上先传送地址信号，然后将其锁存起来，再传送数据或状态信号。</p> 
+         <p style="margin-left:0;text-align:justify;">8086系统中传送16位数据时要用2片双向数据缓冲器进行驱动，同时还可用来控制数据传送的方向。</p> 
+         <p style="margin-left:0;text-align:justify;">对于8088CPU，只有AD₇~AD₀和A₁₉/S₆~A₁₆/S₃是多路复用的，所以只要用2片地址锁存器，A₁₅~A₈直接用单向的74LS244缓冲器即可。</p> 
+         <p style="margin-left:0;text-align:justify;">8088中仅传送8位数据，只要用1片数据缓冲器，74LS373锁存器同时也具有缓冲功能。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">15.时钟产生器8284A与8088 CPU相连时,输入的晶振频率为14.31818MHz,从输出 端可以产生哪些时钟信号？它们的频率分别是多少？8284A与8086-2相连时，晶振频率为 8MHz,则输出的OSC和CLK86-2信号的频率分别是多少？</p> 
+         <p style="margin-left:0;text-align:justify;">解：</p> 
+         <p style="margin-left:0;text-align:justify;">- 时钟产生器8284A与8088 CPU相连时，输入的晶振频率为14.31818MHz，从输出端可以产生以下时钟信号：</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp;&nbsp; CLK88，频率是 4.77MHz ，用于驱动8088 CPU的内部时钟。</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp;&nbsp; PCLK，频率是 2.385MHz ，用于驱动外部设备的时钟。</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp;&nbsp; OSC，频率是 14.31818MHz ，用于输出晶振信号。</p> 
+         <p style="margin-left:0;text-align:justify;">- 时钟产生器8284A与8086-2相连时，晶振频率为8MHz，则输出的OSC和CLK86-2信号的频率分别是：</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp;&nbsp; OSC，频率是 8MHz ，用于输出晶振信号。</p> 
+         <p style="margin-left:0;text-align:justify;">&nbsp;&nbsp;&nbsp;&nbsp; CLK86-2，频率是 2.66666MHz （算式是8MHz×？？（这里我不会乘，抱歉-_-）），用于驱动8086-2 CPU的内部时钟。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">16。8086最大模式配置电路中，8288总线控制器的主要功能是什么？MEMR、 MEMW、IOR和IOW 信号相当于最小模式中哪些信号的组合?</p> 
+         <p>在8086最大模式配置电路中，8288总线控制器的主要功能是产生控制信号，这样就不用CPU来单独完成这个功能。它能产生系统总线或仅有I/O装置的总线的控制信号。</p> 
+         <p>MEMR<br> 正常的存储器读信号。它相当于在最小模式下，RD=0和M/IO =1这两个信号的组合，该信号送到PC总线和PC机中后，重命名为MEMR，即为存储器读信号。</p> 
+         <p>MEMW<br> 正常的存储器写信号。它相当于在最小模式下，WR=0和M/IO=1这两个信号的组合，该信号送到PC总线和PC机中后，重命名为MEMW，即为存储器写信号。</p> 
+         <p>IOR<br> 正常的I/O读信号，它相当于在最小模式下，RD=0和M/IO=0的组合，在PC总线和PC机中，重命名为IOR，即I/O读信号。</p> 
+         <p>IOW<br> 正常的I/O写信号，它相当于在最小模式下，WR=0和M/IO=0的组合，在PC总线和PC机中，重命名为IOW，即I/O写信号。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">17. 什么是总线周期？一个基本的总线周期需要几个时钟周期？MIPS的含义是什么？<a name="t9"></a>若8086-2的时钟频率为8MHz，它每秒可执行多少条指令？</p> 
+         <p style="margin-left:0;text-align:justify;">（1）总线周期：CPU完成一次访问存储器或I/O端口的时间称为总线周期。</p> 
+         <p style="margin-left:0;text-align:justify;">（2）一个基本的总线周期是由4个（或4个以上）时钟周期T组成的。</p> 
+         <p style="margin-left:0;text-align:justify;">（3）MIPS表示每秒处理的百万条指令数。</p> 
+         <p style="margin-left:0;text-align:justify;">（4）若8086-2的时钟频率为8MHz，其一个T时钟周期为：1/8000000=125ns，基本总线周期为125ns×4= 500ns，每秒最多可执行1/500×10⁻⁹=200万条指令。</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">18。8086工作于最小模式时，执行存储器读总线周期，T1~T4周期中主要完成哪些工 作？（参考图2.17。）</p> 
+         <p style="margin-left:0;text-align:justify;">见书本43和44页, 2.2.3总线操作时序</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">19。8086工作于最大模式时，其读/写总线周期与工作于最小模式下相比，有哪些不同之处?</p> 
+         <p style="margin-left:0;text-align:justify;">见书本45页, 2.2.3总线操作时序</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">20。80386CPU内部主要由哪几部分组成？各部分功能是什么？（参考图2.19及相关 说明。）</p> 
+         <p style="margin-left:0;text-align:justify;">见书本46，47页, 2.3.1&nbsp; 32位微处理器结构简介</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p style="margin-left:0;text-align:justify;">21。80386可以有哪几种工作模式？实模式和保护模式有哪些主要特点？</p> 
+         <p style="margin-left:0;text-align:justify;">见书本50和51页, 2.3.2 32位微处理器的工作模式</p> 
+         <p style="margin-left:0;text-align:justify;"></p> 
+         <p>&nbsp;已关注微信公众号，回复“<span style="color:#fe2c24;">微机原理</span>”获取答案的word文档下载</p> 
+         <p><img alt="" height="134" src="https://i-blog.csdnimg.cn/blog_migrate/999d4fbad04c5877f5ac70a8d912ab4d.png" width="357"></p> 
+        </div> 
+       </div> 
+      </article>   
+      <img src="https://img-home.csdnimg.cn/images/20211209110851.png" alt="pdf_watermark" width="0" height="0" style="display: none"> 
+      <div class="print_watermark"></div> 
+      <div class="print_watermark_info"> 
+       <p>内容来源：csdn.net</p> 
+       <p>作者昵称：按尼</p> 
+       <p>原文链接：https://blog.csdn.net/qq_59779173/article/details/135549151</p> 
+       <p>作者主页：https://blog.csdn.net/qq_59779173</p> 
+      </div> 
+      <style>
+    .print_watermark, .print_watermark_info {
+      display: none
+    }
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact; /* Chrome, Safari */
+        color-adjust: exact; /* Firefox */
+        background-image: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+      }
+      .blog-content-box {
+        padding: 0;
+      }
+      .blog-content-box .article-header .article-info-box > div:not(.article-bar-top){
+        display: none !important;
+      }
+      .blog-content-box .article-header .article-info-box  .article-bar-top img{
+          display:none
+      }
+      .blog-content-box .article-header .article-info-box > .article-bar-top .bar-content > *:not(.follow-nickName):not(.time){
+          display: none !important;
+      }
+      .print_watermark {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        z-index: 999;
+        background-image: url('https://img-home.csdnimg.cn/images/20211209110851.png');
+        background-size: 180px auto;
+        background-repeat: repeat;
+      }
+      .print_watermark_info {
+        display: block;
+        position: fixed;
+        bottom: 16px;
+        right: 0;
+        z-index: 1000;
+        color: #e8e8ed;
+        font-size: 12px;
+        ocapity: .5
+      }
+      @page {
+        margin: 0 10mm 10mm;
+        size: landscape;
+      }
+      body, article {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #csdn-toolbar,.main_father > *:not(#mainBox), .csdn-side-toolbar, .main_father aside {
+        display: none !important;
+      }
+      .main_father > #mainBox {
+        width: unset
+      }
+      .main_father > #mainBox > main > *:not(.blog-content-box){
+        display: none !important;
+      }
+    }
+  </style> 
+     </div>       
+     <div id="pcCommentBox" class="comment-box comment-box-new2 login-comment-box-new" style="display:none"> 
+      <div class="has-comment" style="display:block"> 
+       <div class="one-line-box"> 
+        <div class="has-comment-tit go-side-comment"> 
+         <span class="count">3</span>&nbsp;条评论 
+        </div> 
+        <div class="has-comment-con comment-operate-item"></div> 
+        <a class="has-comment-bt-right go-side-comment focus">写评论</a> 
+       </div> 
+      </div> 
+     </div>     
+     <div class="blog-footer-bottom" style="margin-top:10px;"></div>   
+    </main> 
+    <aside class="blog_container_aside "> 
+     <div id="asideProfile" class="aside-box active"> 
+      <div class="profile-intro d-flex"> 
+       <div class="avatar-box d-flex justify-content-center flex-column"> 
+        <a href="https://blog.csdn.net/qq_59779173" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;spm&quot;:&quot;3001.4121&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173&quot;,&quot;ab&quot;:&quot;new&quot;}"> <img src="https://profile-avatar.csdnimg.cn/default.jpg!1" class="avatar_pic"> </a> 
+       </div> 
+       <div class="user-info d-flex flex-column profile-intro-name-box"> 
+        <div class="profile-intro-name-boxTop"> 
+         <a href="https://blog.csdn.net/qq_59779173" target="_blank" class="" id="uid" title="按尼" data-report-click="{&quot;mod&quot;:&quot;popu_379&quot;,&quot;spm&quot;:&quot;3001.4122&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173&quot;,&quot;ab&quot;:&quot;new&quot;}"> <span class="name" username="qq_59779173">按尼</span> </a> 
+        </div> 
+        <div class="profile-intro-name-boxFooter-new"> 
+         <p class="profile-intro-name-leve"> <span> 博客等级 </span> <img class="level" src="https://csdnimg.cn/identity/blog4.png"> </p> 
+         <span class="profile-intro-name-years" title="已加入 CSDN 4年">码龄4年</span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="profile-intro-rank-information"> 
+       <dl> 
+        <a href="https://blog.csdn.net/qq_59779173" data-report-click="{&quot;mod&quot;:&quot;1598321000_001&quot;,&quot;spm&quot;:&quot;3001.4310&quot;}" data-report-query="t=1"> 
+         <dd>
+          <span>45</span>
+         </dd> 
+         <dt>
+          原创
+         </dt> </a> 
+       </dl> 
+       <dl title="665"> 
+        <dd>
+         665
+        </dd> 
+        <dt>
+         点赞
+        </dt> 
+       </dl> 
+       <dl title="1214"> 
+        <dd>
+         1214
+        </dd> 
+        <dt>
+         收藏
+        </dt> 
+       </dl> 
+       <dl id="fanBox" title="610"> 
+        <dd>
+         <span id="fan">610</span>
+        </dd> 
+        <dt>
+         粉丝
+        </dt> 
+       </dl> 
+      </div> 
+      <div class="profile-intro-name-boxOpration"> 
+       <div class="opt-letter-watch-box"> 
+        <a class="personal-watch bt-button" id="btnAttent">已关注</a> 
+       </div> 
+       <div class="opt-letter-watch-box"> 
+        <a rel="noopener" class="bt-button personal-letter" href="https://im.csdn.net/chat/qq_59779173" target="_blank">私信</a> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="swiper-remuneration-container" id="swiper-remuneration-container"> 
+      <div class="swiper-wrapper"> 
+       <!-- 这里可以添加多个Swiper幻灯片 --> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;0&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;0&quot;}}" href="https://activity.csdn.net/writing?id=11002" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/7507485b3f07424682705675dd2505d5.png" alt=""> </a> 
+       </div> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;1&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;1&quot;}}" href="https://mall.csdn.net/vip?utm_source=251024_vip_blogleftbanner" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/244d7aa2c02e48218bc313200b7a5e00.png" alt=""> </a> 
+       </div> 
+       <div class="swiper-slide"> 
+        <a data-report-click="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;2&quot;}}" data-report-swiper="{&quot;spm&quot;:&quot;3001.9728&quot;,&quot;extra&quot;:{&quot;index&quot;:&quot;2&quot;}}" href="https://mp.csdn.net/edit?utm_source=blog" target="_blank"> <img src="https://i-operation.csdnimg.cn/images/bfc20af708654cc689adbb6361f6dc98.png" alt=""> </a> 
+       </div> 
+      </div> 
+      <div class="swiper-remuneration-pagination"></div> 
+      <!-- 如果需要导航按钮 --> 
+      <div class="swiper-remuneration-button-prev"></div> 
+      <div class="swiper-remuneration-button-next"></div> 
+     </div> 
+     <div id="asideHotArticle" class="aside-box"> 
+      <h3 class="aside-title">热门文章</h3> 
+      <div class="aside-content"> 
+       <ul class="hotArticle-list"> 
+        <li> <a href="https://blog.csdn.net/qq_59779173/article/details/135548099" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135548099&quot;,&quot;ab&quot;:&quot;new&quot;}"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第1章微型计算机的基础知识和发展概况-中国科学技术大学出版社 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">8801</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_59779173/article/details/135549522" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135549522&quot;,&quot;ab&quot;:&quot;new&quot;}"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第3章8086的寻址方式和指令系统-中国科学技术大学出版社 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">7558</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_59779173/article/details/135549151" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135549151&quot;,&quot;ab&quot;:&quot;new&quot;}"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第2章微处理器的结构和工作模式-中国科学技术大学出版社 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">6291</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_59779173/article/details/135613691" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135613691&quot;,&quot;ab&quot;:&quot;new&quot;}"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第6章I/O接口和并行接口芯片8255A-中国科学技术大学出版社 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">4987</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_59779173/article/details/135612361" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_541&quot;,&quot;spm&quot;:&quot;3001.4139&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135612361&quot;,&quot;ab&quot;:&quot;new&quot;}"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第5章存储器-中国科学技术大学出版社 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">3869</span> </a> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideCategory" class="aside-box aside-box-column flexible-box-new"> 
+      <h3 class="aside-title">分类专栏</h3> 
+      <div class="aside-content" id="aside-content"> 
+       <ul> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_13024227.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_13024227.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756930.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 人工智能 </span> </a> <span class="special-column-num">3篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12454933.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12454933.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 计算机图形学 </span> </a> <span class="special-column-num">3篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12592341.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12592341.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> javaWeb开发问题 </span> </a> <span class="special-column-num">3篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12552241.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12552241.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756925.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 计算机接口技术 </span> </a> <span class="special-column-num">13篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12454853.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12454853.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 计算机组成与体系结构 </span> </a> <span class="special-column-num">6篇</span> </li> 
+        <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12551016.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12551016.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+          <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756919.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class="title oneline"> 操作系统 </span> </a> <span class="special-column-num">2篇</span> </li> 
+       </ul> 
+      </div> 
+      <p class="text-center"> <a class="flexible-btn-new" data-report-click="{&quot;spm&quot;:&quot;3001.10779&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-maxheight="0" data-minheight="208px" data-fbox="#aside-content" data-flag="flag"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></a> <a class="flexible-btn-new-close" data-report-click="{&quot;spm&quot;:&quot;3001.10779&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-minheight="208px" data-fbox="#aside-content" data-scroll="true" data-flag="flag"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></a> </p> 
+     </div> 
+     <div class="article-previous" id="article-previous"> 
+      <dl data-report-click="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}"> 
+       <dt>
+         上一篇： 
+       </dt> 
+       <dd> 
+        <a href="https://blog.csdn.net/qq_59779173/article/details/135548099" data-report-query="spm=3001.10752"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第1章微型计算机的基础知识和发展概况-中国科学技术大学出版社 </a> 
+       </dd> 
+      </dl> 
+      <dl class="next" data-report-click="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}"> 
+       <dt>
+         下一篇： 
+       </dt> 
+       <dd> 
+        <a href="https://blog.csdn.net/qq_59779173/article/details/135549522" data-report-query="spm=3001.10796"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第3章8086的寻址方式和指令系统-中国科学技术大学出版社 </a> 
+       </dd> 
+      </dl> 
+     </div> 
+     <div id="asideNewComments" class="aside-box"> 
+      <h3 class="aside-title">最新评论</h3> 
+      <div class="aside-content"> 
+       <ul class="newcomment-list"> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37837763" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37837763&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37837763&quot;,&quot;ab&quot;:&quot;new&quot;}">[前端开发]记录国内快速cdn库,用于在线引入JavaScript第三方库</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/s6464646ffk" class="user-name" target="_blank">s6464646ffk: </a> <span class="code-comments">vuex和index</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37791683" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37791683&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37791683&quot;,&quot;ab&quot;:&quot;new&quot;}">[前端开发]记录国内快速cdn库,用于在线引入JavaScript第三方库</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/qq_59779173" class="user-name" target="_blank">按尼: </a> <span class="code-comments">是哪个,详细</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37709103" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37709103&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/145399731#comments_37709103&quot;,&quot;ab&quot;:&quot;new&quot;}">[前端开发]记录国内快速cdn库,用于在线引入JavaScript第三方库</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/s6464646ffk" class="user-name" target="_blank">s6464646ffk: </a> <span class="code-comments">使用字节报错net::ERR_BLOCKED_BY_ORB，进不去项目了</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/qq_59779173/article/details/135549522#comments_37641365" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135549522#comments_37641365&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135549522#comments_37641365&quot;,&quot;ab&quot;:&quot;new&quot;}">(全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第3章8086的寻址方式和指令系统-中国科学技术大学出版社</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/qq_59779173" class="user-name" target="_blank">按尼: </a> <span class="code-comments">DosBox ,可以去搜搜,配置挺麻烦的</span> </p> </li> 
+        <li> <a class="title text-truncate" target="_blank" href="https://blog.csdn.net/qq_59779173/article/details/135549522#comments_37631550" data-report-click="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135549522#comments_37631550&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_542&quot;,&quot;spm&quot;:&quot;3001.4231&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/135549522#comments_37631550&quot;,&quot;ab&quot;:&quot;new&quot;}">(全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第3章8086的寻址方式和指令系统-中国科学技术大学出版社</a> <p class="comment ellipsis"> <a href="https://blog.csdn.net/2503_90553261" class="user-name" target="_blank">Pink7io: </a> <span class="code-comments">我想知道上机是哪个软件呀</span> </p> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideHotArticle" class="aside-box"> 
+      <h3 class="aside-title">大家在看</h3> 
+      <div class="aside-content"> 
+       <ul class="hotArticle-list"> 
+        <li> <a href="https://blog.csdn.net/NefIiBata/article/details/153755992" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/NefIiBata/article/details/153755992&quot;,&quot;strategy&quot;:&quot;202_1052723-3459446_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/NefIiBata/article/details/153755992&quot;,&quot;strategy&quot;:&quot;202_1052723-3459446_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 【打靶日记】THL 的 WatchStore <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">74</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/qq_42878721/article/details/153746236" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_42878721/article/details/153746236&quot;,&quot;strategy&quot;:&quot;202_1052723-3459440_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_42878721/article/details/153746236&quot;,&quot;strategy&quot;:&quot;202_1052723-3459440_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> LangChain 中追踪监控之 Tags 的深度解析与实战应用 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">280</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/m0_58648798/article/details/153781103" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/m0_58648798/article/details/153781103&quot;,&quot;strategy&quot;:&quot;202_1052723-3459450_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/m0_58648798/article/details/153781103&quot;,&quot;strategy&quot;:&quot;202_1052723-3459450_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> 力扣54.螺旋矩阵 java实现 </a> </li> 
+        <li> <a href="https://blog.csdn.net/weixin_47160167/article/details/153723968" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/weixin_47160167/article/details/153723968&quot;,&quot;strategy&quot;:&quot;202_1052723-3459437_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/weixin_47160167/article/details/153723968&quot;,&quot;strategy&quot;:&quot;202_1052723-3459437_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> CSS学习笔记(六)：CSS预处理器 <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/readCountWhite.png" alt=""> <span class="read">581</span> </a> </li> 
+        <li> <a href="https://blog.csdn.net/srlsong/article/details/153781254" target="_blank" data-report-click="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/srlsong/article/details/153781254&quot;,&quot;strategy&quot;:&quot;202_1052723-3459451_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10093&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/srlsong/article/details/153781254&quot;,&quot;strategy&quot;:&quot;202_1052723-3459451_RCMD&quot;,&quot;ab&quot;:&quot;new&quot;}"> Spring AI Alibaba Admin 正式开源！Java 企业级 AI 多智能体开发，从 0 到 1 落地指南 </a> </li> 
+       </ul> 
+      </div> 
+     </div> 
+     <div id="asideArchive" class="aside-box" style="display:block!important; width:300px;"> 
+      <h3 class="aside-title">最新文章</h3> 
+      <div class="aside-content"> 
+       <ul class="inf_list clearfix"> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/qq_59779173/article/details/151278191" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/151278191&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/151278191&quot;,&quot;ab&quot;:&quot;left&quot;}">cifar10分类对比深度学习和机器学习:使用PyTorch卷积神经网络和SVM支持向量机</a> </li> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/qq_59779173/article/details/151261102" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/151261102&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/151261102&quot;,&quot;ab&quot;:&quot;left&quot;}">cifar10下载太慢,解决使用第三方链接或迅雷下载</a> </li> 
+        <li class="clearfix"> <a href="https://blog.csdn.net/qq_59779173/article/details/150104980" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/150104980&quot;,&quot;ab&quot;:&quot;left&quot;}" data-report-view="{&quot;mod&quot;:&quot;popu_382&quot;,&quot;spm&quot;:&quot;3001.4136&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/article/details/150104980&quot;,&quot;ab&quot;:&quot;left&quot;}">人工智能/数据分析Python库学习笔记(几乎最全)numpy,pandas,Matplotlib,seaborn,机器学习sklearn,深度学习</a> </li> 
+       </ul> 
+       <div class="archive-bar"></div> 
+       <div class="archive-box"> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/qq_59779173?type=blog&amp;year=2025&amp;month=09" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173?type=blog&amp;year=2025&amp;month=09&quot;}"><span class="year">2025年</span><span class="num">15篇</span></a>
+        </div> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/qq_59779173?type=blog&amp;year=2024&amp;month=06" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173?type=blog&amp;year=2024&amp;month=06&quot;}"><span class="year">2024年</span><span class="num">23篇</span></a>
+        </div> 
+        <div class="archive-list-item">
+         <a href="https://blog.csdn.net/qq_59779173?type=blog&amp;year=2023&amp;month=12" target="_blank" data-report-click="{&quot;mod&quot;:&quot;popu_538&quot;,&quot;spm&quot;:&quot;3001.4138&quot;,&quot;ab&quot;:&quot;new&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173?type=blog&amp;year=2023&amp;month=12&quot;}"><span class="year">2023年</span><span class="num">7篇</span></a>
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 详情页显示目录 --> 
+     <!--文章目录--> 
+     <div id="asidedirectory" class="aside-box"> 
+      <div class="groupfile groupfile-active" id="directory"> 
+       <h3 class="aside-title">目录</h3> 
+       <div class="align-items-stretch group_item" id="align-items-stretch"> 
+        <div class="pos-box"> 
+         <div class="scroll-box"> 
+          <div class="toc-box"></div> 
+         </div> 
+        </div> 
+       </div> 
+       <p class="flexible-btn-new active" id="flexible-btn-groupfile" data-report-click="{&quot;spm&quot;:&quot;3001.10780&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></p> 
+       <p class="flexible-btn-new-close active" data-report-click="{&quot;spm&quot;:&quot;3001.10780&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></p> 
+      </div> 
+     </div> 
+    </aside>    
+   </div> 
+   <div class="recommend-right align-items-stretch clearfix" id="rightAside" data-type="recommend"> 
+    <aside class="recommend-right_aside"> 
+     <div class="rightside-fixed-hide"> 
+     </div> 
+     <div id="recommend-right"> 
+      <div class="flex-column aside-box groupfile groupfile-active " id="groupfile"> 
+       <div class="groupfile-div"> 
+        <h3 class="aside-title">目录</h3> 
+        <div class="align-items-stretch group_item" id="align-items-stretch-right"> 
+         <div class="pos-box"> 
+          <div class="scroll-box"> 
+           <div class="toc-box"></div> 
+          </div> 
+         </div> 
+        </div> 
+        <p class="flexible-btn-new" id="flexible-btn-groupfile" data-report-click="{&quot;spm&quot;:&quot;3001.10782&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-traigger="true" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch-right"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></p> 
+        <p class="flexible-btn-new-close close" data-report-click="{&quot;spm&quot;:&quot;3001.10782&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-traigger="true" data-minheight="117px" data-maxheight="446px" data-fbox="#align-items-stretch-right"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></p> 
+       </div> 
+      </div> 
+      <div class="article-previous" id="article"> 
+       <dl data-report-click="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10752&quot;,&quot;extend1&quot;:&quot;上一篇&quot;}"> 
+        <dt>
+          上一篇： 
+        </dt> 
+        <dd> 
+         <a href="https://blog.csdn.net/qq_59779173/article/details/135548099" data-report-query="spm=3001.10752"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第1章微型计算机的基础知识和发展概况-中国科学技术大学出版社 </a> 
+        </dd> 
+       </dl> 
+       <dl class="next" data-report-click="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}" data-report-view="{&quot;spm&quot;:&quot;3001.10796&quot;,&quot;extend1&quot;:&quot;下一篇&quot;}"> 
+        <dt>
+          下一篇： 
+        </dt> 
+        <dd> 
+         <a href="https://blog.csdn.net/qq_59779173/article/details/135549522" data-report-query="spm=3001.10796"> (全网最全)微型计算机原理与接口技术第六版课后习题答案-周荷琴，冯焕清-第3章8086的寻址方式和指令系统-中国科学技术大学出版社 </a> 
+        </dd> 
+       </dl> 
+      </div> 
+      <div class="aside-box kind_person d-flex flex-column flexible-box-new"> 
+       <h3 class="aside-title">分类专栏</h3> 
+       <div class="align-items-stretch kindof_item" id="kind_person_column"> 
+        <div class="aside-content" id="aside-content-column"> 
+         <ul> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_13024227.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_13024227.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756930.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 人工智能 </span> </a> <span class="special-column-num">3篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12454933.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12454933.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 计算机图形学 </span> </a> <span class="special-column-num">3篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12592341.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12592341.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> javaWeb开发问题 </span> </a> <span class="special-column-num">3篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12552241.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12552241.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756925.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 计算机接口技术 </span> </a> <span class="special-column-num">13篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12454853.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12454853.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756928.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 计算机组成与体系结构 </span> </a> <span class="special-column-num">6篇</span> </li> 
+          <li> <a class="clearfix special-column-name" href="https://blog.csdn.net/qq_59779173/category_12551016.html" data-report-click="{&quot;mod&quot;:&quot;popu_537&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4137&quot;,&quot;strategy&quot;:&quot;pc付费专栏左侧入口&quot;,&quot;dest&quot;:&quot;https://blog.csdn.net/qq_59779173/category_12551016.html&quot;,&quot;ab&quot;:&quot;new&quot;}"> 
+            <div class="special-column-bar "></div> <img src="https://i-blog.csdnimg.cn/columns/default/20201014180756919.png?x-oss-process=image/resize,m_fixed,h_64,w_64" alt="" onerror="this.src='https://i-blog.csdnimg.cn/columns/default/20201014180756922.png?x-oss-process=image/resize,m_fixed,h_64,w_64'"> <span class=""> 操作系统 </span> </a> <span class="special-column-num">2篇</span> </li> 
+         </ul> 
+        </div> 
+        <p class="text-center"> <a class="flexible-btn-new" data-report-click="{&quot;spm&quot;:&quot;3001.10783&quot;,&quot;strategy&quot;:&quot;展开全部&quot;}" data-traigger="true" data-maxheight="0" data-minheight="208px" data-fbox="#aside-content-column" data-flag="flag"><span class="text">展开全部</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-bot-White.png" alt=""></a> <a class="flexible-btn-new-close" data-report-click="{&quot;spm&quot;:&quot;3001.10783&quot;,&quot;strategy&quot;:&quot;收起&quot;}" data-traigger="true" data-minheight="208px" data-fbox="#aside-content-column" data-scroll="true" data-flag="flag"><span class="text">收起</span> <img class="look-more" src="https://csdnimg.cn/release/blogv2/dist/pc/img/arrowup-line-top-White.png" alt=""></a> </p> 
+       </div> 
+      </div> 
+     </div> 
+    </aside> 
+   </div> 
+   <div class="recommend-right1  align-items-stretch clearfix" id="rightAsideConcision" data-type="recommend"> 
+    <aside class="recommend-right_aside"> 
+     <div id="recommend-right-concision"> 
+      <div class="flex-column aside-box groupfile" id="groupfileConcision"> 
+       <div class="groupfile-div1"> 
+        <h3 class="aside-title">目录</h3> 
+        <div class="align-items-stretch group_item"> 
+         <div class="pos-box"> 
+          <div class="scroll-box"> 
+           <div class="toc-box"></div> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </aside> 
+   </div> 
+  </div> 
+  <div class="mask-dark"></div> 
+  <div class="skin-boxshadow"></div> 
+  <div class="directory-boxshadow"></div> 
+  <div class="comment-side-box-shadow comment-side-tit-close" id="commentSideBoxshadow"> 
+   <div class="comment-side-content"> 
+    <div class="comment-side-tit"> 
+     <div class="comment-side-tit-count">
+      评论&nbsp;
+      <span class="count">3</span>
+     </div> 
+     <img class="comment-side-tit-close" src="https://csdnimg.cn/release/blogv2/dist/pc/img/closeBt.png">
+    </div> 
+    <div id="pcCommentSideBox" class="comment-box comment-box-new2 " style="display:block"> 
+     <div class="comment-edit-box d-flex"> 
+      <div class="user-img"> 
+       <a href="https://blog.csdn.net/2501_93895926" target="_blank"> <img src="https://profile-avatar.csdnimg.cn/default.jpg!1"> </a> 
+      </div> 
+      <form id="commentform"> 
+       <textarea class="comment-content" name="comment_content" id="comment_content" placeholder="欢迎高质量的评论，低质的评论会被折叠" maxlength="1000"></textarea> 
+       <div class="comment-reward-box" style="background-image: url('https://img-home.csdnimg.cn/images/20230131025301.png');"> 
+        <a class="btn-remove-reward"></a> 
+        <div class="form-reward-box"> 
+         <div class="info">
+           成就一亿技术人! 
+         </div> 
+         <div class="price-info">
+           拼手气红包
+          <span class="price">6.0元</span> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="comment-operate-box"> 
+        <div class="comment-operate-l"> 
+         <span id="tip_comment" class="tip">还能输入<em>1000</em>个字符</span> 
+        </div> 
+        <div class="comment-operate-c">
+          &nbsp; 
+        </div> 
+        <div class="comment-operate-r"> 
+         <div class="comment-operate-item comment-reward"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentReward.png" alt="红包"> 
+          <span class="comment-operate-tip">添加红包</span> 
+         </div> 
+         <div class="comment-operate-item comment-emoticon"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentEmotionIcon.png" alt="表情包"> 
+          <span class="comment-operate-tip">插入表情</span> 
+          <div class="comment-emoticon-box comment-operate-isshow"> 
+           <div class="comment-emoticon-img-box"></div> 
+          </div> 
+         </div> 
+         <div class="comment-operate-item comment-code"> 
+          <img class="comment-operate-img" data-url="https://csdnimg.cn/release/blogv2/dist/pc/img/" src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentCodeIcon.png" alt="表情包"> 
+          <span class="comment-operate-tip">代码片</span> 
+          <div class="comment-code-box comment-operate-isshow"> 
+           <ul id="commentCode"> 
+            <li><a data-code="html">HTML/XML</a></li> 
+            <li><a data-code="objc">objective-c</a></li> 
+            <li><a data-code="ruby">Ruby</a></li> 
+            <li><a data-code="php">PHP</a></li> 
+            <li><a data-code="csharp">C</a></li> 
+            <li><a data-code="cpp">C++</a></li> 
+            <li><a data-code="javascript">JavaScript</a></li> 
+            <li><a data-code="python">Python</a></li> 
+            <li><a data-code="java">Java</a></li> 
+            <li><a data-code="css">CSS</a></li> 
+            <li><a data-code="sql">SQL</a></li> 
+            <li><a data-code="plain">其它</a></li> 
+           </ul> 
+          </div> 
+         </div> 
+         <div class="comment-operate-item"> 
+          <input type="hidden" id="comment_replyId" name="comment_replyId"> 
+          <input type="hidden" id="article_id" name="article_id" value="135549151"> 
+          <input type="hidden" id="comment_userId" name="comment_userId" value=""> 
+          <input type="hidden" id="commentId" name="commentId" value=""> 
+          <a data-report-click="{&quot;mod&quot;:&quot;1582594662_003&quot;,&quot;spm&quot;:&quot;1001.2101.3001.4227&quot;,&quot;ab&quot;:&quot;new&quot;}"> <input type="submit" class="btn-comment btn-comment-input" value="评论"> </a> 
+         </div> 
+        </div> 
+       </div> 
+      </form> 
+     </div> 
+     <div class="comment-list-container"> 
+      <div class="comment-list-box comment-operate-item"> 
+      </div> 
+      <div id="lookGoodComment" class="look-good-comment side-look-comment"> 
+       <a class="look-more-comment">查看更多评论<img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowDownWhite.png" alt=""></a> 
+      </div> 
+      <div id="lookFlodComment" class="look-flod-comment"> 
+       <span class="count"></span>&nbsp;条评论被折叠&nbsp;
+       <a class="look-more-flodcomment">查看</a> 
+      </div> 
+      <div class="opt-box text-center"> 
+       <div class="btn btn-sm btn-link-blue" id="btnMoreComment"></div> 
+      </div> 
+     </div> 
+    </div> 
+    <div id="pcFlodCommentSideBox" class="pc-flodcomment-sidebox"> 
+     <div class="comment-fold-tit">
+      <span id="lookUnFlodComment" class="back"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowLeftWhite.png" alt=""></span>被折叠的&nbsp;
+      <span class="count"></span>&nbsp;条评论 
+      <a href="https://blogdev.blog.csdn.net/article/details/122245662" class="tip" target="_blank">为什么被折叠?</a> 
+      <a href="https://bbs.csdn.net/forums/FreeZone" class="park" target="_blank"> <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/iconPark.png">到【灌水乐园】发言</a> 
+     </div> 
+     <div class="comment-fold-content"></div> 
+     <div id="lookBadComment" class="look-bad-comment side-look-comment"> 
+      <a class="look-more-comment">查看更多评论<img src="https://csdnimg.cn/release/blogv2/dist/pc/img/commentArrowDownWhite.png" alt=""></a> 
+     </div> 
+    </div> 
+   </div> 
+   <div class="comment-rewarddialog-box"> 
+    <div class="form-box"> 
+     <div class="title-box">
+       添加红包 
+      <a class="btn-form-close"></a> 
+     </div> 
+     <form id="commentRewardForm"> 
+      <div class="ipt-box"> 
+       <label for="txtName">祝福语</label> 
+       <div class="ipt-btn-box"> 
+        <input type="text" name="name" id="txtName" autocomplete="off" maxlength="50"> 
+        <a class="btn-ipt btn-random"></a> 
+       </div> 
+       <p class="notice">请填写红包祝福语或标题</p> 
+      </div> 
+      <div class="ipt-box"> 
+       <label for="txtSendAmount">红包数量</label> 
+       <div class="ipt-txt-box"> 
+        <input type="text" name="sendAmount" maxlength="4" id="txtSendAmount" placeholder="请填写红包数量(最小10个)" autocomplete="off"> 
+        <span class="after-txt">个</span> 
+       </div> 
+       <p class="notice">红包个数最小为10个</p> 
+      </div> 
+      <div class="ipt-box"> 
+       <label for="txtMoney">红包总金额</label> 
+       <div class="ipt-txt-box error"> 
+        <input type="text" name="money" maxlength="5" id="txtMoney" placeholder="请填写总金额(最低5元)" autocomplete="off"> 
+        <span class="after-txt">元</span> 
+       </div> 
+       <p class="notice">红包金额最低5元</p> 
+      </div> 
+      <div class="balance-info-box"> 
+       <label>余额支付</label> 
+       <div class="balance-info">
+         当前余额
+        <span class="balance">3.43</span>元 
+        <a href="https://i.csdn.net/#/wallet/balance/recharge" class="link-charge" target="_blank">前往充值 &gt;</a> 
+       </div> 
+      </div> 
+      <div class="opt-box"> 
+       <div class="pay-info">
+         需支付：
+        <span class="price">10.00</span>元 
+       </div> 
+       <button type="button" class="ml-auto btn-cancel">取消</button> 
+       <button type="button" class="ml8 btn-submit" disabled="true">确定</button> 
+      </div> 
+     </form> 
+    </div> 
+   </div> 
+   <div class="rr-guide-box"> 
+    <div class="rr-first-box"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/guideRedReward02.png" alt=""> 
+     <button class="btn-guide-known next">下一步</button> 
+    </div> 
+    <div class="rr-second-box"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/guideRedReward03.png" alt=""> 
+     <button class="btn-guide-known known">知道了</button> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="redEnvolope" id="redEnvolope"> 
+   <div class="env-box"> 
+    <div class="env-container"> 
+     <div class="pre-open" id="preOpen"> 
+      <div class="top"> 
+       <header> 
+        <img class="clearTpaErr" :src="redpacketAuthor.avatar" alt=""> 
+        <div class="author">
+         成就一亿技术人!
+        </div> 
+       </header> 
+       <div class="bot-icon"></div> 
+      </div> 
+      <footer> 
+       <div class="red-openbtn open-start"></div> 
+       <div class="tip">
+         领取后你会自动成为博主和红包主的粉丝 
+        <a class="rule" target="_blank">规则</a> 
+       </div> 
+      </footer> 
+     </div> 
+     <div class="opened" id="opened"> 
+      <div class="bot-icon"> 
+       <header> 
+        <a class="creatorUrl" href="" target="_blank"> <img class="clearTpaErr" src="https://profile-avatar.csdnimg.cn/default.jpg!2" alt=""> </a> 
+        <div class="author"> 
+         <div class="tt">
+          hope_wisdom
+         </div> 发出的红包 
+        </div> 
+       </header> 
+      </div> 
+      <div class="receive-box"> 
+       <header></header> 
+       <div class="receive-list"> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="close-btn"></div> 
+   </div> 
+  </div> 
+  <div class="pay-code"> 
+   <div class="pay-money">
+    实付
+    <span class="pay-money-span" data-nowprice="" data-oldprice="">元</span>
+   </div> 
+   <div class="content-blance">
+    <a class="blance-bt" href="javascript:;">使用余额支付</a>
+   </div> 
+   <div class="content-code"> 
+    <div id="payCode" data-id=""> 
+     <div class="renovate"> 
+      <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-time-out.png"> 
+      <span>点击重新获取</span> 
+     </div> 
+    </div> 
+    <div class="pay-style">
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/weixin.png"></span>
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/zhifubao.png"></span>
+     <span><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/jingdong.png"></span>
+     <span class="text">扫码支付</span>
+    </div> 
+   </div> 
+   <div class="bt-close"> 
+    <svg t="1567152543821" class="icon" viewbox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="10924" xmlns:xlink="http://www.w3.org/1999/xlink" width="12" height="12"> 
+     <defs> 
+      <style type="text/css"></style> 
+     </defs> 
+     <path d="M512 438.378667L806.506667 143.893333a52.032 52.032 0 1 1 73.6 73.621334L585.621333 512l294.485334 294.485333a52.074667 52.074667 0 0 1-73.6 73.642667L512 585.621333 217.514667 880.128a52.053333 52.053333 0 1 1-73.621334-73.642667L438.378667 512 143.893333 217.514667a52.053333 52.053333 0 1 1 73.621334-73.621334L512 438.378667z" fill="" p-id="10925"></path> 
+    </svg> 
+   </div> 
+   <div class="pay-balance"> 
+    <input type="radio" class="pay-code-radio" data-type="details"> 
+    <span class="span">钱包余额</span> 
+    <span class="balance" style="color:#FC5531;font-size:14px;">0</span> 
+    <div class="pay-code-tile"> 
+     <img src="https://csdnimg.cn/release/blogv2/dist/pc/img/pay-help.png" alt=""> 
+     <div class="pay-code-content"> 
+      <div class="span"> 
+       <p class="title">抵扣说明：</p> 
+       <p> 1.余额是钱包充值的虚拟货币，按照1:1的比例进行支付金额的抵扣。<br> 2.余额无法直接购买下载，可以购买VIP、付费专栏及课程。</p> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <a class="pay-balance-con" href="https://i.csdn.net/#/wallet/balance/recharge" target="_blank"><img src="https://csdnimg.cn/release/blogv2/dist/pc/img/recharge.png" alt=""><span>余额充值</span></a> 
+  </div>  
+  <div class="keyword-dec-box" id="keywordDecBox"></div>  
+  <!-- 富文本柱状图  --> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/chart/chart.css">        
+  <link rel="stylesheet" href="https://g.csdnimg.cn/lib/cboxEditor/1.1.6/embed-editor.min.css"> 
+  <link rel="stylesheet" href="https://csdnimg.cn/release/blog_editor_html/release1.6.12/ckeditor/plugins/codesnippet/lib/highlight/styles/atom-one-dark.css">                  
+ </body>
+</html>
