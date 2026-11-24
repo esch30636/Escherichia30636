@@ -1,0 +1,42 @@
+name: exp7-prelab
+channels:
+  - defaults
+dependencies:
+  - aom=3.14.0=h1653897_0
+  - bzip2=1.0.8=h2bbff1b_6
+  - ca-certificates=2026.11.5=h382c6e5_0
+  - dav1d=1.5.3=h4375697_1
+  - freeglut=3.8.0=hfcef157_0
+  - freetype=2.14.3=he7b5929_0
+  - lcms2=2.19.1=h5da84a9_1
+  - lerc=4.1.0=hac13702_2
+  - libavif=1.4.2=h1a73fbf_1
+  - libdeflate=1.26=he974f32_0
+  - libexpat=2.10.0=hd7fb8db_0
+  - libffi=3.4.8=h42d73b9_3
+  - libjpeg-turbo=3.1.3=h02ab6af_0
+  - libopenjpeg=2.5.4=h1c6eee0_2
+  - libpng=1.6.56=h2854ad3_0
+  - libtiff=4.7.2=h3f75659_1
+  - libwebp-base=1.6.0=hbf3958f_0
+  - libzlib=1.3.2=h1c6eee0_0
+  - lz4-c=1.9.4=h1c6eee0_5
+  - openssl=3.5.9=hbb43b14_0
+  - packaging=26.3=py312haa95532_0
+  - pillow=13.0.0=py312hbb6c998_0
+  - pip=26.2.2=pyhc872135_0
+  - python=3.12.16=hd7b1df3_0
+  - pywin32=312=py312hd7fb8db_1
+  - setuptools=84.2.1=py312haa95532_0
+  - sqlite=3.53.4=hee5a0db_0
+  - tk=8.6.15=hf199647_0
+  - tzdata=2026c=he532380_0
+  - ucrt=10.0.22621.0=haa95532_0
+  - vc=14.3=h2df5915_12
+  - vc14_runtime=14.44.35208=h4927774_12
+  - vs2015_runtime=14.44.35208=ha6b5a95_12
+  - wheel=0.48.0=py312haa95532_0
+  - xz=5.8.4=hb851c79_0
+  - zlib=1.3.2=h1c6eee0_0
+  - zstd=1.5.7=h56299aa_0
+prefix: D:\Applications\Anaconda3\envs\exp7-prelab

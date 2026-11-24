@@ -1,0 +1,14 @@
+
+ Start  Stop   Length Name               Class
+
+ 00000H 000C7H 000C8H SSTACK             STACK
+ 000D0H 000EAH 0001BH CODE               
+
+Line numbers for exp5.obj(EXP5.ASM) segment CODE
+
+     9 000D:0000    10 000D:0003    11 000D:0005    13 000D:0006
+    14 000D:0009    17 000D:000B    19 000D:000C    21 000D:000F
+    23 000D:0011    24 000D:0013    25 000D:0015    27 000D:0017
+    28 000D:0019
+Program entry point at 000D:0000
+

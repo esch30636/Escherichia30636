@@ -1,0 +1,16 @@
+{
+  "group": "A",
+  "basis": "课程PPT",
+  "required_CLK0_hz": 2000000,
+  "N0": 2000,
+  "N1": 1000,
+  "OUT0_hz": 1000,
+  "OUT1_hz": 1,
+  "OUT1_period_s": 1,
+  "high_s": 0.5,
+  "low_s": 0.5,
+  "wiring": "B2 2M -> C4 CLK0; OUT0 -> CLK1; GATE -> VCC",
+  "clock_is_external": true,
+  "physical_wiring_verified": false,
+  "ASM_changed": false
+}

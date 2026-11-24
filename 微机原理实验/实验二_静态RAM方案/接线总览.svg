@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#172b42; }
+      .title {font-size:32px;font-weight:700} .sub {font-size:18px;fill:#53677e}
+      .head {font-size:25px;font-weight:700} .label {font-size:21px} .small {font-size:17px}
+      .bus {stroke:#2373a5;stroke-width:4;fill:none} .ctrl {stroke:#c47a19;stroke-width:3;fill:none}
+      .led {stroke:#25846a;stroke-width:3;fill:none}
+    </style>
+  </defs>
+  <rect width="1440" height="1080" fill="#f5f7fb"/>
+  <text x="60" y="63" class="title">实验二 · 16 位 SRAM 接线总览</text>
+  <text x="60" y="100" class="sub">逻辑对应图；按端子丝印连接，不表示排针孔位或插头朝向。接线前关闭实验仪电源。</text>
+  <rect x="60" y="137" width="480" height="562" rx="16" fill="white" stroke="#b8c9db" stroke-width="2"/>
+  <rect x="900" y="137" width="480" height="562" rx="16" fill="white" stroke="#b8c9db" stroke-width="2"/>
+  <text x="85" y="184" class="head">A3 系统总线 / 片选区</text>
+  <text x="925" y="184" class="head">B4 · RAM 子区</text>
+  <text x="85" y="220" class="small">mCS0 物理窗口：80000H～BFFFFH</text>
+  <text x="925" y="220" class="small">两片 62256：低、高字节通道</text>
+
+  <text x="85" y="275" class="label">mCS0</text><path d="M540 268H900" class="ctrl"/><text x="925" y="275" class="label">CS</text>
+  <text x="85" y="320" class="label">BLE</text><path d="M540 313H900" class="ctrl"/><text x="925" y="320" class="label">BLE</text>
+  <text x="85" y="365" class="label">BHE</text><path d="M540 358H900" class="ctrl"/><text x="925" y="365" class="label">BHE</text>
+  <text x="85" y="410" class="label">MEMR</text><path d="M540 403H900" class="ctrl"/><text x="925" y="410" class="label">RD</text>
+  <text x="85" y="455" class="label">MEMW</text><path d="M540 448H900" class="ctrl"/><text x="925" y="455" class="label">WR</text>
+
+  <text x="85" y="513" class="label">JP29：A1～A8</text><path d="M540 506H900" class="bus"/><text x="925" y="513" class="label">JP49：A0～A7</text>
+  <text x="643" y="496" class="small">地址错一位</text>
+  <text x="85" y="562" class="label">JP33：A9～A16</text><path d="M540 555H900" class="bus"/><text x="925" y="562" class="label">JP38：A8～A15*</text>
+  <text x="85" y="611" class="label">JP42：D0～D7</text><path d="M540 604H900" class="bus"/><text x="925" y="611" class="label">JP57：D0～D7</text>
+  <text x="656" y="594" class="small">数据同位接</text>
+  <text x="85" y="660" class="label">JP40：D8～D15</text><path d="M540 653H900" class="bus"/><text x="925" y="660" class="label">JP56：D8～D15</text>
+
+  <text x="60" y="734" class="small">* 按讲义的板级接口标识保留；62256 芯片本身只有 A0～A14，板端 A15 的内部连接未在资料中给出。</text>
+
+  <rect x="60" y="768" width="1320" height="206" rx="16" fill="#edf7f3" stroke="#a4cdbc" stroke-width="2"/>
+  <text x="85" y="809" class="head">数码管选做：另加以下连接</text>
+  <text x="85" y="855" class="label">A3：CS1、A0、A1</text><path d="M400 848H540" class="led"/>
+  <text x="560" y="855" class="label">D3：CS、A0、A1</text>
+  <text x="85" y="901" class="label">D3：B（段码）</text><path d="M400 894H540" class="led"/>
+  <text x="560" y="901" class="label">F5：B</text>
+  <text x="85" y="947" class="label">D3：C（位选）</text><path d="M400 940H540" class="led"/>
+  <text x="560" y="947" class="label">F5：C</text>
+  <text x="850" y="853" class="small">B/C 接口整组同序连接。</text>
+  <text x="850" y="889" class="small">D3 的显示接口 B/C ≠ PB/PC 排针。</text>
+  <text x="850" y="925" class="small">软件需匹配板型的厂家 Display8 库。</text>
+
+  <text x="60" y="1018" class="label">程序：DS=ES=8000H；源区 83000H；目标区 86000H；基础版成功 BP=1、DX=0。</text>
+  <text x="60" y="1054" class="sub">默认 16 字：0000H～000FH，占 3000H～301FH。若写 32 个字值，范围必须扩展到 303FH。</text>
+</svg>

@@ -1,0 +1,12 @@
+[
+  {
+    "test": "RAM16_assemble",
+    "exit": 0,
+    "log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   RAMCHK.ASM\nError messages:    None\nWarning messages:  None\nPasses:            1\nRemaining memory:  462k\n\n"
+  },
+  {
+    "test": "RAM16_link",
+    "exit": 0,
+    "log": "Turbo Link  Version 7.1.30.1. Copyright (c) 1987, 1996 Borland International\n"
+  }
+]

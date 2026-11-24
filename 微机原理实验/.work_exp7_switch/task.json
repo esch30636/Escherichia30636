@@ -1,0 +1,8 @@
+{
+  "backup": "D:\\Agent\\backup\\exp7-switch-20261111-104630",
+  "stamp": "20261111-104630",
+  "lines": 109,
+  "stage": "D:\\Agent\\state\\exp7-switch-build-20261111-104630",
+  "assembler_log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   EXP7.ASM\nError messages:    None\nWarning messages:  None\nPasses:            1\nRemaining memory:  461k\n\n",
+  "linker_log": "Turbo Link  Version 7.1.30.1. Copyright (c) 1987, 1996 Borland International\n"
+}

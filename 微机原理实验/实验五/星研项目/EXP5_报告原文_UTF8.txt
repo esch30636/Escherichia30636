@@ -1,0 +1,28 @@
+SSTACK SEGMENT PARA STACK 'STACK'
+    DW 100 DUP(?)
+SSTACK ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, SS:SSTACK
+START:
+    MOV DX,0273H      ; 8255控制口
+    MOV AL,80H        ; 方式0，各口输出
+    OUT DX,AL         ; 初始化8255
+    MOV DX,0272H      ; 8255的C口
+    MOV AL,08H        ; 使能138，选择Y0
+NEXT:
+    OUT DX,AL         ; 输出地址码点灯
+    MOV BX,20         ; 延时外层次数
+D1:
+    MOV CX,0FFFFH     ; 延时内层次数
+D2:
+    LOOP D2           ; 内层循环
+    DEC BX            ; 外层次数减1
+    JNZ D1            ; 继续延时
+    INC AL            ; 选择下一路
+    CMP AL,10H        ; 是否超过0FH
+    JB NEXT           ; 未超过则继续
+    MOV AL,08H        ; 重新从Y0开始
+    JMP NEXT          ; 循环点灯
+CODE ENDS
+END START

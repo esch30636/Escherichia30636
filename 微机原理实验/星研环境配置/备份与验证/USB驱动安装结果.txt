@@ -1,0 +1,15 @@
+
+  Attributes:         Universal
+  WHCP Version:       Unknown
+  
+  Published Name:     oem26.inf
+> Original Name:      xingyanusb.inf
+  Provider Name:      �Ϻ����е��ӿƼ����޹�˾
+  Class Name:         USBDevice1
+  Class GUID:         {78a1c341-4539-11d3-b88d-00c04fad5171}
+  Driver Version:     11/11/2017 16.58.15.392
+  Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+  Attributes:         Legacy
+  WHCP Version:       Unknown
+
+

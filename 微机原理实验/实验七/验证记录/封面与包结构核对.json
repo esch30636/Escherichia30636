@@ -1,0 +1,17 @@
+{
+  "output": "D:\\Legion\\Downloads\\微机原理资料包\\实验七\\实验七_8086中断实验预习报告.docx",
+  "before_sha256": "b1afa7bf68a44e99c0e082e993fc9235e6d0611c7c3af890332d8e33fed9a57e",
+  "after_sha256": "e91fb51c6c0752794baf1bd617a56e9a3cfe250370e58885ec872408f1c2c86a",
+  "cover_xml_exact": true,
+  "section_xml_exact": true,
+  "existing_unchanged_package_parts": 23,
+  "changed_parts": [
+    "word/document.xml"
+  ],
+  "source_matches_report": true,
+  "computer_use": false,
+  "hardware_verified": false,
+  "interrupt_decimal": 17,
+  "interrupt_hex": "11H",
+  "switches_IN7_to_IN0": "00010001"
+}

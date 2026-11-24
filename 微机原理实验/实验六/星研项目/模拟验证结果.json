@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "cpu": {
+    "cs": 4096,
+    "ip": 32,
+    "exe_sha256": "5386a393c2048a4003f7b98fac07a979dd743230a225d69ff5a6c543d687a460"
+  },
+  "io_writes": [
+    [
+      611,
+      54
+    ],
+    [
+      608,
+      208
+    ],
+    [
+      608,
+      7
+    ],
+    [
+      611,
+      118
+    ],
+    [
+      609,
+      232
+    ],
+    [
+      609,
+      3
+    ]
+  ],
+  "N0": 2000,
+  "N1": 1000,
+  "input_hz": 1000000,
+  "mode": 3,
+  "gate": 1,
+  "cascade": "OUT0 -> CLK1",
+  "output_period_s": 2,
+  "high_s": 1,
+  "low_s": 1,
+  "transitions": [
+    {
+      "input_tick": 999000,
+      "OUT1": 0,
+      "time_s_at_1MHz": 0.999
+    },
+    {
+      "input_tick": 1999000,
+      "OUT1": 1,
+      "time_s_at_1MHz": 1.999
+    },
+    {
+      "input_tick": 2999000,
+      "OUT1": 0,
+      "time_s_at_1MHz": 2.999
+    },
+    {
+      "input_tick": 3999000,
+      "OUT1": 1,
+      "time_s_at_1MHz": 3.999
+    },
+    {
+      "input_tick": 4999000,
+      "OUT1": 0,
+      "time_s_at_1MHz": 4.999
+    },
+    {
+      "input_tick": 5999000,
+      "OUT1": 1,
+      "time_s_at_1MHz": 5.999
+    }
+  ],
+  "scope": "Actual EXE OUT instructions plus ideal even-count mode-3 peripheral model; not hardware measurement",
+  "report_source_exact_match": true,
+  "source_sha256": "94e87e5cb51d0224d0cc160fc9bd555c9175b0ccc617e157a31ad021927e4bb6",
+  "status": "Historical simulation before SSTACK declaration; not rerun",
+  "current_build_verified": false
+}

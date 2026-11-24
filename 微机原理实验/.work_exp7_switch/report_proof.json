@@ -1,0 +1,14 @@
+{
+  "cover_xml_exact": true,
+  "changed_parts": [
+    "word/document.xml",
+    "word/media/image2.png",
+    "word/media/image3.png"
+  ],
+  "interrupt_hex": "11H",
+  "8255_control": "81H",
+  "feedback": "S4 positive output to INTR and PC0",
+  "mode": "high:continuous dual yellow; low:restore",
+  "soft_interrupt_instructions": false,
+  "report_sha256": "12d272e41149e58c7fdb45fd7d0ea2f2d3e0513197b98d45af0f259a289efda3"
+}

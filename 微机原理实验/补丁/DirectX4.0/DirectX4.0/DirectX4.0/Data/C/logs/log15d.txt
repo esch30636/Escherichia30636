@@ -1,0 +1,56 @@
+[20B8:11E4][2026-10-19T19:05:42]i001: Burn v3.10.4.4718, Windows v10.0 (Build 26300: Service Pack 0), path: C:\WINDOWS\Temp\{3B551E5D-464F-4FEB-902F-ACD22638BC91}\.cr\cp15d.exe
+[20B8:11E4][2026-10-19T19:05:42]i009: Command Line: '-burn.clean.room=D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\cp15d.exe -burn.filehandle.attached=636 -burn.filehandle.self=760 /quiet /repair /norestart /log D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log15d.txt'
+[20B8:11E4][2026-10-19T19:05:42]i000: Setting string variable 'WixBundleOriginalSource' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\cp15d.exe'
+[20B8:11E4][2026-10-19T19:05:42]i000: Setting string variable 'WixBundleOriginalSourceFolder' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\'
+[20B8:11E4][2026-10-19T19:05:42]i000: Setting string variable 'WixBundleLog' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log15d.txt'
+[20B8:11E4][2026-10-19T19:05:42]i000: Setting string variable 'WixBundleName' to value 'Microsoft Visual C++ 2015-2019 Redistributable (x86) - 14.25.28508'
+[20B8:11E4][2026-10-19T19:05:42]i000: Setting string variable 'WixBundleManufacturer' to value 'Microsoft Corporation'
+[20B8:3600][2026-10-19T19:05:42]i000: Setting version variable 'WixBundleFileVersion' to value '14.25.28508.3'
+[20B8:11E4][2026-10-19T19:05:43]i100: Detect begin, 10 packages
+[20B8:11E4][2026-10-19T19:05:43]i000: Setting version variable 'windows_uCRT_DetectKey' to value '10.0.26100.9711'
+[20B8:11E4][2026-10-19T19:05:43]i000: Setting numeric variable 'windows_uCRT_DetectKeyExists' to value 1
+[20B8:11E4][2026-10-19T19:05:43]i102: Detected related bundle: {0e4ccf1b-d073-4cfe-8a24-e86185719b56}, type: Upgrade, scope: PerMachine, version: 14.50.35719.0, operation: Downgrade
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.3 AND NOT VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.3 AND VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.2 AND NOT VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.2 AND VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.1 AND NOT VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.1 AND VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.0 AND NOT VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition '(VersionNT = v6.0 AND VersionNT64) AND (windows_uCRT_DetectKeyExists AND windows_uCRT_DetectKey >= v10.0.10240.0)' evaluates to false.
+[20B8:11E4][2026-10-19T19:05:43]i103: Detected related package: {5A0DFA55-3851-45BC-8B20-95EA4BF5812D}, scope: PerMachine, version: 14.50.35719.0, language: 0 operation: Downgrade
+[20B8:11E4][2026-10-19T19:05:43]i103: Detected related package: {773AD50D-AAE6-4BA1-AD01-B5A38874C840}, scope: PerMachine, version: 14.50.35719.0, language: 0 operation: Downgrade
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: Windows81_x86, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: Windows81_x64, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: Windows8_x86, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: Windows8_x64, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: Windows7_MSU_x86, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: Windows7_MSU_x64, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: WindowsVista_MSU_x86, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: WindowsVista_MSU_x64, state: Absent, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: vcRuntimeMinimum_x86, state: Obsolete, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i101: Detected package: vcRuntimeAdditional_x86, state: Obsolete, cached: None
+[20B8:11E4][2026-10-19T19:05:43]i052: Condition 'VersionNT >= v6.0 OR (VersionNT = v5.1 AND ServicePackLevel >= 2) OR (VersionNT = v5.2 AND ServicePackLevel >= 1)' evaluates to true.
+[20B8:11E4][2026-10-19T19:05:43]i199: Detect complete, result: 0x0
+[20B8:3600][2026-10-19T19:05:43]e000: Error 0x80070666: Cannot install a product when a newer version is installed.
+[20B8:11E4][2026-10-19T19:05:43]i500: Shutting down, exit code: 0x666
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: SystemFolder = C:\WINDOWS\system32\
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: VersionNT = 10.0.0.0
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: VersionNT64 = 10.0.0.0
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: windows_uCRT_DetectKey = 10.0.26100.9711
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: windows_uCRT_DetectKeyExists = 1
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleAction = 7
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleElevated = 1
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleFileVersion = 14.25.28508.3
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleInstalled = 0
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleLog = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log15d.txt
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleManufacturer = Microsoft Corporation
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleName = Microsoft Visual C++ 2015-2019 Redistributable (x86) - 14.25.28508
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleOriginalSource = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\cp15d.exe
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleOriginalSourceFolder = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleProviderKey = VC,redist.x86,x86,14.25,bundle
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleSourceProcessFolder = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleSourceProcessPath = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp15\cp15d.exe
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleTag = 
+[20B8:11E4][2026-10-19T19:05:43]i410: Variable: WixBundleVersion = 14.25.28508.3
+[20B8:11E4][2026-10-19T19:05:43]i007: Exit code: 0x666, restarting: No

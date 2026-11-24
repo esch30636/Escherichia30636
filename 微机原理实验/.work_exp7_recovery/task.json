@@ -1,0 +1,14 @@
+{
+  "backup": "D:\\Agent\\backup\\exp7-2ch-20261111-113014",
+  "interrupt_decimal": 44,
+  "interrupt_hex": "2CH",
+  "vector_offset": "00B0H",
+  "switch_bits": "00101100",
+  "stage": "D:\\Agent\\state\\exp7-2ch-recovery",
+  "assembler_log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   EXP7.ASM\nError messages:    None\nWarning messages:  None\nPasses:            1\nRemaining memory:  461k\n\n",
+  "linker_log": "Turbo Link  Version 7.1.30.1. Copyright (c) 1987, 1996 Borland International\n",
+  "ss": 0,
+  "sp": 1224,
+  "cs": 77,
+  "ip": 33
+}

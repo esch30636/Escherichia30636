@@ -1,0 +1,11 @@
+{
+  "source_sha256": "341585a4c1afcb1c5e8320908ec565a94360dafb8e54e4c6fe97e0098b142c62",
+  "output": "D:\\Legion\\Downloads\\微机原理资料包\\.work_docx_exp2\\report_contiguous_bytes.docx",
+  "user_correction": "Byte display should be 00 01 02 03 ... 1F",
+  "initial_AX": "0100H",
+  "step_AX": "0202H",
+  "count": "16 words = 32 bytes",
+  "source": "3000H-301FH",
+  "target": "6000H-601FH",
+  "hardware_status": "not confirmed for revised initialization"
+}

@@ -1,0 +1,10 @@
+{
+  "report": "D:\\Legion\\Downloads\\微机原理资料包\\实验五\\实验五_74HC138译码器实验报告.docx",
+  "report_sha256": "6f5960f11cfb363e4c8b9ce31dba443780c76e4284c8745d363b6584a050a6cc",
+  "source": "EXP5.ASM",
+  "encoding": "GBK for legacy XingYan; identical decoded text; UTF-8 reference retained",
+  "line_count": 28,
+  "report_code_exact_match": true,
+  "source_sha256": "a13fcd3975858b4248a42befe6da251ab5a2545306a1364e9cebc0a36213fa73",
+  "change": "Declare SSTACK to resolve TLINK No stack warning; report and ASM synchronized"
+}

@@ -1,0 +1,171 @@
+Turbo Assembler	 Version 4.1	    11/11/26 11:42:43	    Page 1
+exp7.asm
+
+
+
+      1	      =002C		     INT_NO EQU	2CH		; 15+29=44(十进制)=2CH
+      2	      =4C78		     DELAY_COUNT EQU 19576	; 待校准为每单位0.5s
+      3	      =0081		     CTRL_WORD EQU 81H	       ; PA输出，PC低4位输入
+      4
+      5	0000			     SSTACK SEGMENT STACK
+      6					 ORG 0400H	       ; 前1KB留给中断向量表，栈从0400H开始
+      7	0400  64*(????)			 DW 100	DUP(?)
+      8	04C8			     STACK_TOP LABEL WORD
+      9	04C8			     SSTACK ENDS
+     10
+     11	0000			     CODE SEGMENT
+     12				     ASSUME CS:CODE,DS:CODE,SS:SSTACK
+     13	0000  06BE 01BF	01BE 01BF    LIGHTS DW 06BEH,01BFH,01BEH,01BFH
+     14	0008  01BE 01BF	01BE 08BD	    DW 01BEH,01BFH,01BEH,08BDH
+     15	0010  06EB 01FB	01EB 01FB	    DW 06EBH,01FBH,01EBH,01FBH
+     16	0018  01EB 01FB	01EB 08DB	    DW 01EBH,01FBH,01EBH,08DBH
+     17	0020			     LIGHTS_END	LABEL WORD
+     18	0020  FF		     CUR_LIGHT DB 0FFH		; 保存正常模式的灯光码
+     19
+     20	0021			     START:
+     21	0021  FA			 CLI		       ; 初始化时禁止可屏蔽中断
+     22	0022  B8 0000s			 MOV AX,SSTACK
+     23	0025  8E D0			 MOV SS,AX	       ; 初始化堆栈段
+     24	0027  BC 04C8r			 MOV SP,OFFSET STACK_TOP
+     25	002A  0E			 PUSH CS
+     26	002B  1F			 POP DS		       ; DS指向代码及状态表
+     27	002C  FC			 CLD		       ; LODSW后SI递增
+     28	002D  33 C0			 XOR AX,AX
+     29	002F  8E C0			 MOV ES,AX	       ; 中断向量表位于0000段
+     30	0031  BB 00B0			 MOV BX,INT_NO*4       ; 类型号乘4得到表内偏移
+     31	0034  26: C7 07	007Cr		 MOV WORD PTR ES:[BX],OFFSET IRQ_SERVICE
+     32	0039  8C C8			 MOV AX,CS
+     33	003B  26: 89 47	02		 MOV ES:[BX+2],AX      ; 低字存IP，高字存CS
+     34	003F  BA 0273			 MOV DX,0273H
+     35	0042  B0 81			 MOV AL,CTRL_WORD      ; 方式0，PA输出，PC0输入
+     36	0044  EE			 OUT DX,AL
+     37	0045  BA 0270			 MOV DX,0270H
+     38	0048  B0 FF			 MOV AL,0FFH	       ; 所有交通灯熄灭
+     39	004A  EE			 OUT DX,AL
+     40	004B			     WAIT_SWITCH_LOW:
+     41	004B  BA 0272			 MOV DX,0272H	       ; 开中断前等待S4回到低电平
+     42	004E  EC			 IN AL,DX
+     43	004F  A8 01			 TEST AL,01H
+     44	0051  75 F8			 JNZ WAIT_SWITCH_LOW
+     45	0053  BA 0270			 MOV DX,0270H
+     46	0056  FB			 STI		       ; 初始化完成且开关为低时开中断
+     47
+     48	0057			     RESTART:
+     49	0057  BE 0000r			 MOV SI,OFFSET LIGHTS
+     50	005A			     NEXT_LIGHT:
+     51	005A  AD			 LODSW		       ; AL为灯码，AH为延时单位数
+     52	005B  A2 0020r			 MOV CUR_LIGHT,AL      ; 先保存将要输出的正常灯码
+     53	005E  EE			 OUT DX,AL	       ; 更新PA口
+     54	005F  8A DC			 MOV BL,AH
+     55	0061  E8 0008			 CALL WWAIT	       ; 保持本状态
+     56	0064  81 FE 0020r		 CMP SI,OFFSET LIGHTS_END
+     57	0068  72 F0			 JB NEXT_LIGHT	       ; 表未结束则读下一状态
+Turbo Assembler	 Version 4.1	    11/11/26 11:42:43	    Page 2
+exp7.asm
+
+
+
+     58	006A  EB EB			 JMP RESTART	       ; 循环正常交通灯
+     59
+     60	006C			     WWAIT PROC	NEAR
+     61	006C			     WAIT_UNIT:
+     62	006C  BF 0005			 MOV DI,5	       ; 一单位含5轮内层循环
+     63	006F			     WAIT_OUTER:
+     64	006F  B9 4C78			 MOV CX,DELAY_COUNT
+     65	0072			     WAIT_INNER:
+     66	0072  E2 FE			 LOOP WAIT_INNER
+     67	0074  4F			 DEC DI
+     68	0075  75 F8			 JNZ WAIT_OUTER
+     69	0077  FE CB			 DEC BL		       ; 完成一个延时单位
+     70	0079  75 F1			 JNZ WAIT_UNIT
+     71	007B  C3			 RET
+     72	007C			     WWAIT ENDP
+     73
+     74	007C			     IRQ_SERVICE PROC FAR
+     75	007C  50			 PUSH AX	       ; 保护被中断程序的寄存器
+     76	007D  53			 PUSH BX
+     77	007E  51			 PUSH CX
+     78	007F  52			 PUSH DX
+     79	0080  57			 PUSH DI
+     80	0081  1E			 PUSH DS
+     81	0082  0E			 PUSH CS
+     82	0083  1F			 POP DS		       ; 访问正常模式灯光码
+     83	0084			     IRQ_CHECK:
+     84	0084  BA 0272			 MOV DX,0272H	       ; 读取8255的PC口
+     85	0087  EC			 IN AL,DX
+     86	0088  A8 01			 TEST AL,01H	       ; PC0接拨动开关电平
+     87	008A  74 20			 JZ IRQ_DONE	       ; 拨低后恢复正常交通灯
+     88	008C  BA 0270			 MOV DX,0270H
+     89	008F  B0 DD			 MOV AL,0DDH	       ; 仅两方向黄灯同时亮
+     90	0091  EE			 OUT DX,AL
+     91	0092  B3 01			 MOV BL,1
+     92	0094  E8 FFD5			 CALL WWAIT	       ; 黄灯亮一个延时单位
+     93	0097  BA 0272			 MOV DX,0272H
+     94	009A  EC			 IN AL,DX
+     95	009B  A8 01			 TEST AL,01H	       ; 每半周期再次检查开关
+     96	009D  74 0D			 JZ IRQ_DONE
+     97	009F  BA 0270			 MOV DX,0270H
+     98	00A2  B0 FF			 MOV AL,0FFH	       ; 两黄灯灭，其余灯也灭
+     99	00A4  EE			 OUT DX,AL
+    100	00A5  B3 01			 MOV BL,1
+    101	00A7  E8 FFC2			 CALL WWAIT	       ; 黄灯灭一个延时单位
+    102	00AA  EB D8			 JMP IRQ_CHECK	       ; 开关为高则持续闪烁
+    103	00AC			     IRQ_DONE:
+    104	00AC  BA 0270			 MOV DX,0270H  ; 恢复中断前正常灯态
+    105	00AF  A0 0020r			 MOV AL,CUR_LIGHT
+    106	00B2  EE			 OUT DX,AL
+    107	00B3  1F			 POP DS		       ; 按逆序恢复现场
+    108	00B4  5F			 POP DI
+    109	00B5  5A			 POP DX
+    110	00B6  59			 POP CX
+    111	00B7  5B			 POP BX
+    112	00B8  58			 POP AX
+    113	00B9  CF			 IRET		       ; 返回原断点，恢复FLAGS
+    114	00BA			     IRQ_SERVICE ENDP
+Turbo Assembler	 Version 4.1	    11/11/26 11:42:43	    Page 3
+exp7.asm
+
+
+
+    115	00BA			     CODE ENDS
+    116				     END START
+Turbo Assembler	 Version 4.1	    11/11/26 11:42:43	    Page 4
+Symbol Table
+
+
+
+
+Symbol Name			  Type	 Value
+
+??DATE				  Text	 "11/11/26"
+??FILENAME			  Text	 "exp7	  "
+??TIME				  Text	 "11:42:43"
+??VERSION			  Number 040A
+@CPU				  Text	 0101H
+@CURSEG				  Text	 CODE
+@FILENAME			  Text	 EXP7
+@WORDSIZE			  Text	 2
+CTRL_WORD			  Number 0081
+CUR_LIGHT			  Byte	 CODE:0020
+DELAY_COUNT			  Number 4C78
+INT_NO				  Number 002C
+IRQ_CHECK			  Near	 CODE:0084
+IRQ_DONE			  Near	 CODE:00AC
+IRQ_SERVICE			  Far	 CODE:007C
+LIGHTS				  Word	 CODE:0000
+LIGHTS_END			  Word	 CODE:0020
+NEXT_LIGHT			  Near	 CODE:005A
+RESTART				  Near	 CODE:0057
+STACK_TOP			  Word	 SSTACK:04C8
+START				  Near	 CODE:0021
+WAIT_INNER			  Near	 CODE:0072
+WAIT_OUTER			  Near	 CODE:006F
+WAIT_SWITCH_LOW			  Near	 CODE:004B
+WAIT_UNIT			  Near	 CODE:006C
+WWAIT				  Near	 CODE:006C
+
+Groups & Segments		  Bit Size Align  Combine Class
+
+CODE				  16  00BA Para	  none
+SSTACK				  16  04C8 Para	  Stack
+

@@ -1,0 +1,148 @@
+Turbo Assembler	 Version 4.1	    10/25/26 14:32:33	    Page 1
+RAM16.ASM
+
+
+
+      1				     ; 实验二：基于实验一 Move 框架的 16 位 SRAM 读写程序
+      2				     ; NWORDS=10H：16个字，3000H~301FH，字值0000H~000FH。
+      3				     ; 若要求完整写入0000H~001FH，将NWORDS改为20H，范围扩展到303FH/603FH。
+      4
+      5	      =0010		     NWORDS  EQU 10H		   ; 定义处理的字数，而非字节数
+      6
+      7	0000			     _STACK  SEGMENT STACK	   ; 定义堆栈段
+      8	0000  64*(????)			     DW	100 DUP(?)	  ; 分配100个字，即200字节
+      9	00C8			     _STACK  ENDS
+     10
+     11	0000			     DATA    SEGMENT		   ; 保留实验一的数据段结构
+     12	0000			     DATA    ENDS
+     13
+     14	0000			     CODE    SEGMENT		   ; 定义代码段
+     15
+     16	0000			     START   PROC NEAR		   ; 主程序，保留实验一的过程结构
+     17					     ASSUME CS:CODE, DS:DATA, SS:_STACK
+     18
+     19	0000  B8 0000s			     MOV AX,_STACK	  ; 将堆栈段地址送AX
+     20	0003  8E D0			     MOV SS,AX		  ; 设置堆栈段，下一条立即设置SP
+     21	0005  BC 00C8			     MOV SP,200		  ; 栈顶偏移200，十进制，等于100个字的大小
+     22
+     23	0008  B8 0000s			     MOV AX,DATA	  ; 保留实验一的数据段初始化
+     24	000B  8E D8			     MOV DS,AX		  ; 初始化DS
+     25	000D  8E C0			     MOV ES,AX		  ; 初始化ES
+     26	000F  90			     NOP		  ; 保留实验一的空操作
+     27
+     28	0010  B8 8000			     MOV AX,8000H	  ; 外部RAM窗口从物理80000H开始
+     29	0013  8E D8			     MOV DS,AX		  ; 源数据实际位于B4外接RAM
+     30	0015  8E C0			     MOV ES,AX		  ; 目标数据也位于B4外接RAM
+     31	0017  FC			     CLD		  ; 清除方向标志，默认地址递增
+     32	0018  33 ED			     XOR BP,BP		  ; BP初始为0，全部通过后才改为1
+     33
+     34	001A  B9 0010			     MOV CX,NWORDS	  ; 初始化NWORDS个字
+     35	001D  BE 3000			     MOV SI,3000H	  ; 源区起始偏移
+     36	0020  33 C0			     XOR AX,AX		  ; 首个字值为0000H
+     37	0022			     WRITE_DATA:
+     38	0022  89 04			     MOV [SI],AX	  ; 写一个16位字，低字节在低地址
+     39	0024  83 C6 02			     ADD SI,2		  ; 下一个字的地址增加2
+     40	0027  40			     INC AX		  ; 下一个字的数值增加1
+     41	0028  E2 F8			     LOOP WRITE_DATA	  ; 逐字完成源区赋值
+     42
+     43	002A  B9 0010			     MOV CX,NWORDS	  ; 目标区预填的字数
+     44	002D  BF 6000			     MOV DI,6000H	  ; 目标区起始偏移
+     45	0030  B8 FFFF			     MOV AX,0FFFFH	  ; 使用与源区不同的初值
+     46	0033  F3> AB			     REP STOSW		  ; 将目标区逐字预填为FFFFH
+     47
+     48	0035  BA 0001			     MOV DX,1		  ; 若以下校验失败，DX=1表示源数据错误
+     49	0038  B9 0010			     MOV CX,NWORDS	  ; 源区读回检查的字数
+     50	003B  BE 3000			     MOV SI,3000H	  ; 重新指向源区首字
+     51	003E  33 C0			     XOR AX,AX		  ; 独立生成预期字值，从0000H开始
+     52	0040			     CHECK_DATA:
+     53	0040  39 04			     CMP [SI],AX	  ; 读回源区的字，与预期值比较
+     54	0042  75 2A			     JNE ERROR		  ; 写入读回错误，直接判失败
+     55	0044  83 C6 02			     ADD SI,2		  ; 指向下一个字
+     56	0047  40			     INC AX		  ; 生成下一个预期值
+     57	0048  E2 F6			     LOOP CHECK_DATA	  ; 检查全部源数据
+Turbo Assembler	 Version 4.1	    10/25/26 14:32:33	    Page 2
+RAM16.ASM
+
+
+
+     58
+     59	004A  B9 0010			     MOV CX,NWORDS	  ; 复制长度，单位改为字
+     60	004D  BE 3000			     MOV SI,3000H	  ; 重新设置源区起点
+     61	0050  BF 6000			     MOV DI,6000H	  ; 重新设置目标区起点
+     62	0053  E8 001C			     CALL Move		  ; 保留实验一的Move子程序调用
+     63
+     64	0056			     BEFORE_COMPARE:
+     65	0056  BA 0002			     MOV DX,2		  ; 若以下校验失败，DX=2表示复制错误
+     66	0059  B9 0010			     MOV CX,NWORDS	  ; 比较长度，单位为字
+     67	005C  BE 3000			     MOV SI,3000H	  ; 复制后必须重置源指针
+     68	005F  BF 6000			     MOV DI,6000H	  ; 复制后必须重置目标指针
+     69	0062  FC			     CLD		  ; 保证正向比较
+     70	0063  F3> A7			     REPE CMPSW		  ; 按字比较DS:[SI]和ES:[DI]
+     71	0065  75 07			     JNE ERROR		  ; 必须紧跟标志判断，末字错误也能发现
+     72
+     73	0067  BD 0001			     MOV BP,1		  ; 成功标志：BP=1
+     74	006A  33 D2			     XOR DX,DX		  ; 无错误：DX=0
+     75	006C  EB FE		     TRUE:   JMP $		  ; 成功，原地循环供调试观察
+     76
+     77	006E  33 ED		     ERROR:  XOR BP,BP		  ; 失败标志：BP=0，DX保留错误类型
+     78	0070  EB FE			     JMP $		  ; 失败，原地循环供调试观察
+     79
+     80				     ; Move：DS=ES，SI和DI是源、目标偏移，CX是字数。
+     81				     ; 调用后通常CX耗尽，SI/DI改变；零长度或相同地址时直接返回。
+     82				     ; 返回时恢复DF=0。
+     83	0072			     Move    PROC NEAR
+     84	0072  FC			     CLD		  ; 默认正向复制
+     85	0073  E3 17			     JCXZ Return	  ; 长度为0时直接返回
+     86	0075  3B F7			     CMP SI,DI		  ; 比较同段源目标起始偏移
+     87	0077  74 13			     JZ	Return		  ; 同一地址，无需复制
+     88	0079  73 0F			     JNB Move1		  ; SI>=DI，目标不高于源，正向复制
+     89
+     90	007B  03 F1			     ADD SI,CX		  ; 源地址先增加CX
+     91	007D  03 F1			     ADD SI,CX		  ; 再增加CX，共增加2*CX字节
+     92	007F  83 EE 02			     SUB SI,2		  ; 指向源区最后一个字的起始地址
+     93	0082  03 F9			     ADD DI,CX		  ; 目标地址先增加CX
+     94	0084  03 F9			     ADD DI,CX		  ; 再增加CX，共增加2*CX字节
+     95	0086  83 EF 02			     SUB DI,2		  ; 指向目标区最后一个字的起始地址
+     96	0089  FD			     STD		  ; 反向复制，每次地址减2
+     97
+     98	008A  F3> A5		     Move1:  REP MOVSW		  ; 按字复制，CX每次减1，SI/DI每次变化2
+     99	008C  FC		     Return: CLD		  ; 返回前恢复DF=0，不影响后续正向操作
+    100	008D  C3			     RET		  ; 返回主程序
+    101	008E			     Move    ENDP
+    102
+    103	008E			     START   ENDP
+    104	008E			     CODE    ENDS
+    105					     END START		  ; 程序入口为START
+Turbo Assembler	 Version 4.1	    10/25/26 14:32:33	    Page 3
+Symbol Table
+
+
+
+
+Symbol Name			  Type	 Value
+
+??DATE				  Text	 "10/25/26"
+??FILENAME			  Text	 "RAM16	  "
+??TIME				  Text	 "14:32:33"
+??VERSION			  Number 040A
+@CPU				  Text	 0101H
+@CURSEG				  Text	 CODE
+@FILENAME			  Text	 RAM16
+@WORDSIZE			  Text	 2
+BEFORE_COMPARE			  Near	 CODE:0056
+CHECK_DATA			  Near	 CODE:0040
+ERROR				  Near	 CODE:006E
+MOVE				  Near	 CODE:0072
+MOVE1				  Near	 CODE:008A
+NWORDS				  Number 0010
+RETURN				  Near	 CODE:008C
+START				  Near	 CODE:0000
+TRUE				  Near	 CODE:006C
+WRITE_DATA			  Near	 CODE:0022
+
+Groups & Segments		  Bit Size Align  Combine Class
+
+CODE				  16  008E Para	  none
+DATA				  16  0000 Para	  none
+_STACK				  16  00C8 Para	  Stack
+

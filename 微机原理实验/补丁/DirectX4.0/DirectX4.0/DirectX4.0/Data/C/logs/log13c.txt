@@ -1,0 +1,58 @@
+[1CB4:3F5C][2026-10-19T19:05:28]i001: Burn v3.7.3424.0, Windows v10.0 (Build 26300: Service Pack 0), path: D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp13\cp13c.exe, cmdline: '/quiet /repair /norestart /log "D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c.txt" -burn.unelevated BurnPipe.{AFA30543-430C-4AD5-BF7C-64753EB79BA6} {B83543EC-A39A-4BB2-9EF2-61DB70B0342D} 6312'
+[1CB4:3F5C][2026-10-19T19:05:28]i000: Setting string variable 'WixBundleLog' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c.txt'
+[1CB4:3F5C][2026-10-19T19:05:28]i000: Setting string variable 'WixBundleOriginalSource' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp13\cp13c.exe'
+[1CB4:3F5C][2026-10-19T19:05:28]i000: Setting string variable 'WixBundleOriginalSourceFolder' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp13\'
+[1CB4:3F5C][2026-10-19T19:05:29]i000: Setting string variable 'WixBundleName' to value 'Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664'
+[1CB4:3F5C][2026-10-19T19:05:29]i100: Detect begin, 2 packages
+[1CB4:3F5C][2026-10-19T19:05:29]i101: Detected package: vcRuntimeMinimum_x64, state: Absent, cached: None
+[1CB4:3F5C][2026-10-19T19:05:29]i101: Detected package: vcRuntimeAdditional_x64, state: Absent, cached: None
+[1CB4:3F5C][2026-10-19T19:05:29]i052: Condition 'VersionNT64 >= v6.0 OR (VersionNT64 = v5.2 AND ServicePackLevel >= 1)' evaluates to true.
+[1CB4:3F5C][2026-10-19T19:05:29]i199: Detect complete, result: 0x0
+[1CB4:3F5C][2026-10-19T19:05:29]i200: Plan begin, 2 packages, action: Install
+[1CB4:3F5C][2026-10-19T19:05:29]i052: Condition 'VersionNT64' evaluates to true.
+[1CB4:3F5C][2026-10-19T19:05:29]i000: Setting string variable 'WixBundleRollbackLog_vcRuntimeMinimum_x64' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_000_vcRuntimeMinimum_x64_rollback.txt'
+[1CB4:3F5C][2026-10-19T19:05:29]i000: Setting string variable 'WixBundleLog_vcRuntimeMinimum_x64' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_000_vcRuntimeMinimum_x64.txt'
+[1CB4:3F5C][2026-10-19T19:05:29]i052: Condition 'VersionNT64' evaluates to true.
+[1CB4:3F5C][2026-10-19T19:05:29]i000: Setting string variable 'WixBundleRollbackLog_vcRuntimeAdditional_x64' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_001_vcRuntimeAdditional_x64_rollback.txt'
+[1CB4:3F5C][2026-10-19T19:05:29]i000: Setting string variable 'WixBundleLog_vcRuntimeAdditional_x64' to value 'D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_001_vcRuntimeAdditional_x64.txt'
+[1CB4:3F5C][2026-10-19T19:05:29]i201: Planned package: vcRuntimeMinimum_x64, state: Absent, default requested: Present, ba requested: Present, execute: Install, rollback: Uninstall, cache: Yes, uncache: No, dependency: Register
+[1CB4:3F5C][2026-10-19T19:05:29]i201: Planned package: vcRuntimeAdditional_x64, state: Absent, default requested: Present, ba requested: Present, execute: Install, rollback: Uninstall, cache: Yes, uncache: No, dependency: Register
+[1CB4:3F5C][2026-10-19T19:05:29]i299: Plan complete, result: 0x0
+[1CB4:3F5C][2026-10-19T19:05:29]i300: Apply begin
+[18A8:2358][2026-10-19T19:05:29]i360: Creating a system restore point.
+[18A8:2358][2026-10-19T19:05:29]i361: Created a system restore point.
+[18A8:2358][2026-10-19T19:05:29]i370: Session begin, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{042d26ef-3dbe-4c25-95d3-4c1b11b235a7}, options: 0x7, disable resume: No
+[18A8:2358][2026-10-19T19:05:29]i000: Caching bundle from: 'D:\trash\Temp\{042d26ef-3dbe-4c25-95d3-4c1b11b235a7}\.be\vcredist_x64.exe' to: 'C:\ProgramData\Package Cache\{042d26ef-3dbe-4c25-95d3-4c1b11b235a7}\vcredist_x64.exe'
+[18A8:2358][2026-10-19T19:05:29]i320: Registering bundle dependency provider: {042d26ef-3dbe-4c25-95d3-4c1b11b235a7}, version: 12.0.40664.0
+[18A8:2358][2026-10-19T19:05:29]i371: Updating session, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{042d26ef-3dbe-4c25-95d3-4c1b11b235a7}, resume: Active, restart initiated: No, disable resume: No
+[18A8:22DC][2026-10-19T19:05:29]i305: Verified acquired payload: vcRuntimeMinimum_x64 at path: C:\ProgramData\Package Cache\.unverified\vcRuntimeMinimum_x64, moving to: C:\ProgramData\Package Cache\{53CF6934-A98D-3D84-9146-FC4EDF3D5641}v12.0.40664\packages\vcRuntimeMinimum_amd64\vc_runtimeMinimum_x64.msi.
+[18A8:22DC][2026-10-19T19:05:29]i305: Verified acquired payload: cab5046A8AB272BF37297BB7928664C9503 at path: C:\ProgramData\Package Cache\.unverified\cab5046A8AB272BF37297BB7928664C9503, moving to: C:\ProgramData\Package Cache\{53CF6934-A98D-3D84-9146-FC4EDF3D5641}v12.0.40664\packages\vcRuntimeMinimum_amd64\cab1.cab.
+[18A8:22DC][2026-10-19T19:05:29]i305: Verified acquired payload: vcRuntimeAdditional_x64 at path: C:\ProgramData\Package Cache\.unverified\vcRuntimeAdditional_x64, moving to: C:\ProgramData\Package Cache\{010792BA-551A-3AC0-A7EF-0FAB4156C382}v12.0.40664\packages\vcRuntimeAdditional_amd64\vc_runtimeAdditional_x64.msi.
+[18A8:22DC][2026-10-19T19:05:29]i305: Verified acquired payload: cab2C04DDC374BD96EB5C8EB8208F2C7C92 at path: C:\ProgramData\Package Cache\.unverified\cab2C04DDC374BD96EB5C8EB8208F2C7C92, moving to: C:\ProgramData\Package Cache\{010792BA-551A-3AC0-A7EF-0FAB4156C382}v12.0.40664\packages\vcRuntimeAdditional_amd64\cab1.cab.
+[18A8:2358][2026-10-19T19:05:29]i301: Applying execute package: vcRuntimeMinimum_x64, action: Install, path: C:\ProgramData\Package Cache\{53CF6934-A98D-3D84-9146-FC4EDF3D5641}v12.0.40664\packages\vcRuntimeMinimum_amd64\vc_runtimeMinimum_x64.msi, arguments: ' MSIFASTINSTALL="7" NOVSUI="1"'
+[1CB4:3F5C][2026-10-19T19:05:31]i319: Applied execute package: vcRuntimeMinimum_x64, result: 0x0, restart: None
+[18A8:2358][2026-10-19T19:05:31]i325: Registering dependency: {042d26ef-3dbe-4c25-95d3-4c1b11b235a7} on package provider: Microsoft.VS.VC_RuntimeMinimumVSU_amd64,v12, package: vcRuntimeMinimum_x64
+[18A8:2358][2026-10-19T19:05:31]i301: Applying execute package: vcRuntimeAdditional_x64, action: Install, path: C:\ProgramData\Package Cache\{010792BA-551A-3AC0-A7EF-0FAB4156C382}v12.0.40664\packages\vcRuntimeAdditional_amd64\vc_runtimeAdditional_x64.msi, arguments: ' MSIFASTINSTALL="7" NOVSUI="1"'
+[1CB4:3F5C][2026-10-19T19:05:33]i319: Applied execute package: vcRuntimeAdditional_x64, result: 0x0, restart: None
+[18A8:2358][2026-10-19T19:05:33]i325: Registering dependency: {042d26ef-3dbe-4c25-95d3-4c1b11b235a7} on package provider: Microsoft.VS.VC_RuntimeAdditionalVSU_amd64,v12, package: vcRuntimeAdditional_x64
+[18A8:2358][2026-10-19T19:05:33]i372: Session end, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{042d26ef-3dbe-4c25-95d3-4c1b11b235a7}, resume: ARP, restart: None, disable resume: No
+[18A8:2358][2026-10-19T19:05:33]i371: Updating session, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{042d26ef-3dbe-4c25-95d3-4c1b11b235a7}, resume: ARP, restart initiated: No, disable resume: No
+[1CB4:3F5C][2026-10-19T19:05:33]i399: Apply complete, result: 0x0, restart: None, ba requested restart:  No
+[1CB4:3F5C][2026-10-19T19:05:33]i500: Shutting down, exit code: 0x0
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: VersionNT64 = 10.0.0.0
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleAction = 5
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleElevated = 1
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleInstalled = 0
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleLog = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c.txt
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleLog_vcRuntimeAdditional_x64 = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_001_vcRuntimeAdditional_x64.txt
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleLog_vcRuntimeMinimum_x64 = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_000_vcRuntimeMinimum_x64.txt
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleManufacturer = Microsoft Corporation
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleName = Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleOriginalSource = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp13\cp13c.exe
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleOriginalSourceFolder = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\cp13\
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleProviderKey = {042d26ef-3dbe-4c25-95d3-4c1b11b235a7}
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleRollbackLog_vcRuntimeAdditional_x64 = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_001_vcRuntimeAdditional_x64_rollback.txt
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleRollbackLog_vcRuntimeMinimum_x64 = D:\Legion\Downloads\微机原理资料包\补丁\DirectX4.0\DirectX4.0\DirectX4.0\Data\C\logs\log13c_000_vcRuntimeMinimum_x64_rollback.txt
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleTag = 
+[1CB4:3F5C][2026-10-19T19:05:33]i410: Variable: WixBundleVersion = 12.0.40664.0
+[1CB4:3F5C][2026-10-19T19:05:33]i007: Exit code: 0x0, restarting: No

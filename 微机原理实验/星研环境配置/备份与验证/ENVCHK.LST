@@ -1,0 +1,54 @@
+Turbo Assembler	 Version 4.1	    10/25/26 12:49:08	    Page 1
+ENVCHK.ASM
+
+
+
+      1	0000			     .MODEL TINY
+      2	0000			     .STACK 100H
+      3	0000			     .DATA
+      4	0000  0000		     RESULT DW 0
+      5	0002			     .CODE
+      6	0000			     START:
+      7	0000  B8 0000s			 MOV AX,@DATA
+      8	0003  8E D8			 MOV DS,AX
+      9	0005  B8 1234			 MOV AX,1234H
+     10	0008  05 0001			 ADD AX,1
+     11	000B  A3 0000r			 MOV RESULT,AX
+     12	000E			     STOP:
+     13	000E  EB FE			 JMP STOP
+     14				     END START
+Turbo Assembler	 Version 4.1	    10/25/26 12:49:08	    Page 2
+Symbol Table
+
+
+
+
+Symbol Name			  Type	 Value
+
+??DATE				  Text	 "10/25/26"
+??FILENAME			  Text	 "ENVCHK  "
+??TIME				  Text	 "12:49:08"
+??VERSION			  Number 040A
+@32BIT				  Text	 0
+@CODE				  Text	 DGROUP
+@CODESIZE			  Text	 0
+@CPU				  Text	 0101H
+@CURSEG				  Text	 _TEXT
+@DATA				  Text	 DGROUP
+@DATASIZE			  Text	 0
+@FILENAME			  Text	 ENVCHK
+@INTERFACE			  Text	 000H
+@MODEL				  Text	 1
+@STACK				  Text	 DGROUP
+@WORDSIZE			  Text	 2
+RESULT				  Word	 DGROUP:0000
+START				  Near	 DGROUP:0000
+STOP				  Near	 DGROUP:000E
+
+Groups & Segments		  Bit Size Align  Combine Class
+
+DGROUP				  Group
+  STACK				  16  0100 Para	  Stack	  STACK
+  _DATA				  16  0002 Word	  Public  DATA
+  _TEXT				  16  0010 Word	  Public  CODE
+

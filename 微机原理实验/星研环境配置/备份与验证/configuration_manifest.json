@@ -1,0 +1,31 @@
+{
+  "configured_date": "2026-10-25",
+  "application": "D:\\Applications\\XingYan\\ice18.exe",
+  "settings": {
+    "experiment_instrument": "SUN ES8688PCIU+",
+    "emulator": "EMU86U",
+    "default_cpu": "8086 (EMU86)",
+    "communication": "USB",
+    "software_simulator": false
+  },
+  "driver": {
+    "published_inf": "oem26.inf",
+    "hardware_id": "USB\\VID_0471&PID_0666",
+    "version": "16.58.15.392",
+    "signature": "Microsoft Windows Hardware Compatibility Publisher",
+    "state": "Staged; disconnected ISP1581 device marked for reinstall on reconnect"
+  },
+  "compiler_launcher": "D:\\Applications\\XingYan\\dosbox\\dosbox.exe",
+  "vendor_engine": "D:\\Applications\\XingYan\\dosbox\\dosbox-engine.exe",
+  "vendor_engine_sha256": "969a8ed80c1a577b81bde7e7f2f3b4a9a0085ee307074a265d411997d3a003fa",
+  "verification": [
+    "assembler command passed",
+    "linker command passed; MZ EXE and source line debug map generated",
+    "syntax error correctly returned and logged",
+    "existing RAM16.ASM assembled and linked with zero errors and warnings; source unchanged"
+  ],
+  "pending": [
+    "Real USB device binding and communication after the experiment bench is connected",
+    "Final end-to-end check inside XingYan UI; intentionally not opened during background work"
+  ]
+}

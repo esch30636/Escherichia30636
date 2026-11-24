@@ -1,0 +1,361 @@
+{
+  "passed": true,
+  "cpu": {
+    "cs": 4096,
+    "ip": 12,
+    "exe_sha256": "bf274591a6772218daa96755ce5f165d76b1b4af0a3b1997894a67faa50a8524"
+  },
+  "io_writes": [
+    [
+      627,
+      128
+    ],
+    [
+      626,
+      8
+    ],
+    [
+      626,
+      9
+    ],
+    [
+      626,
+      10
+    ],
+    [
+      626,
+      11
+    ],
+    [
+      626,
+      12
+    ],
+    [
+      626,
+      13
+    ],
+    [
+      626,
+      14
+    ],
+    [
+      626,
+      15
+    ],
+    [
+      626,
+      8
+    ],
+    [
+      626,
+      9
+    ],
+    [
+      626,
+      10
+    ],
+    [
+      626,
+      11
+    ],
+    [
+      626,
+      12
+    ],
+    [
+      626,
+      13
+    ],
+    [
+      626,
+      14
+    ],
+    [
+      626,
+      15
+    ],
+    [
+      626,
+      8
+    ]
+  ],
+  "verified_led_states": [
+    {
+      "step": 0,
+      "pc_hex": "08",
+      "enabled": true,
+      "selected_led": "Y0",
+      "y0_to_y7": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 1,
+      "pc_hex": "09",
+      "enabled": true,
+      "selected_led": "Y1",
+      "y0_to_y7": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 2,
+      "pc_hex": "0A",
+      "enabled": true,
+      "selected_led": "Y2",
+      "y0_to_y7": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 3,
+      "pc_hex": "0B",
+      "enabled": true,
+      "selected_led": "Y3",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 4,
+      "pc_hex": "0C",
+      "enabled": true,
+      "selected_led": "Y4",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 5,
+      "pc_hex": "0D",
+      "enabled": true,
+      "selected_led": "Y5",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 6,
+      "pc_hex": "0E",
+      "enabled": true,
+      "selected_led": "Y6",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "step": 7,
+      "pc_hex": "0F",
+      "enabled": true,
+      "selected_led": "Y7",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "step": 8,
+      "pc_hex": "08",
+      "enabled": true,
+      "selected_led": "Y0",
+      "y0_to_y7": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 9,
+      "pc_hex": "09",
+      "enabled": true,
+      "selected_led": "Y1",
+      "y0_to_y7": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 10,
+      "pc_hex": "0A",
+      "enabled": true,
+      "selected_led": "Y2",
+      "y0_to_y7": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 11,
+      "pc_hex": "0B",
+      "enabled": true,
+      "selected_led": "Y3",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 12,
+      "pc_hex": "0C",
+      "enabled": true,
+      "selected_led": "Y4",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 13,
+      "pc_hex": "0D",
+      "enabled": true,
+      "selected_led": "Y5",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "step": 14,
+      "pc_hex": "0E",
+      "enabled": true,
+      "selected_led": "Y6",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "step": 15,
+      "pc_hex": "0F",
+      "enabled": true,
+      "selected_led": "Y7",
+      "y0_to_y7": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "step": 16,
+      "pc_hex": "08",
+      "enabled": true,
+      "selected_led": "Y0",
+      "y0_to_y7": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "scope": "Two complete 8-state scans and wraparound; original delay loops executed",
+  "report_source_exact_match": true,
+  "source_sha256": "f703333c95846ba25b8d82498999c4e05a1e43651b0b1c66e30283baac878775",
+  "status": "Historical simulation before SSTACK declaration; not rerun",
+  "current_build_verified": false
+}
