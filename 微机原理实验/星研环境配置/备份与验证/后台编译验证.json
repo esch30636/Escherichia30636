@@ -1,0 +1,26 @@
+[
+  {
+    "test": "assembler_exact_ide_command",
+    "exit": 0,
+    "seconds": 0.546,
+    "log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   ENVCHK.ASM\nError messages:    None\nWarning messages:  None\nPasses:            1\nRemaining memory:  462k\n\n"
+  },
+  {
+    "test": "linker_exact_ide_command",
+    "exit": 0,
+    "seconds": 0.704,
+    "log": "Turbo Link  Version 7.1.30.1. Copyright (c) 1987, 1996 Borland International\n"
+  },
+  {
+    "test": "compiler_error_log_is_preserved",
+    "exit": 1,
+    "seconds": 0.531,
+    "log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   BADCHK.ASM\n**Error** BADCHK.ASM(3) Illegal instruction\nError messages:    1\nWarning messages:  None\nPasses:            1\nRemaining memory:  462k\n\n"
+  },
+  {
+    "test": "restore_successful_compile_log",
+    "exit": 0,
+    "seconds": 0.515,
+    "log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   ENVCHK.ASM\nError messages:    None\nWarning messages:  None\nPasses:            1\nRemaining memory:  462k\n\n"
+  }
+]

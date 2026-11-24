@@ -1,0 +1,9 @@
+{
+  "cover_pixel_identical": true,
+  "reference": "number_before.docx",
+  "output": "number_after.docx",
+  "image_size": [
+    993,
+    1404
+  ]
+}

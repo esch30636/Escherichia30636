@@ -1,0 +1,19 @@
+{
+  "encoding": "GBK (legacy XingYan editor); identical UTF-8 copy included",
+  "interrupt_hex": "11H",
+  "8255_control": "81H",
+  "switch_input": "B2 S4 positive output -> A3 INTR and D3 PC0",
+  "yellow_behavior": "high: continuous; low: restore",
+  "max_release_detection": "one calibrated delay unit (~0.5s)",
+  "assembler_errors": 0,
+  "assembler_warnings": 0,
+  "linker_errors": 0,
+  "linker_warnings": 0,
+  "assembler_log": "Turbo Assembler  Version 4.1  Copyright (c) 1988, 1996 Borland International\n\nAssembling file:   EXP7.ASM\nError messages:    None\nWarning messages:  None\nPasses:            1\nRemaining memory:  461k\n\n",
+  "linker_log": "Turbo Link  Version 7.1.30.1. Copyright (c) 1987, 1996 Borland International\n",
+  "source_sha256": "3e99228c8d55d68ec9a6495a2d3fc34293fa710c36b1eae91e7d64351ae559c8",
+  "exe_sha256": "2e3de0b230e0480bc3f7a8cebdc7000ee2a89ff7a58fc8e8e661cc43dc241fa8",
+  "hardware_verified": false,
+  "backup": "D:\\Agent\\backup\\exp7-switch-20261111-104630",
+  "stage": "D:\\Agent\\state\\exp7-switch-build-20261111-104630"
+}

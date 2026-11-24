@@ -1,0 +1,56 @@
+Turbo Assembler	 Version 4.1	    11/02/26 19:37:59	    Page 1
+EXP6.ASM
+
+
+
+      1	0000			     SSTACK SEGMENT PARA STACK 'STACK'
+      2	0000  64*(????)			 DW 100	DUP(?)
+      3	00C8			     SSTACK ENDS
+      4
+      5	0000			     CODE SEGMENT
+      6				     ASSUME CS:CODE, SS:SSTACK
+      7	0000			     START:
+      8	0000  BA 0263			 MOV DX,0263H	   ; 8253控制口
+      9	0003  B0 36			 MOV AL,36H	   ; 通道0，方式3
+     10	0005  EE			 OUT DX,AL	   ; 先低后高，二进制
+     11	0006  BA 0260			 MOV DX,0260H	   ; 计数器0端口
+     12	0009  B8 07D0			 MOV AX,2000	     ; 装入初值N0
+     13	000C  EE			 OUT DX,AL	   ; 写低字节
+     14	000D  8A C4			 MOV AL,AH	   ; 高字节送AL
+     15	000F  EE			 OUT DX,AL	   ; 写高字节
+     16	0010  BA 0263			 MOV DX,0263H	   ; 8253控制口
+     17	0013  B0 76			 MOV AL,76H	   ; 通道1，方式3
+     18	0015  EE			 OUT DX,AL	   ; 先低后高，二进制
+     19	0016  BA 0261			 MOV DX,0261H	   ; 计数器1端口
+     20	0019  B8 03E8			 MOV AX,1000	     ; 装入初值N1
+     21	001C  EE			 OUT DX,AL	   ; 写低字节
+     22	001D  8A C4			 MOV AL,AH	   ; 高字节送AL
+     23	001F  EE			 OUT DX,AL	   ; 写高字节
+     24	0020			     WAITING:
+     25	0020  EB FE			 JMP WAITING	   ; 保持硬件运行
+     26	0022			     CODE ENDS
+     27				     END START
+Turbo Assembler	 Version 4.1	    11/02/26 19:37:59	    Page 2
+Symbol Table
+
+
+
+
+Symbol Name			  Type	 Value
+
+??DATE				  Text	 "11/02/26"
+??FILENAME			  Text	 "EXP6	  "
+??TIME				  Text	 "19:37:59"
+??VERSION			  Number 040A
+@CPU				  Text	 0101H
+@CURSEG				  Text	 CODE
+@FILENAME			  Text	 EXP6
+@WORDSIZE			  Text	 2
+START				  Near	 CODE:0000
+WAITING				  Near	 CODE:0020
+
+Groups & Segments		  Bit Size Align  Combine Class
+
+CODE				  16  0022 Para	  none
+SSTACK				  16  00C8 Para	  Stack	  STACK
+

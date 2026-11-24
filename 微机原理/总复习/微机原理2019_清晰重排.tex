@@ -1,0 +1,498 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,fontset=windows]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=17mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tikz,enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=.44em,topsep=.28em}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\blank}{\rule{25mm}{.4pt}}
+\newcommand{\answerroom}[1]{\par\vspace{#1}}
+\begin{document}
+
+\begin{center}
+{\large 2018--2019 学年度第一学期}\\[3pt]
+{\LARGE\bfseries 华中科技大学本科生课程考试试卷（A 卷）}
+\end{center}
+
+课程名称：\textbf{微机原理}\quad 课程类别：专业课\quad 考试形式：闭卷\\
+所在院系：自动化学院\quad 专业：自动化、测控、物流\quad 考试日期：2019.1.14\\
+学号：\blank\quad 姓名：\blank\quad 班级：\blank\quad 任课教师：\blank
+
+{\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 总分\\ \hline
+分数 & & & & & & & & & \\ \hline
+\end{tabular}\par}
+
+\section*{一、填空题（每题 2 分，共 30 分）}
+\begin{enumerate}
+\item 用十六进制写出补码表示的机器数 F8H 的真值：\blank。将该补码扩展为字，用十六进制表示为 \blank。
+\item 计算机中 8 位二进制数能表示的补码范围为 \blank，若用十六进制表示，其中最小值的补码为 \blank。
+\item 8086 CPU 内部结构由执行单元 EU 和 \blank 两部分组成，这两部分能同时工作，即取指令和执行指令可以重叠进行，这种重叠的操作技术称为 \blank。
+\item 在进行存储器操作时，CPU 首先发出 \blank 信息，选中相应的存储单元，然后发出读或写信号，最后通过 \blank 总线与选中的存储单元传送数据。
+\item 8086 的基本总线周期至少由 4 个时钟周期组成。CPU 在每个总线周期的 \blank 状态检测 READY 信号线，如果它为高电平，表示 \blank。
+\item 设 AX=00C2H，BX=0065H，执行 \texttt{ADD AL,BL} 后，AX=\blank H，状态标志位 CF、ZF 和 OF 分别为 \blank。
+\item 设 DS=1000H，SS=2000H，SI=020H，BP=500H，指令 \texttt{MOV AX,[200H+SI+BP]} 的源操作数的有效地址是 \blank，物理地址是 \blank。
+\item 8086 存储系统分为两个存储体。8086 CPU 写入一个非规则字时，该数据的高字节将写入 \blank 存储体，低字节将写入 \blank 存储体。
+\item 8086 存储系统中每个存储单元的位数为 \blank，每个存储单元都有一个确定的物理地址号，用 20 位二进制表示。32 位数据占 \blank 个存储单元。
+\item 假设用户程序装入内存后 SS=19ABH，SP=40H，则该用户程序当前栈顶的物理地址是 \blank。紧接着执行 \texttt{CALL PROC\_A}（设 \texttt{PROC\_A} 为远过程的名字）指令后，\textbf{〔扫描件在此处裁切〕}。
+\item 伪指令 \texttt{ASSUME} 的功能是 \blank。伪指令语句中的 \texttt{\$} 符表示 \blank。
+\item 8086 CPU 最多有 \blank 个中断源，每个中断源的中断向量占据 \blank 字节，其中中断向量表存放的物理地址范围是 00000H～003FFH。
+\item 计算机存储器的层次结构由 CPU 内部寄存器、\blank、主存储器和辅助存储器组成，其中 \blank 的操作速度最快。
+\item CPU 与外设间传送数据的方式分别为程序控制传输方式、\blank 和直接存储器存取方式（DMA 方式）。直接存储器存取操作时，系统总线由 \blank 控制。
+\item 中断响应前 CPU 的 SP=0100H，FLAGS=0240H。则中断响应后 SP=\blank，FLAGS=\blank。（DF、IF、TF 为 FLAGS 的 $D_{10}$、$D_9$ 和 $D_8$ 位。）
+\end{enumerate}
+
+% PAGE
+\newpage
+\section*{二、回答下面问题（每题 1 分，共 6 分）}
+假设字变量 VAL 的偏移地址为 2019H，内容为 2F3DH。
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{MOV AX,VAL} 指令中源操作数的寻址方式是什么？\answerroom{5mm}
+\item \texttt{MOV BX,OFFSET VAL} 指令执行完后 BX 的结果是什么？\answerroom{5mm}
+\item \texttt{MOV AX,[VAL+SI]} 指令中源操作数的寻址方式是什么？\answerroom{5mm}
+\item 指出指令错误原因：\texttt{POP CS}。\answerroom{5mm}
+\item 修改错误指令：\texttt{INC [DX]}。\answerroom{5mm}
+\item 修改错误指令：\texttt{SHL AX,4}。\answerroom{5mm}
+\end{enumerate}
+
+\section*{三、变量的存放（6 分）}
+按下列语句画出各变量数据在存储器中的存放情况，包括变量的偏移地址和各变量的值。
+（扫描件题首部分裁切。A～D 的 ASCII 码为 41H～44H，0 的 ASCII 码为 30H。）
+\begin{verbatim}
+      ORG   100H
+S1    DW    'AB', -1
+S2    DB    12H, 44H, 2 DUP (66H);
+COUNT EQU   $-S1
+NW    DW    S2
+NB    DB    '12345'
+S3    DW    120, -256
+\end{verbatim}
+
+% PAGE
+\newpage
+\section*{四、阅读程序（8 分）}
+仔细阅读如下程序，画出程序流程图，并说明该程序实现的功能。
+\begin{verbatim}
+DATA   SEGMENT
+X      DB      -5
+Y      DB      20
+Z      DB      ?
+DATA   ENDS
+CODE   SEGMENT
+
+       ASSUME  CS:CODE, DS:DATA
+       PUSH    DS
+       SUB     AX, AX
+       PUSH    AX
+       MOV     AX, DATA
+       MOV     DS, AX
+       MOV     Z, 0
+       MOV     AL, X
+       XOR     AL, Y
+       JS      A1
+       MOV     Z, 1
+       CMP     X, 0
+       JNS     A1
+       MOV     Z, -1
+A1:    RET
+CODE   ENDS
+       END     START
+\end{verbatim}
+\smallskip
+{\small 试卷扫描件在程序入口附近有裁切，上面按可见内容转写。}
+
+\section*{五、编写数组压缩程序（8 分）}
+设有一稀疏数组 $a_i$（$i=1,2,\ldots,1000$）存放在字变量 BUFA 的存储区中。
+现要求将数组加以压缩，使其中的非 0 元素仍按序存放在 BUFA 存储区中，而 0 元素不再出现。
+试编写实现上述功能的程序段，并注释程序。
+
+% PAGE
+\newpage
+\section*{六、外设输入接口及中断管理（15 分）}
+某外设输入接口及中断管理电路如下图所示，要求
+\begin{enumerate}[label=(\arabic*)]
+\item 写出外设中断请求的中断类型号和中断向量的存储地址。
+\item 分析电路，写出外设中断管理电路的工作过程。
+\item 若外设中断服务程序为 IRS0，编写中断向量建立程序。
+\item 编写外设中断服务程序，读取外设数据，并存储到字节变量 \texttt{DATA\_IN} 中。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.017cm,y=-0.017cm,line width=.55pt,>=stealth]
+\path[use as bounding box] (0,0) rectangle (1000,590);
+\draw (448,37) rectangle (699,139);
+\node[inner sep=0pt,anchor=center,font=\small] at (573.5,54) {D 触发器};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (456,83) {Q};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (456,115) {$\overline{\mathrm{CLR}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (691,83) {D};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (691,115) {CLK};
+\draw[->] (448,83) -- (282,83);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (275,83) {INTR};
+\draw[->] (295,115) -- (444,115);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (288,115) {$\overline{\mathrm{INTA}}$};
+\fill (385,115) circle[radius=0.051cm];
+\draw[fill=white] (446,115) circle[radius=0.043cm];
+\draw (699,83) -- (756,83);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (766,83) {+5 V};
+\draw[->] (889,115) -- (699,115);
+\draw (449,167) rectangle (725,309);
+\node[inner sep=0pt,anchor=center,font=\small] at (587,184) {类型号缓冲器};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,214) {2Y4–2Y1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,240) {1Y4–1Y1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,269) {$\overline{\mathrm{1G}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,294) {$\overline{\mathrm{2G}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (717,207) {2A4};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (717,232) {2A3};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (717,257) {2A2};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (717,282) {2A1、1A4–1A1};
+\draw (725,207) -- (785,207) -- (785,257) -- (725,257);
+\draw (785,207) -- (805,207);
+\fill (785,207) circle[radius=0.051cm];
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (813,207) {+5 V};
+\draw (725,232) -- (755,232) -- (755,249);
+\draw (755,265) -- (755,294);
+\draw (725,282) -- (755,282);
+\fill (755,282) circle[radius=0.051cm];
+\draw (755,294) -- (755,301);
+\draw (747,301) -- (763,301);
+\draw (750,305) -- (760,305);
+\draw (753,309) -- (757,309);
+\draw[white,line width=2.5pt] (755,249) -- (750,252) -- (750,262) -- (755,265);
+\draw (755,249) -- (750,252) -- (750,262) -- (755,265);
+\draw[->] (385,115) -- (385,294) -- (448,294);
+\draw[->] (385,269) -- (448,269);
+\fill (385,269) circle[radius=0.051cm];
+\draw (449,379) rectangle (672,551);
+\node[inner sep=0pt,anchor=center,font=\small] at (560.5,396) {数据缓冲器};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,432) {2Y4–2Y1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,456) {1Y4–1Y1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,506) {$\overline{\mathrm{1G}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (457,530) {$\overline{\mathrm{2G}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (664,477) {2A4–1A1};
+\draw[line width=0.85pt] (449,214) -- (333,214) -- (333,432) -- (449,432);
+\draw[line width=0.85pt] (449,240) -- (354,240) -- (354,456) -- (449,456);
+\draw[line width=0.85pt,->] (333,214) -- (246,214);
+\draw[line width=0.85pt,->] (354,240) -- (246,240);
+\node[inner sep=0pt,anchor=east,font=\small] at (235,225) {D7–D0};
+\draw (723,426) rectangle (857,537);
+\node[inner sep=0pt,anchor=center,font=\small] at (790,443) {数据锁存器};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (731,477) {Q7–Q0};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (849,477) {D7–D0};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (849,510) {CLK};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (731,519) {$\overline{\mathrm{CLR}}$};
+\draw[line width=0.85pt,->] (723,477) -- (672,477);
+\draw (723,519) -- (697,519) -- (697,564) -- (730,564);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (738,564) {+5 V};
+\draw (918,379) rectangle (995,537);
+\node[inner sep=0pt,anchor=center,font=\small] at (956.5,396) {外设};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (926,425) {STB};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (926,477) {D7–D0};
+\draw[line width=0.85pt,->] (918,477) -- (857,477);
+\draw (918,425) -- (889,425) -- (889,115);
+\draw[->] (889,425) -- (889,510) -- (857,510);
+\fill (889,425) circle[radius=0.051cm];
+\draw (119,389) rectangle (255,526);
+\node[inner sep=0pt,anchor=center,font=\small] at (187,406) {译码器};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (127,432) {$\overline{\mathrm{G}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (127,474) {I15–I1};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (247,451) {$\overline{\mathrm{Y}}$};
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (192,502) {(100H)};
+\draw[->] (38,432) -- (116,432);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (30,432) {$\mathrm{M}/\overline{\mathrm{IO}}$};
+\draw[line width=0.85pt,->] (38,474) -- (117,474);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (30,456) {A15–A1};
+\draw (292,435) rectangle (334,473);
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (313,454) {$\geq 1$};
+\draw (291,506) rectangle (333,544);
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (312,525) {$\geq 1$};
+\draw (255,451) -- (274,451) -- (274,462) -- (292,462);
+\draw (256,373) -- (278,373) -- (278,446) -- (292,446);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (249,373) {$\overline{\mathrm{RD}}$};
+\draw (334,454) -- (343,454) -- (343,489) -- (270,489) -- (270,517) -- (291,517);
+\draw (230,552) -- (259,552) -- (259,533) -- (291,533);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (223,552) {A0};
+\draw[->] (333,525) -- (419,525) -- (419,506) -- (449,506);
+\draw[->] (419,525) -- (419,530) -- (449,530);
+\fill (419,525) circle[radius=0.051cm];
+\end{tikzpicture}
+\end{center}
+
+\textbf{注}
+\begin{enumerate}
+\item 缓冲器 $\overline{1\mathrm{G}}$、$\overline{2\mathrm{G}}$ 为高电平时，输出 Y 为高阻态。为低电平时，输出 Y 等于输入 A。1A1 为最低位，2A4 为最高位。
+\item 触发器时钟上升沿触发锁存。
+\item 译码器有效地址为 100H。
+\end{enumerate}
+
+% PAGE
+\newpage
+\section*{七、存储系统设计（12 分）}
+采用若干片 6264 芯片为 8086 微处理器构造 16 KB 存储空间，要求为起始地址 00000H 的连续地址空间。
+
+提示：6264 的 $\overline{\mathrm{CE1}}$ 和 CE2 需同时有效才能被选中。
+\begin{enumerate}[label=(\arabic*)]
+\item 需要几片 6264？写出每片存储芯片的地址范围。
+\item 画出存储器系统及其与 8086 地址总线、数据总线和控制信号的连接图（地址译码器采用 74LS138）。
+\item 编写存储器上电初始化程序，将该空间的存储单元写为 00H。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.017cm,y=-0.017cm,line width=.55pt,>=stealth]
+\path[use as bounding box] (0,0) rectangle (1000,300);
+\draw (202,28) rectangle (404,270);
+\node[inner sep=0pt,anchor=center,font=\small] at (303,45) {6264};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (210,76) {A12–A0};
+\draw[line width=0.85pt,->] (146,76) -- (202,76);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (210,107) {D7–D0};
+\draw[line width=0.85pt,<->] (146,107) -- (202,107);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (210,138) {$\overline{\mathrm{OE}}$};
+\draw (146,138) -- (202,138);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (210,169) {$\overline{\mathrm{WE}}$};
+\draw (146,169) -- (202,169);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (210,200) {$\overline{\mathrm{CE1}}$};
+\draw (146,200) -- (202,200);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (210,231) {CE2};
+\draw (146,231) -- (202,231);
+\draw (589,28) rectangle (793,270);
+\node[inner sep=0pt,anchor=center,font=\small] at (691,45) {74LS138};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (597,76) {G1};
+\draw (533,76) -- (589,76);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (597,107) {$\overline{\mathrm{G2A}}$};
+\draw (533,107) -- (585,107);
+\draw[fill=white] (587,107) circle[radius=0.051cm];
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (597,138) {$\overline{\mathrm{G2B}}$};
+\draw (533,138) -- (585,138);
+\draw[fill=white] (587,138) circle[radius=0.051cm];
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (597,169) {C};
+\draw (533,169) -- (589,169);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (597,200) {B};
+\draw (533,200) -- (589,200);
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (597,231) {A};
+\draw (533,231) -- (589,231);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (785,76) {$\overline{\mathrm{Y7}}$};
+\draw[fill=white] (795,76) circle[radius=0.051cm];
+\draw (798,76) -- (849,76);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (785,151) {$\overline{\mathrm{Y3}}$};
+\draw[fill=white] (795,151) circle[radius=0.051cm];
+\draw (798,151) -- (849,151);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (785,231) {$\overline{\mathrm{Y0}}$};
+\draw[fill=white] (795,231) circle[radius=0.051cm];
+\draw (798,231) -- (849,231);
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (777,113) {$\vdots$};
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (777,191) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+
+% PAGE
+\newpage
+\section*{八、控制显示接口（15 分）}
+微机系统的控制显示接口电路如下图所示。8255 的 A 口接有开关 S7～S0，其状态编码为 00H～FFH。8255 B 口和 C 口控制两位 7 段 LED 数码管，动态显示开关状态编码。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出 8255、8253 各端口的地址（未用位为 0）。
+\item 编写初始化程序，实现以下操作：a）在数据段建立显示码表；b）对 8255 和 8253 初始化，使 8253 计数器 0 输出周期为 2 ms 的方波；c）显示码个位和十位均显示 0。
+\item 编写控制程序，PC0 为低电平显示编码个位，PC0 为高电平显示编码十位。
+\item 若要以 2 s 周期分别显示编码的高位和低位，如何实现？
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.017cm,y=-0.017cm,line width=.55pt,>=stealth]
+\path[use as bounding box] (0,0) rectangle (1000,590);
+\draw (112,228) rectangle (256,478);
+\node[inner sep=0pt,anchor=center,font=\small] at (184,245) {74LS138};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (120,265) {G1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (120,306) {$\overline{\mathrm{G2A}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (120,345) {$\overline{\mathrm{G2B}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (120,384) {C};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (120,419) {B};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (120,454) {A};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (248,269) {$\overline{\mathrm{Y7}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (248,308) {$\overline{\mathrm{Y6}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (248,454) {$\overline{\mathrm{Y0}}$};
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (238,380) {$\vdots$};
+\draw (49,265) -- (112,265);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (43,265) {A15};
+\draw (49,345) -- (112,345);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (43,345) {A6};
+\draw (49,384) -- (112,384);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (43,384) {A5};
+\draw (49,419) -- (112,419);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (43,419) {A4};
+\draw (49,454) -- (112,454);
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (43,454) {A3};
+\draw (51,287) rectangle (93,325);
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (72,306) {$\geq 1$};
+\draw (93,306) -- (109,306);
+\draw[fill=white] (111,306) circle[radius=0.051cm];
+\draw (21,298) -- (51,298);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (18,286) {$\mathrm{M}/\overline{\mathrm{IO}}$};
+\draw (20,314) -- (51,314);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (18,331) {A7};
+\draw (367,251) rectangle (409,289);
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (388,270) {$\geq 1$};
+\draw (367,475) rectangle (409,513);
+\node[inner sep=0pt,anchor=center,font=\footnotesize] at (388,494) {$\geq 1$};
+\draw (256,269) -- (367,269);
+\draw (256,308) -- (273,308) -- (273,501) -- (367,501);
+\draw (320,206) -- (344,206) -- (344,260) -- (367,260);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (314,206) {A0};
+\draw (308,460) -- (320,460) -- (320,484) -- (367,484);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (301,460) {A0};
+\draw (409,270) -- (456,270);
+\draw (409,494) -- (456,494);
+\draw (456,31) rectangle (636,328);
+\node[inner sep=0pt,anchor=center,font=\small] at (546,48) {8255};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,72) {D7–D0};
+\draw[line width=0.85pt,<->] (376,72) -- (456,72);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (367,72) {D7–D0};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,111) {$\overline{\mathrm{RD}}$};
+\draw (376,111) -- (456,111);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (367,111) {$\overline{\mathrm{RD}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,147) {$\overline{\mathrm{WR}}$};
+\draw (376,147) -- (456,147);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (367,147) {$\overline{\mathrm{WR}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,189) {A1};
+\draw (376,189) -- (456,189);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (367,189) {A2};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,224) {A0};
+\draw (376,224) -- (456,224);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (367,224) {A1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,270) {$\overline{\mathrm{CS}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,73) {PA7};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,119) {PA0};
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (614,95) {$\vdots$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,163) {PB6–PB0};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,209) {PC7};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,248) {PC6};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,299) {PC0};
+\draw (636,73) -- (778,73);
+\draw (636,119) -- (778,119);
+\draw (748,73) -- (748,58);
+\draw (721,119) -- (721,58);
+\fill (748,73) circle[radius=0.051cm];
+\fill (721,119) circle[radius=0.051cm];
+\draw (721,20) -- (721,30);
+\draw (716,30) -- (726,30) -- (726,48) -- (716,48) -- (716,30);
+\draw (721,48) -- (721,58);
+\draw (748,20) -- (748,30);
+\draw (743,30) -- (753,30) -- (753,48) -- (743,48) -- (743,30);
+\draw (748,48) -- (748,58);
+\draw (721,20) -- (803,20);
+\fill (748,20) circle[radius=0.051cm];
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (811,20) {+5 V};
+\draw[fill=white] (781,73) circle[radius=0.051cm];
+\draw[fill=white] (810,73) circle[radius=0.051cm];
+\draw (784,71) -- (804,63);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (793,53) {S7};
+\draw (813,73) -- (842,73);
+\draw[fill=white] (781,119) circle[radius=0.051cm];
+\draw[fill=white] (810,119) circle[radius=0.051cm];
+\draw (784,117) -- (804,109);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (793,99) {S0};
+\draw (813,119) -- (842,119);
+\draw (842,73) -- (842,119);
+\draw (842,119) -- (842,126);
+\draw (834,126) -- (850,126);
+\draw (837,130) -- (847,130);
+\draw (840,134) -- (844,134);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (797,94) {$\vdots$};
+\draw[line width=0.85pt] (636,163) -- (665,163);
+\draw (665,153) -- (665,173) -- (683,163) -- (665,153);
+\draw[fill=white] (686,163) circle[radius=0.051cm];
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (681,140) {×7};
+\draw[line width=0.85pt] (689,163) -- (908,163) -- (908,200);
+\draw[line width=0.85pt] (796,163) -- (796,200);
+\fill (796,163) circle[radius=0.051cm];
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (818,151) {a–g};
+\draw (762,200) rectangle (831,319);
+\draw[line width=0.85pt] (780,226) -- (813,226);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (796,215) {a};
+\draw[line width=0.85pt] (817,231) -- (817,253);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (824,244) {b};
+\draw[line width=0.85pt] (817,267) -- (817,286);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (824,276) {c};
+\draw[line width=0.85pt] (780,291) -- (813,291);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (796,301) {d};
+\draw[line width=0.85pt] (776,267) -- (776,286);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (769,276) {e};
+\draw[line width=0.85pt] (776,231) -- (776,253);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (769,244) {f};
+\draw[line width=0.85pt] (780,259) -- (813,259);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (796,250) {g};
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (796,309) {com};
+\draw (874,200) rectangle (943,319);
+\draw[line width=0.85pt] (892,226) -- (925,226);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (908,215) {a};
+\draw[line width=0.85pt] (929,231) -- (929,253);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (936,244) {b};
+\draw[line width=0.85pt] (929,267) -- (929,286);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (936,276) {c};
+\draw[line width=0.85pt] (892,291) -- (925,291);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (908,301) {d};
+\draw[line width=0.85pt] (888,267) -- (888,286);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (881,276) {e};
+\draw[line width=0.85pt] (888,231) -- (888,253);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (881,244) {f};
+\draw[line width=0.85pt] (892,259) -- (925,259);
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (908,250) {g};
+\node[inner sep=0pt,anchor=center,font=\scriptsize] at (908,309) {com};
+\draw (636,209) -- (674,209);
+\draw (674,199) -- (674,219) -- (692,209) -- (674,199);
+\draw[fill=white] (695,209) circle[radius=0.051cm];
+\draw (698,209) -- (733,209) -- (733,341) -- (796,341) -- (796,319);
+\draw (636,248) -- (674,248);
+\draw (674,238) -- (674,258) -- (692,248) -- (674,238);
+\draw[fill=white] (695,248) circle[radius=0.051cm];
+\draw (698,248) -- (720,248) -- (720,358) -- (908,358) -- (908,319);
+\draw (908,358) -- (948,358);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (955,358) {com};
+\draw (456,374) rectangle (636,566);
+\node[inner sep=0pt,anchor=center,font=\small] at (546,391) {8253};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,409) {D7–D0};
+\draw[line width=0.85pt,<->] (382,409) -- (456,409);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (373,409) {D7–D0};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,435) {$\overline{\mathrm{RD}}$};
+\draw (382,435) -- (456,435);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (373,435) {$\overline{\mathrm{RD}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,458) {$\overline{\mathrm{WR}}$};
+\draw (382,458) -- (456,458);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (373,458) {$\overline{\mathrm{WR}}$};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,517) {A1};
+\draw (382,517) -- (456,517);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (373,517) {A2};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,542) {A0};
+\draw (382,542) -- (456,542);
+\node[inner sep=0pt,anchor=east,font=\scriptsize] at (373,542) {A1};
+\node[inner sep=0pt,anchor=west,font=\footnotesize] at (464,494) {$\overline{\mathrm{CS}}$};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,416) {OUT0};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,461) {GATE0};
+\node[inner sep=0pt,anchor=east,font=\footnotesize] at (628,524) {CLK0};
+\draw[->] (636,416) -- (665,416) -- (665,299) -- (636,299);
+\draw (636,461) -- (704,461);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (712,461) {+5 V};
+\draw[->] (705,524) -- (636,524);
+\node[inner sep=0pt,anchor=west,font=\scriptsize] at (713,524) {2 MHz};
+\draw (797,413) rectangle (963,527);
+\node[font=\scriptsize,inner sep=0pt] at (880,423) {LED 数码管内部接法};
+\draw (835,449) -- (835,470) (926,449) -- (926,470);
+\node[font=\scriptsize,inner sep=0pt] at (835,442) {a};
+\node[font=\scriptsize,inner sep=0pt] at (926,442) {g};
+\node[font=\scriptsize,inner sep=0pt] at (880,469) {$\cdots$};
+\draw (825,470) -- (845,470) -- (835,487) -- cycle (825,487) -- (845,487);
+\draw (916,470) -- (936,470) -- (926,487) -- cycle (916,487) -- (936,487);
+\draw (835,487) -- (835,506) -- (926,506) -- (926,487);
+\draw (880,506) -- (880,514);
+\node[font=\scriptsize,inner sep=0pt] at (880,521) {com};
+\end{tikzpicture}
+\end{center}
+
+\textbf{注}
+\begin{enumerate}
+\item 8253 控制字格式。$D_7D_6$ 选择通道；$D_5D_4$ 指定计数器读写操作方式（11 为先低字节、再高字节）；$D_3D_2D_1$ 指定工作方式；$D_0$ 指定计数方式（0 为二进制，1 为 BCD）。
+\item 8255 控制字格式。$D_7=1$ 为标志位；$D_6D_5$ 设 A 组方式，$D_2$ 设 B 组方式。$D_4$ 控制 A 口，$D_3$ 控制 PC7～PC4，$D_1$ 控制 B 口，$D_0$ 控制 PC3～PC0，上述各方向位均为 1 输入、0 输出。
+\item 7 段 LED 数码管 0～F 的显示码为 40H、79H、24H、30H、19H、12H、02H、78H、00H、18H、80H、03H、43H、21H、06H、0EH，且 com 为低电平点亮。
+\end{enumerate}
+\end{document}

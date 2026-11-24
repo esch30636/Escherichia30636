@@ -1,0 +1,61 @@
+Turbo Assembler	 Version 4.1	    11/02/26 20:03:11	    Page 1
+EXP5.ASM
+
+
+
+      1	0000			     SSTACK SEGMENT PARA STACK 'STACK'
+      2	0000  64*(????)			 DW 100	DUP(?)
+      3	00C8			     SSTACK ENDS
+      4
+      5	0000			     CODE SEGMENT
+      6				     ASSUME CS:CODE, SS:SSTACK
+      7
+      8	0000			     START:
+      9	0000  BA 0273			 MOV DX,0273H
+     10	0003  B0 80			 MOV AL,80H
+     11	0005  EE			 OUT DX,AL;初始化8255，方式0，各口输出
+     12
+     13	0006  BA 0272			 MOV DX,0272H
+     14	0009  B0 08			 MOV AL,08H;使能138，选择Y0
+     15
+     16	000B			     NEXT:
+     17	000B  EE			 OUT DX,AL;点灯
+     18
+     19	000C  B9 FFFF			 MOV CX,0FFFFH	;延时
+     20	000F			     D1:
+     21	000F  E2 FE			 LOOP D1
+     22
+     23	0011  FE C0			 INC AL	   ;选择下一路
+     24	0013  3C 10			 CMP AL,10H   ;是否达到10H（非法状态）
+     25	0015  72 F4			 JB NEXT  ;未达到则继续
+     26
+     27	0017  B0 08			 MOV AL,08H	   ;重新从Y0开始
+     28	0019  EB F0			 JMP NEXT
+     29
+     30	001B			     CODE ENDS
+     31				     END START
+Turbo Assembler	 Version 4.1	    11/02/26 20:03:11	    Page 2
+Symbol Table
+
+
+
+
+Symbol Name			  Type	 Value
+
+??DATE				  Text	 "11/02/26"
+??FILENAME			  Text	 "EXP5	  "
+??TIME				  Text	 "20:03:11"
+??VERSION			  Number 040A
+@CPU				  Text	 0101H
+@CURSEG				  Text	 CODE
+@FILENAME			  Text	 EXP5
+@WORDSIZE			  Text	 2
+D1				  Near	 CODE:000F
+NEXT				  Near	 CODE:000B
+START				  Near	 CODE:0000
+
+Groups & Segments		  Bit Size Align  Combine Class
+
+CODE				  16  001B Para	  none
+SSTACK				  16  00C8 Para	  Stack	  STACK
+

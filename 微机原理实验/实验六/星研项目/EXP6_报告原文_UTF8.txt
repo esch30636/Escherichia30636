@@ -1,0 +1,29 @@
+N0 EQU 2000           ; 第一级计数初值
+N1 EQU 1000           ; 按分组要求修改
+SSTACK SEGMENT PARA STACK 'STACK'
+    DW 100 DUP(?)
+SSTACK ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, SS:SSTACK
+START:
+    MOV DX,0263H      ; 8253控制口
+    MOV AL,36H        ; 通道0，方式3
+    OUT DX,AL         ; 先低后高，二进制
+    MOV DX,0260H      ; 计数器0端口
+    MOV AX,N0         ; 装入初值N0
+    OUT DX,AL         ; 写低字节
+    MOV AL,AH         ; 高字节送AL
+    OUT DX,AL         ; 写高字节
+    MOV DX,0263H      ; 8253控制口
+    MOV AL,76H        ; 通道1，方式3
+    OUT DX,AL         ; 先低后高，二进制
+    MOV DX,0261H      ; 计数器1端口
+    MOV AX,N1         ; 装入初值N1
+    OUT DX,AL         ; 写低字节
+    MOV AL,AH         ; 高字节送AL
+    OUT DX,AL         ; 写高字节
+WAITING:
+    JMP WAITING       ; 保持硬件运行
+CODE ENDS
+END START

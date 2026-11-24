@@ -1,0 +1,10 @@
+{
+  "build": "TASM /zi /l; TLINK /m /l /v",
+  "errors": 0,
+  "warnings": 0,
+  "stack_bytes": 200,
+  "source_sha256": "474fb45e0867ff2a1d951006a55c931cd986bb540c3f64976006b5b1947bf009",
+  "exe_sha256": "bc96fffbfe47416e4e18bc937b48dba93b0b64a598286ab53d7516c52c114a84",
+  "report_matches_source": true,
+  "mode": "USB hardware; no download or execution in this revision"
+}

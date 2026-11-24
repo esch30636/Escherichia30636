@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "source_sha256": "341585a4c1afcb1c5e8320908ec565a94360dafb8e54e4c6fe97e0098b142c62",
+  "output": "D:\\Legion\\Downloads\\微机原理资料包\\.work_docx_exp2\\report_32_draft.docx",
+  "changes": [
+    "32 words",
+    "three CX=20H",
+    "source 3000H-303FH",
+    "destination 6000H-603FH",
+    "values 0000H-001FH",
+    "flow diagram",
+    "Byte readout explanation"
+  ]
+}

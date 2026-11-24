@@ -1,0 +1,122 @@
+{
+  "[Content_Types].xml": {
+    "size": 2655,
+    "sha256": "41445a93cccae53b7ab9fbd204e855cf1d332aa56c35c25d41e41abd4229c165",
+    "role": "preserve-only"
+  },
+  "_rels/.rels": {
+    "size": 737,
+    "sha256": "514e1846381cb6bcfff105a4b0a17d666cf0ed1f0c120bff73b82226ab7ed977",
+    "role": "preserve-only"
+  },
+  "docProps/app.xml": {
+    "size": 631,
+    "sha256": "9ecc3fe61a5c60d16fd7ca153bc46b1410bf1e16d6f3136ef2b6aff0dea32618",
+    "role": "preserve-only"
+  },
+  "docProps/core.xml": {
+    "size": 608,
+    "sha256": "a6e1d9658398078c116e1c4de960af832a799000be6d559aafe36effe81ff5f7",
+    "role": "preserve-only"
+  },
+  "docProps/custom.xml": {
+    "size": 750,
+    "sha256": "0067f3b6a5a94894c92ee938e43c94051668ea287ee2fd55c560e6ae03651c1a",
+    "role": "preserve-only"
+  },
+  "word/_rels/document.xml.rels": {
+    "size": 1093,
+    "sha256": "36d4de1eb2477e50dd6d5a49378056e70a9fcd924fe4d17a3063fded4e37962e",
+    "role": "editable"
+  },
+  "word/_rels/fontTable.xml.rels": {
+    "size": 817,
+    "sha256": "7ef4cc2d22c5d89562930bc30f7690b70caea625b49f51c774b8d2b1fad821fd",
+    "role": "preserve-only"
+  },
+  "word/document.xml": {
+    "size": 32344,
+    "sha256": "d95441ff96c655453f1b2cd1aff2804fb14dfb0195935212d264381dc7969b9f",
+    "role": "editable"
+  },
+  "word/fonts/font1.odttf": {
+    "size": 175960,
+    "sha256": "a6d29bc93b70fad0e390b202b5f767efd384c854fea509bac5a21c6b56a382b1",
+    "role": "preserve-only"
+  },
+  "word/fonts/font2.odttf": {
+    "size": 500936,
+    "sha256": "847668a52349c336a03823d03e9458c66887c5392b974865cf99c4d58a462bd2",
+    "role": "preserve-only"
+  },
+  "word/fonts/font3.odttf": {
+    "size": 88308,
+    "sha256": "b7665fa34383914c9ad0b020393cd6b8f9f3834b402bf54d73296d3d8fe5cb11",
+    "role": "preserve-only"
+  },
+  "word/fonts/font4.odttf": {
+    "size": 158720,
+    "sha256": "43914301a4a447440187b6b43da5362db8bf28e04c1b973a2d0e0f0abe8fa8c6",
+    "role": "preserve-only"
+  },
+  "word/fonts/font5.odttf": {
+    "size": 866984,
+    "sha256": "8f3b7fca3742e3cf1a7bfda752bf4ee51fffd8626b81771d2e01cb538f0bfa0d",
+    "role": "preserve-only"
+  },
+  "word/fontTable.xml": {
+    "size": 4253,
+    "sha256": "bc5dc14fdfbfcba1fc42b53cec6d3f307ecfe6795109300dfd1a49f9a3f4689e",
+    "role": "preserve-only"
+  },
+  "word/glossary/_rels/document.xml.rels": {
+    "size": 548,
+    "sha256": "7d766fb5f82171d24d5637f91950a4fd1f29655e72848b13b11dd48d66bb9c14",
+    "role": "preserve-only"
+  },
+  "word/glossary/document.xml": {
+    "size": 3052,
+    "sha256": "83420bf195841d63e19ca41866ccd8f1f2c0dd32220d3fff82a0deded74a077b",
+    "role": "preserve-only"
+  },
+  "word/glossary/fontTable.xml": {
+    "size": 2508,
+    "sha256": "c3307d2369db9367041be4673240b0d1279dc1095e21275e5392cbcbe9d424d2",
+    "role": "preserve-only"
+  },
+  "word/glossary/settings.xml": {
+    "size": 1563,
+    "sha256": "90341b01cb5a84a5bda133a4794930ec735e88c45c9228d3fae57f1afffff56a",
+    "role": "preserve-only"
+  },
+  "word/glossary/styles.xml": {
+    "size": 1075,
+    "sha256": "393e37251fc5870e4178e42b9e9658f724b5305a003b037460c0bd74f3855bf2",
+    "role": "preserve-only"
+  },
+  "word/media/image1.png": {
+    "size": 78148,
+    "sha256": "964228d8810afaf9dd81a337015018096cf6e3489c1bb6f00199a9397cb15b27",
+    "role": "preserve-only"
+  },
+  "word/numbering.xml": {
+    "size": 2108,
+    "sha256": "147b00f92aa65754297c400a37f5d9eca2078956858d372c685e6ac528827207",
+    "role": "preserve-only"
+  },
+  "word/settings.xml": {
+    "size": 4286,
+    "sha256": "2cfad6811de568ff5469f8224e2ea80f7d569ad10a0fa6f45e6b2e429eaed4b0",
+    "role": "preserve-only"
+  },
+  "word/styles.xml": {
+    "size": 27065,
+    "sha256": "6fe9a836d1328228b8cc07b826cb6ac6af795ce6400a2e819f9b771c76f4ae3b",
+    "role": "editable"
+  },
+  "word/theme/theme1.xml": {
+    "size": 6436,
+    "sha256": "2157ebaa401af49c0c9b80ad88ccbad4dbe486136a0b3f4bddc77de976340c33",
+    "role": "preserve-only"
+  }
+}

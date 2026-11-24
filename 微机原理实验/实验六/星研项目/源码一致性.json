@@ -1,0 +1,12 @@
+{
+  "report": "D:\\Legion\\Downloads\\微机原理资料包\\实验六\\实验六_8253方波实验报告.docx",
+  "report_sha256": "0abf59b25d7b3e467053a669097c7a642d1ed9ed2a342f1bbd3943fce33b6b37",
+  "source": "EXP6.ASM",
+  "encoding": "GBK for legacy XingYan; identical decoded text; UTF-8 reference retained",
+  "line_count": 29,
+  "report_code_exact_match": true,
+  "source_sha256": "474fb45e0867ff2a1d951006a55c931cd986bb540c3f64976006b5b1947bf009",
+  "change": "Declare SSTACK to resolve TLINK No stack warning; report and ASM synchronized",
+  "group_A_report": "D:\\Legion\\Downloads\\微机原理资料包\\实验六\\实验六_8253方波实验报告_A组.docx",
+  "group_A_report_sha256": "53a340b3563f95f9ecd4bef3dd67583781507d3963dbc6cf5aef469f267dd765"
+}

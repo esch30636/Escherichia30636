@@ -1,0 +1,30 @@
+SSTACK SEGMENT PARA STACK 'STACK'
+    DW 100 DUP(?)
+SSTACK ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, SS:SSTACK
+START:
+    MOV DX,0263H
+    MOV AL,36H;选择8253通道0方式3，
+    OUT DX,AL
+          
+    MOV DX,0260H
+    MOV AX,2000;计数器0初值2000
+    OUT DX,AL;写，计数初值可达16位，分成低8位和高8位写入
+    MOV AL,AH;高字节送AL
+    OUT DX,AL
+    
+    MOV DX,0263H
+    MOV AL,76H;通道1方式3
+    OUT DX,AL
+    
+    MOV DX,0261H
+    MOV AX,1000;计数器1初值1000
+    OUT DX,AL
+    MOV AL,AH;高字节
+    OUT DX,AL
+WAITING:
+    JMP WAITING;保持硬件运行
+CODE ENDS
+END START
