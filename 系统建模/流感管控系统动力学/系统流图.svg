@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 353" role="img" aria-labelledby="title">
+  <title id="title">季节性流感传播与管控的系统动力学流图</title>
+  <defs>
+    <marker id="sfd-flow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4 0 8z" fill="#30465a"/></marker>
+    <marker id="sfd-info" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4 0 8z" fill="#667c8d"/></marker>
+    <marker id="sfd-policy" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4 0 8z" fill="#087772"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#192f41;text-anchor:middle;font-size:17px}
+      .flow{fill:none;stroke:#30465a;stroke-width:2.8;marker-end:url(#sfd-flow)}
+      .info{fill:none;stroke:#667c8d;stroke-width:1.45;stroke-dasharray:5 4;marker-end:url(#sfd-info)}
+      .policy{fill:none;stroke:#087772;stroke-width:2.15;stroke-dasharray:6 4;marker-end:url(#sfd-policy)}
+      .stock{fill:#f0f5f8;stroke:#5e7789;stroke-width:1.7}
+      .valve{fill:#fff;stroke:#30465a;stroke-width:1.65;stroke-linejoin:round}
+      .small{font-size:13px;fill:#4e6779}
+    </style>
+  </defs>
+  <rect width="940" height="353" fill="#fff"/>
+  <g>
+    <path class="flow" d="M177 182H259"/><path class="flow" d="M412 182H510"/><path class="flow" d="M663 182H759"/>
+    <path class="policy" d="M584 151V52H476"/><path class="policy" d="M400 52H260"/>
+    <path class="policy" d="M231 89C265 104 254 135 231 162"/>
+    <path class="info" d="M101 214V248H207V203"/>
+    <path class="info" d="M554 214V280H230V203"/>
+    <path class="info" d="M336 214V246H457V203"/>
+    <path class="info" d="M618 214V246H709V203"/>
+  </g>
+
+  <circle cx="222" cy="52" r="38" fill="#e7f4f2" stroke="#73aaa4" stroke-width="1.6"/>
+  <circle cx="438" cy="52" r="38" fill="#e7f4f2" stroke="#73aaa4" stroke-width="1.6"/>
+  <text x="222" y="49" style="font-weight:bold">β</text><text class="small" x="222" y="69">传播系数</text>
+  <text x="438" y="49" style="font-weight:bold">POL</text><text class="small" x="438" y="69">管控强度</text>
+  <text x="548" y="44" style="fill:#087772;font-weight:bold">+</text><text x="327" y="44" style="fill:#087772;font-weight:bold">−</text>
+
+  <rect class="stock" x="24" y="151" width="153" height="63"/>
+  <rect class="stock" x="259" y="151" width="153" height="63"/>
+  <rect class="stock" x="510" y="151" width="153" height="63"/>
+  <rect class="stock" x="759" y="151" width="153" height="63"/>
+  <text x="100" y="179" style="font-weight:bold">易感人数 S</text><text class="small" x="100" y="199">有限人口源</text>
+  <text x="335" y="179" style="font-weight:bold">潜伏人数 L</text><text class="small" x="335" y="199">DYNAMO: EXPOSE</text>
+  <text x="586" y="179" style="font-weight:bold">现患人数 L1</text><text class="small" x="586" y="199">DYNAMO: L1</text>
+  <text x="835" y="179" style="font-weight:bold">康复人数 REC</text><text class="small" x="835" y="199">累计人数汇</text>
+
+  <path class="valve" d="M207 164H230L207 200H230Z"/><circle cx="218.5" cy="182" r="2.3" fill="#30465a"/>
+  <path class="valve" d="M446 164H468L446 200H468Z"/><circle cx="457" cy="182" r="2.3" fill="#30465a"/>
+  <path class="valve" d="M698 164H720L698 200H720Z"/><circle cx="709" cy="182" r="2.3" fill="#30465a"/>
+  <text x="218" y="122" style="font-weight:bold">R1</text><text class="small" x="218" y="140">感染</text>
+  <text x="457" y="122" style="font-weight:bold">R2</text><text class="small" x="457" y="140">发病</text>
+  <text x="709" y="122" style="font-weight:bold">R3</text><text class="small" x="709" y="140">康复</text>
+
+  <line x1="213" x2="247" y1="320" y2="320" stroke="#30465a" stroke-width="2.8"/>
+  <text class="small" x="286" y="325">人数流</text>
+  <line x1="332" x2="366" y1="320" y2="320" stroke="#667c8d" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text class="small" x="402" y="325">信息流</text>
+  <line x1="455" x2="489" y1="320" y2="320" stroke="#087772" stroke-width="2" stroke-dasharray="6 4"/>
+  <text class="small" x="540" y="325">管控反馈</text>
+  <rect class="stock" x="603" y="312" width="23" height="16"/><text class="small" x="651" y="325">流位</text>
+  <circle cx="706" cy="320" r="10" stroke="#73aaa4" fill="#e7f4f2"/><text class="small" x="761" y="325">辅助变量</text>
+</svg>
