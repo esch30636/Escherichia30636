@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 332" role="img" aria-labelledby="title">
+  <title id="title">季节性流感传播与管控的因果关系图</title>
+  <defs>
+    <marker id="cld-arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8z" fill="#53667a"/></marker>
+    <marker id="cld-policy" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8z" fill="#087772"/></marker>
+    <marker id="cld-reinf" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8z" fill="#a7532b"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#192f41;text-anchor:middle;font-size:17px}
+      .node{fill:#f3f7fa;stroke:#b6c5cf;stroke-width:1.4}
+      .edge{fill:none;stroke:#53667a;stroke-width:1.5;marker-end:url(#cld-arrow)}
+      .policy{fill:none;stroke:#087772;stroke-width:2.25;marker-end:url(#cld-policy)}
+      .reinf{fill:none;stroke:#a7532b;stroke-width:2.1;marker-end:url(#cld-reinf)}
+      .sign{font-size:20px;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:4px}
+      .label{font-size:14px;font-weight:bold}
+    </style>
+  </defs>
+  <rect width="940" height="332" fill="#fff"/>
+
+  <g>
+    <path class="policy" d="M674 150V51H489"/>
+    <path class="policy" d="M361 51H295"/>
+    <path class="policy" d="M224 73V150"/>
+    <path class="edge" d="M136 173H159"/>
+    <path class="edge" d="M184 151C172 112 104 109 88 150"/>
+    <path class="edge" d="M288 173H313"/>
+    <path class="edge" d="M438 173H467"/>
+    <path class="edge" d="M533 151C518 111 437 112 409 150"/>
+    <path class="edge" d="M595 173H610"/>
+    <path class="edge" d="M738 173H775"/>
+    <path class="edge" d="M840 196C841 253 721 253 706 196"/>
+    <path class="reinf" d="M651 196V261Q651 285 627 285H246Q224 285 224 263V196"/>
+  </g>
+
+  <g class="sign">
+    <text x="566" y="44" style="fill:#087772">+</text><text x="328" y="44" style="fill:#087772">−</text>
+    <text x="237" y="104" style="fill:#087772">+</text><text x="148" y="166">+</text>
+    <text x="131" y="118">−</text><text x="300" y="166">+</text><text x="453" y="166">+</text>
+    <text x="475" y="118">−</text><text x="603" y="165">+</text><text x="755" y="166">+</text>
+    <text x="776" y="232">−</text><text x="336" y="281" style="fill:#a7532b">+</text>
+  </g>
+
+  <g>
+    <rect x="153" y="29" width="142" height="44" rx="10" fill="#e7f4f2" stroke="#82b5af"/>
+    <rect x="361" y="29" width="128" height="44" rx="10" fill="#e7f4f2" stroke="#82b5af"/>
+    <text x="224" y="57">传播系数 β</text><text x="425" y="57">管控强度 POL</text>
+    <rect class="node" x="24" y="150" width="112" height="46" rx="8"/>
+    <rect class="node" x="159" y="150" width="129" height="46" rx="8"/>
+    <rect class="node" x="313" y="150" width="125" height="46" rx="8"/>
+    <rect class="node" x="467" y="150" width="128" height="46" rx="8"/>
+    <rect class="node" x="610" y="150" width="128" height="46" rx="8"/>
+    <rect class="node" x="775" y="150" width="130" height="46" rx="8"/>
+    <text x="80" y="179">易感人数 S</text><text x="223" y="179">新增感染 R1</text>
+    <text x="376" y="179">潜伏人数 L</text><text x="531" y="179">发病流率 R2</text>
+    <text x="674" y="179">现患人数 L1</text><text x="840" y="179">康复流率 R3</text>
+    <text class="label" x="418" y="91" style="fill:#087772">B1　管控负反馈</text>
+    <text class="label" x="436" y="266" style="fill:#a7532b">R　传播正反馈</text>
+    <text class="label" x="131" y="98">B2　易感者耗减</text>
+    <text class="label" x="777" y="268">B3　康复调节</text>
+    <text class="label" x="472" y="312" style="font-weight:normal;fill:#53667a">+ 表示同向影响　　− 表示反向影响</text>
+  </g>
+</svg>
