@@ -1,0 +1,238 @@
+% !TEX program = xelatex
+% 编译命令（Windows / TeX Live 或 MiKTeX）：xelatex 模拟试卷A_参考答案.tex
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+
+\geometry{top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{参考答案 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 自动控制原理（二）模拟试卷（A 卷）参考答案与解析}
+\end{center}
+\vspace{6pt}
+
+% ==================== 第 1 题 ====================
+\subsection*{第 1 题（20 分）}
+
+\textbf{(1) 闭环脉冲传递函数}
+
+带零阶保持器（ZOH）的开环脉冲传递函数为
+\[
+  G_0(z) = (1 - z^{-1})\mathcal{Z}\!\left[\frac{G(s)}{s}\right]
+\]
+将 $\dfrac{G(s)}{s}$ 展开为部分分式：
+\[
+  \frac{G(s)}{s} = \frac{k}{s^2(0.2s+1)} = \frac{5k}{s^2(s+5)} = k\left(\frac{1}{s^2} - \frac{1}{5s} + \frac{1}{5(s+5)}\right)
+\]
+查 Z 变换表并代入 $T = 0.2$、$e^{-5T} = e^{-1} \approx 0.368$：
+\[
+  \mathcal{Z}\!\left[\frac{G(s)}{s}\right] = k\left[\frac{0.2z}{(z-1)^2} - \frac{z}{5(z-1)} + \frac{z}{5(z-0.368)}\right]
+\]
+乘以 $1 - z^{-1} = \dfrac{z-1}{z}$ 得
+\begin{align*}
+  G_0(z) &= k\left[\frac{0.2}{z-1} - \frac{1}{5} + \frac{z-1}{5(z-0.368)}\right] \\
+         &= \frac{k}{5}\cdot\frac{(z-0.368) - (z-1)(z-0.368) + (z-1)^2}{(z-1)(z-0.368)} \\
+         &= \frac{k(0.368z + 0.264)}{5(z-1)(z-0.368)} = \frac{k(0.0736z + 0.0528)}{(z-1)(z-0.368)}
+\end{align*}
+故闭环脉冲传递函数为
+\[
+  \Phi(z) = \frac{G_0(z)}{1+G_0(z)} = \frac{k(0.0736z + 0.0528)}{z^2 + (0.0736k - 1.368)z + (0.368 + 0.0528k)}
+\]
+
+\textbf{(2) 稳定范围}
+
+特征方程为 $D(z) = z^2 + (0.0736k - 1.368)z + (0.368 + 0.0528k) = 0$。由二阶系统 Jury 稳定判据：
+\begin{enumerate}
+  \item $D(1) = 1 + (0.0736k - 1.368) + (0.368 + 0.0528k) = 0.1264k > 0 \implies k > 0$；
+  \item $D(-1) = 1 - (0.0736k - 1.368) + (0.368 + 0.0528k) = 2.736 - 0.0208k > 0 \implies k < 131.54$；
+  \item $|a_0| < 1 \implies 0.368 + 0.0528k < 1 \implies k < \dfrac{0.632}{0.0528} \approx 11.97$。
+\end{enumerate}
+取交集得系统稳定的参数范围为 $\boxed{0 < k < 11.97}$。
+
+\textbf{(3) 稳态误差}
+
+当 $k = 2$ 时，$G_0(z)$ 含 $(z-1)^{-1}$ 因子（I 型系统）：
+\[
+  K_p = \lim_{z \to 1} G_0(z) = \infty \implies e_{ss,\text{step}} = 0
+\]
+\[
+  K_v = \frac{1}{T}\lim_{z \to 1}(z-1)G_0(z) = \frac{1}{0.2} \cdot \frac{2(0.0736 + 0.0528)}{1 - 0.368} = 5 \times \frac{0.2528}{0.632} = 2.0
+\]
+对于斜坡分量 $2t$，稳态误差为 $e_{ss,\text{ramp}} = \dfrac{2}{K_v} = 1$，故总稳态误差为 $\boxed{e(\infty) = 1}$。
+
+\vspace{10pt}
+
+% ==================== 第 2 题 ====================
+\subsection*{第 2 题（10 分）}
+
+被控对象 $G(z)$ 含有一拍延迟 $z^{-1}$、单位圆外零点 $z_1 = -1.2$（对应因子 $1 + 1.2z^{-1}$）以及单位圆上极点 $p_1 = 1$（对应因子 $1 - z^{-1}$）。
+
+为保证 $D(z)$ 因果可实现且不发生不稳定零极点对消，对单位阶跃输入 $R(z) = \dfrac{1}{1-z^{-1}}$，取最低阶次闭环函数：
+\[
+  \Phi(z) = b z^{-1}(1 + 1.2 z^{-1}), \qquad \Phi_e(z) = (1 - z^{-1})(1 + c z^{-1})
+\]
+由恒等式 $\Phi(z) + \Phi_e(z) = 1$ 展开并比较 $z^{-1}, z^{-2}$ 系数：
+\[
+  (b + c - 1)z^{-1} + (1.2b - c)z^{-2} = 0
+\]
+解得 $b = \dfrac{5}{11} \approx 0.4545$，$c = \dfrac{6}{11} \approx 0.5455$。
+
+代入 $D(z) = \dfrac{\Phi(z)}{\Phi_e(z)G(z)}$ 并约去公因子 $z^{-1}(1+1.2z^{-1})$ 与 $(1-z^{-1})$：
+\[
+  D(z) = \frac{\dfrac{5}{11}(1 - 0.5z^{-1})(1 - 0.1z^{-1})}{0.4(1 + 0.25z^{-1})\left(1 + \dfrac{6}{11}z^{-1}\right)}
+  = \frac{12.5(1 - 0.5z^{-1})(1 - 0.1z^{-1})}{11(1 + 0.25z^{-1})(1 + \frac{6}{11}z^{-1})}
+  = \frac{12.5 - 7.5z^{-1} + 0.625z^{-2}}{11 + 8.75z^{-1} + 1.5z^{-2}}
+\]
+系统在第 2 拍达到无差稳态（$c(1) = \frac{5}{11},\, c(k) = 1\,(k \ge 2)$）。
+
+\vspace{10pt}
+
+% ==================== 第 3 题 ====================
+\subsection*{第 3 题（10 分）}
+
+当 $a = 1,\, M = 3,\, A = 2$ 时，$\dfrac{a}{A} = \dfrac{1}{2}$，代入饱和特性描述函数：
+\[
+  N(2) = \frac{2 \times 3}{\pi \times 1}\left(\frac{\pi}{6} + \frac{1}{2}\cdot\frac{\sqrt{3}}{2}\right)
+  = \frac{6}{\pi}\left(\frac{\pi}{6} + \frac{\sqrt{3}}{4}\right) = 1 + \frac{3\sqrt{3}}{2\pi} \approx 1.8270
+\]
+线性部分为 $G(s) = \dfrac{k}{s(s+2)(Ts+1)}$，令 $s = j\omega$：
+\[
+  G(j\omega) = \frac{k}{j\omega(2 + j\omega)(1 + j\omega T)} = \frac{k}{-\omega^2(1 + 2T) + j\omega(2 - \omega^2 T)}
+\]
+自激振荡条件 $G(j\omega) = -\dfrac{1}{N(A)}$ 要求 $\mathrm{Im}[G(j\omega)] = 0$，且 $\omega = 2$，故
+\[
+  2 - \omega^2 T = 0 \implies 2 - 4T = 0 \implies \boxed{T = 0.5}
+\]
+此时 $\mathrm{Re}[G(j2)] = \dfrac{k}{-4(1 + 1)} = -\dfrac{k}{8}$。令其等于 $-\dfrac{1}{N(2)}$：
+\[
+  -\frac{k}{8} = -\frac{1}{1 + \dfrac{3\sqrt{3}}{2\pi}} \implies \boxed{k = \frac{16\pi}{2\pi + 3\sqrt{3}} \approx 4.3788}
+\]
+
+\vspace{10pt}
+
+% ==================== 第 4 题 ====================
+\subsection*{第 4 题（15 分）}
+
+由框图得系统运动方程：
+\[
+  \ddot{c} = e - b = r - c - M\,\mathrm{sgn}(\dot{c}) = 2.5 - c - 0.5\,\mathrm{sgn}(\dot{c})
+\]
+\begin{enumerate}
+  \item 当 $\dot{c} > 0$ 时，$\ddot{c} = \dot{c}\dfrac{d\dot{c}}{dc} = 2 - c$，积分得圆方程 $(c - 2)^2 + \dot{c}^2 = R_1^2$。由初值 $(0, 0)$（$t=0^+$ 时 $\ddot{c} = 2.5 > 0$ 进入上半平面）得 $R_1 = 2$，相轨迹为上半圆 $(c - 2)^2 + \dot{c}^2 = 4$，顺时针到达切换点 $(4, 0)$。
+  \item 在 $(4, 0)$ 处 $\ddot{c} = 2.5 - 4 = -1.5 < 0$，轨迹进入下半平面（$\dot{c} < 0$）。此时 $\ddot{c} = 3 - c$，积分得圆方程 $(c - 3)^2 + \dot{c}^2 = R_2^2$。代入 $(4, 0)$ 得 $R_2 = 1$，相轨迹为下半圆 $(c - 3)^2 + \dot{c}^2 = 1$，顺时针到达 $(2, 0)$。
+  \item 在终点 $(2, 0)$ 处，$|r - c| = |2.5 - 2| = 0.5 \le M$，静摩擦（继电器）将系统锁死在平衡位置 $(2, 0)$，运动停止（存在稳态误差 $e_{ss} = 0.5$）。
+\end{enumerate}
+
+\begin{center}
+  \includegraphics[width=0.62\textwidth]{figures/fig_q4_ans_phase.png}
+\end{center}
+
+\vspace{10pt}
+
+% ==================== 第 5 题 ====================
+\subsection*{第 5 题（15 分）}
+
+\textbf{(1) 状态方程}
+
+由 $A = \dot{\Phi}(0)$：
+\[
+  \dot{\Phi}(t) = \begin{bmatrix}
+    -6e^{-2t} + 6e^{-3t} & -2e^{-2t} + 3e^{-3t} \\[4pt]
+    12e^{-2t} - 18e^{-3t} & 4e^{-2t} - 9e^{-3t}
+  \end{bmatrix} \implies
+  A = \dot{\Phi}(0) = \begin{bmatrix} 0 & 1 \\ -6 & -5 \end{bmatrix}
+\]
+故状态方程为 $\dot{x} = \begin{bmatrix} 0 & 1 \\ -6 & -5 \end{bmatrix} x + \begin{bmatrix} 0 \\ 1 \end{bmatrix} u$。
+
+\textbf{(2) 状态响应}
+
+零输入响应：
+\[
+  x_{zi}(t) = \Phi(t)x(0) = \begin{bmatrix} 3e^{-2t} - 2e^{-3t} \\ -6e^{-2t} + 6e^{-3t} \end{bmatrix}
+\]
+零状态响应（令 $\sigma = t - \tau$）：
+\[
+  x_{zs}(t) = \int_0^t \begin{bmatrix} e^{-2\sigma} - e^{-3\sigma} \\ -2e^{-2\sigma} + 3e^{-3\sigma} \end{bmatrix} d\sigma
+  = \begin{bmatrix} \dfrac{1}{6} - \dfrac{1}{2}e^{-2t} + \dfrac{1}{3}e^{-3t} \\[6pt] e^{-2t} - e^{-3t} \end{bmatrix}
+\]
+总响应为
+\[
+  x(t) = x_{zi}(t) + x_{zs}(t) = \begin{bmatrix} \dfrac{1}{6} + \dfrac{5}{2}e^{-2t} - \dfrac{5}{3}e^{-3t} \\[6pt] -5e^{-2t} + 5e^{-3t} \end{bmatrix}
+\]
+
+\vspace{10pt}
+
+% ==================== 第 6 题 ====================
+\subsection*{第 6 题（10 分）}
+
+\textbf{(1) 状态转移矩阵}
+
+\[
+  sI - A = \begin{bmatrix} s+2 & -1 \\ -3 & s \end{bmatrix}, \quad \det(sI - A) = s^2 + 2s - 3 = (s-1)(s+3)
+\]
+\[
+  (sI - A)^{-1} = \frac{1}{(s-1)(s+3)}\begin{bmatrix} s & 1 \\ 3 & s+2 \end{bmatrix}
+\]
+部分分式展开并取拉氏反变换得
+\[
+  \Phi(t) = \mathcal{L}^{-1}[(sI-A)^{-1}] = \begin{bmatrix}
+    \dfrac{1}{4}e^{t} + \dfrac{3}{4}e^{-3t} & \dfrac{1}{4}e^{t} - \dfrac{1}{4}e^{-3t} \\[8pt]
+    \dfrac{3}{4}e^{t} - \dfrac{3}{4}e^{-3t} & \dfrac{3}{4}e^{t} + \dfrac{1}{4}e^{-3t}
+  \end{bmatrix}
+\]
+
+\textbf{(2) 能观性条件}
+
+能观性矩阵 $\mathcal{O} = \begin{bmatrix} C \\ CA \end{bmatrix} = \begin{bmatrix} 1 & a \\ 3a-2 & 1 \end{bmatrix}$，其行列式为
+\[
+  \det(\mathcal{O}) = 1 - a(3a - 2) = -(a - 1)(3a + 1) \ne 0
+\]
+故系统完全能观的条件为 $\boxed{a \ne 1 \text{ 且 } a \ne -\dfrac{1}{3}}$。
+
+\vspace{10pt}
+
+% ==================== 第 7 题 ====================
+\subsection*{第 7 题（20 分）}
+
+\textbf{(1) 能控标准型}
+
+展开分子分母：$G(s) = \dfrac{s^2 - s - 2}{s^3 + 4s^2 + s - 6}$，故能控标准型为
+\[
+  A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 6 & -1 & -4 \end{bmatrix}, \quad
+  B = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}, \quad
+  C = \begin{bmatrix} -2 & -1 & 1 \end{bmatrix}
+\]
+
+\textbf{(2) 状态反馈设计}
+
+期望闭环传递函数 $\Phi(s) = \dfrac{s-2}{(s+1)(s+4)}$ 消去了零点 $(s+1)$，因此闭环极点为 $-1, -1, -4$，期望特征多项式为
+\[
+  p_*(s) = (s+1)^2(s+4) = s^3 + 6s^2 + 9s + 4
+\]
+设 $K = [k_1, k_2, k_3]$，则 $\det(sI - A + BK) = s^3 + (4 + k_3)s^2 + (1 + k_2)s + (-6 + k_1)$。比较系数得
+\[
+  k_1 = 4 - (-6) = 10, \quad k_2 = 9 - 1 = 8, \quad k_3 = 6 - 4 = 2 \implies \boxed{K = [10,\ 8,\ 2]}
+\]
+
+\textbf{(3) 闭环状态变量图}
+
+闭环系统方程为 $\dot{x}_1 = x_2,\ \dot{x}_2 = x_3,\ \dot{x}_3 = -4x_1 - 9x_2 - 6x_3 + v$，$y = -2x_1 - x_2 + x_3$。
+
+\begin{center}
+  \includegraphics[width=0.80\textwidth]{figures/fig_q7_ans_sv.png}
+\end{center}
+
+\end{document}
