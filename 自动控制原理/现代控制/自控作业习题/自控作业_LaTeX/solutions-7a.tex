@@ -1,0 +1,506 @@
+\problem{7-1}{采样输出与离散拉氏变换}{第 7 章\quad 线性离散控制系统}
+\step{建立统一公式}
+理想采样保留每个采样时刻的值，并把该值作为对应冲激的权重。
+\[
+x^*(t)=\sum_{k=0}^{\infty}x(kT)\delta(t-kT).
+\]
+\[
+X^*(s)=\Lap\{x^*(t)\}=\sum_{k=0}^{\infty}x(kT)\ee^{-skT}.
+\]
+引入采样因子和每拍相位增量。
+\[
+q=\ee^{-sT}.
+\]
+\[
+\Omega=\omega T.
+\]
+几何级数以及对它求导所得的两条关系为
+\[
+\sum_{k=0}^{\infty}\xi^k=\frac1{1-\xi}.
+\]
+\[
+\sum_{k=0}^{\infty}k\xi^k
+=\xi\frac{\dd}{\dd\xi}\frac1{1-\xi}
+=\frac{\xi}{(1-\xi)^2}.
+\]
+\[
+\sum_{k=0}^{\infty}k^2\xi^k
+=\xi\frac{\dd}{\dd\xi}\frac{\xi}{(1-\xi)^2}
+=\frac{\xi(1+\xi)}{(1-\xi)^3}.
+\]
+这些级数在 $|\xi|<1$ 时收敛。
+\step{（1）指数乘时间}
+先在采样时刻代入原信号，再对冲激串作拉氏变换。记
+\[
+\xi=\ee^{-(s+a)T}.
+\]
+\[
+x^*(t)=\sum_{k=0}^{\infty}kT\ee^{-akT}\delta(t-kT).
+\]
+\[
+X^*(s)=T\sum_{k=0}^{\infty}k\xi^k=\boxed{\frac{T\xi}{(1-\xi)^2}}.
+\]
+\step{（2）指数乘正弦}
+令
+\[
+p=\ee^{-(s+a)T}.
+\]
+\[
+x^*(t)=\sum_{k=0}^{\infty}\ee^{-akT}\sin(k\Omega)\delta(t-kT).
+\]
+\[
+\begin{gathered}
+X^*(s)
+=\sum_{k=0}^{\infty}p^k\sin(k\Omega)\\
+=\frac1{2\jj}\left[
+\frac1{1-p\ee^{\jj\Omega}}-\frac1{1-p\ee^{-\jj\Omega}}
+\right]\\
+=\boxed{\frac{p\sin\Omega}{1-2p\cos\Omega+p^2}}.
+\end{gathered}
+\]
+\step{（3）时间平方乘余弦}
+把余弦拆成两项复指数，记
+\[
+\xi_\pm=q\ee^{\pm\jj\Omega}.
+\]
+\[
+x^*(t)=\sum_{k=0}^{\infty}(kT)^2\cos(k\Omega)\delta(t-kT).
+\]
+\[
+\begin{gathered}
+X^*(s)
+=\frac{T^2}{2}\left[\sum_{k=0}^{\infty}k^2\xi_+^k+
+\sum_{k=0}^{\infty}k^2\xi_-^k\right]\\
+=\boxed{\frac{T^2}{2}\left[
+\frac{\xi_+(1+\xi_+)}{(1-\xi_+)^3}
++\frac{\xi_-(1+\xi_-)}{(1-\xi_-)^3}
+\right]}.
+\end{gathered}
+\]
+\step{（4）时间乘幂函数}
+按实信号约定取正底数。记
+\[
+\xi=a^{4T}\ee^{-sT}.
+\]
+\[
+x^*(t)=\sum_{k=0}^{\infty}kT a^{4kT}\delta(t-kT).
+\]
+\[
+X^*(s)=T\sum_{k=0}^{\infty}k\xi^k=\boxed{\frac{T\xi}{(1-\xi)^2}}.
+\]
+\knowledge{理想采样输出是加权冲激串。离散拉氏变换的指数来自冲激的发生时刻。采样后的正弦频率因子应写成每拍相位增量，再用复指数或几何级数求和。}{7.2.2–7.2.3 与 7.4.2}
+
+\problem{7-2}{求 Z 变换}{第 7 章\quad 线性离散控制系统}
+\step{统一记号}
+用 $n$ 表示采样序号。对连续变换式先取拉氏反变换，再采样并作 Z 变换。记
+\[
+q=z^{-1}.
+\]
+\[
+\Omega=\omega T.
+\]
+\[
+X(z)=\sum_{n=0}^{\infty}x(nT)q^n.
+\]
+\step{（1）用线性与等比求和}
+令
+\[
+p=\ee^{-aT}.
+\]
+\[
+X(z)=\sum_{n=0}^\infty q^n-\sum_{n=0}^\infty(pq)^n
+=\boxed{\frac1{1-q}-\frac1{1-pq}}.
+\]
+\step{（2）余弦化为复指数}
+继续使用第（1）问定义的 $p$。
+\[
+\begin{gathered}
+X(z)
+=\frac12\left[\frac1{1-pq\ee^{\jj\Omega}}+\frac1{1-pq\ee^{-\jj\Omega}}\right]\\
+=\boxed{\frac{1-pq\cos\Omega}{1-2pq\cos\Omega+p^2q^2}}.
+\end{gathered}
+\]
+\step{（3）把几何级数求导两次}
+先采样，再用单一比例因子表示几何级数。
+\[
+x[n]=(nT)^2\ee^{-5nT}.
+\]
+\[
+p=\ee^{-5T}.
+\]
+\[
+\xi=pq.
+\]
+\[
+\begin{gathered}
+X(z)
+=T^2\left(\xi\frac{\dd}{\dd\xi}\right)^2\frac1{1-\xi}\\
+=T^2\xi\frac{\dd}{\dd\xi}\frac{\xi}{(1-\xi)^2}\\
+=\boxed{\frac{T^2pq(1+pq)}{(1-pq)^3}}.
+\end{gathered}
+\]
+\step{（4）由正弦序列产生因子 $nT$}
+按复指数求和，先得
+\[
+F(q)=\sum_{n=0}^\infty\sin(n\Omega)q^n
+=\frac{q\sin\Omega}{1-2q\cos\Omega+q^2}.
+\]
+求导时，分子分母交叉相减。
+\[
+\begin{gathered}
+X(z)
+=TqF'(q)\\
+=Tq\sin\Omega\,
+\frac{1-2q\cos\Omega+q^2-q(-2\cos\Omega+2q)}
+{(1-2q\cos\Omega+q^2)^2}\\
+=\boxed{\frac{Tq(1-q^2)\sin\Omega}{(1-2q\cos\Omega+q^2)^2}}.
+\end{gathered}
+\]
+\step{（5）连续部分分式}
+对 $a\ne0$，
+\[
+G(s)=\frac{k}{a}\left(\frac1s-\frac1{s+a}\right).
+\]
+\[
+g(t)=\frac{k}{a}(1-\ee^{-at})1(t).
+\]
+\[
+G(z)=\boxed{\frac{k}{a}\left(\frac1{1-q}-\frac1{1-\ee^{-aT}q}\right)}.
+\]
+若参数 $a$ 为零，连续式简化为
+\[
+G(s)=\frac{k}{s^2}.
+\]
+按斜坡序列直接得
+\[
+G(z)=\frac{kTq}{(1-q)^2}.
+\]
+\step{（6）三个简单极点}
+分别乘上对应的一次因子，在 $s=0,-1,-2$ 代值，得到留数 $1/2,-1,1/2$。
+\[
+G(s)=\frac1{2s}-\frac1{s+1}+\frac1{2(s+2)}.
+\]
+\[
+g(t)=\left(\frac12-\ee^{-t}+\frac12\ee^{-2t}\right)1(t).
+\]
+\[
+G(z)=\boxed{\frac1{2(1-q)}-\frac1{1-\ee^{-T}q}+
+\frac1{2(1-\ee^{-2T}q)}}.
+\]
+\step{（7）分离一拍延迟因子}
+\[
+G(s)=(1-\ee^{-Ts})\left(\frac1{s^2}+\frac1{s^3}\right).
+\]
+括号内的反变换为因果信号 $t+t^2/2$。将一拍延迟 $\ee^{-Ts}$ 变成 $q$。
+\[
+\begin{gathered}
+G(z)
+=(1-q)\left[\frac{Tq}{(1-q)^2}+
+\frac{T^2q(1+q)}{2(1-q)^3}\right]\\
+=\boxed{\frac{Tq}{1-q}+\frac{T^2q(1+q)}{2(1-q)^2}}.
+\end{gathered}
+\]
+\step{（8）五拍延迟}
+\[
+G(s)=\ee^{-5Ts}\left(\frac1s-\frac1{s+1}\right).
+\]
+未延迟信号为 $(1-\ee^{-t})1(t)$，延迟 $5T$ 后，变换乘 $q^5$。
+\[
+G(z)=\boxed{q^5\left(\frac1{1-q}-\frac1{1-\ee^{-T}q}\right)}.
+\]
+\knowledge{连续信号先取采样值。乘以拍数可用幂级数对 $q$ 求导，整数拍延迟则乘对应次幂。这里的 $G(z)$ 表示连续冲激响应的采样变换，具体采样系统还应检查开关与保持器的位置。}{7.4.1–7.4.3 与 7.5.2–7.5.3}
+
+\problem{7-3}{求 Z 反变换}{第 7 章\quad 线性离散控制系统}
+\step{反变换公式}
+下文采用单边 Z 变换。序列在负拍取零。对有理函数先展开 $X(z)/z$，再乘回 $z$。
+\[
+\frac{z}{z-p}\ \longleftrightarrow\ p^k,\qquad k\ge0.
+\]
+由等比级数求导得到重复极点项，也可把第一个公式延迟一拍。
+\[
+\frac{z}{(z-p)^2}\ \longleftrightarrow\ k p^{k-1},\qquad k\ge1.
+\]
+\step{（1）两个不同极点}
+\[
+\frac{X(z)}{z}=\frac6{(z+1)(z+5)}
+=\frac{6/4}{z+1}+\frac{6/(-4)}{z+5}.
+\]
+\[
+\boxed{x[k]=\frac32\left[(-1)^k-(-5)^k\right],\quad k\ge0.}
+\]
+\step{（2）提取一拍延迟}
+\[
+X(z)=z^{-1}\frac{z}{z+1}.
+\]
+故首拍为零，之后是原序列顺移一拍。
+\[
+\boxed{x[0]=0,\qquad x[k]=(-1)^{k-1}\quad(k\ge1).}
+\]
+\step{（3）一个简单极点和一个二重极点}
+\[
+\frac{X(z)}z=\frac{A}{z+1}+\frac{B}{z+2}+\frac{C}{(z+2)^2}.
+\]
+\[
+1=A(z+2)^2+B(z+1)(z+2)+C(z+1).
+\]
+依次代入两个极点，再比较二次项系数。
+\[
+z=-1:\quad 1=A.
+\]
+\[
+z=-2:\quad 1=-C.
+\]
+\[
+A+B=0\quad\Longrightarrow\quad B=-1.
+\]
+\[
+X(z)=\frac{z}{z+1}-\frac{z}{z+2}-\frac{z}{(z+2)^2}.
+\]
+\[
+\boxed{x[k]=(-1)^k-(-2)^k-k(-2)^{k-1}\quad(k\ge0).}
+\]
+首拍的第三项为零，代入得
+\[
+x[0]=1-1-0=0.
+\]
+\step{（4）分子含二次项}
+\[
+\frac{X(z)}z=\frac{z}{(z-0.6)(z-1)}
+=\frac{0.6/(0.6-1)}{z-0.6}+\frac{1/(1-0.6)}{z-1}.
+\]
+\[
+\boxed{x[k]=2.5-1.5(0.6)^k,\quad k\ge0.}
+\]
+\knowledge{按 $z/(z-p)$ 反查时，展开的是 $X(z)/z$。分式前的 $z^{-1}$ 对应整段序列延迟一拍。二重极点在时域中会产生随拍数变化的乘子。}{7.4.3–7.4.4}
+
+\problem{7-5}{脉冲传递函数与阶跃采样输出}{第 7 章\quad 线性离散控制系统}
+\step{（1）把零阶保持器和连续对象合并}
+对象是 $1/(s+1)$，先算其单位阶跃响应，再补上保持器的差分因子。
+\[
+\frac{1}{s(s+1)}=\frac1s-\frac1{s+1}.
+\]
+\[
+f(t)=(1-\ee^{-t})1(t).
+\]
+记采样极点为
+\[
+a=\ee^{-T}.
+\]
+则
+\[
+F(z)=\frac{z}{z-1}-\frac{z}{z-a}.
+\]
+\[
+\begin{gathered}
+G(z)=(1-z^{-1})F(z)\\
+=\frac{z-1}{z}\left(\frac{z}{z-1}-\frac{z}{z-a}\right)\\
+=\frac{1-a}{z-a}.
+\end{gathered}
+\]
+\[
+\boxed{G(z)=\frac{1-\ee^{-1}}{z-\ee^{-1}}\quad(T=1\,\mathrm{s}).}
+\]
+\step{（2）求单位阶跃的输出}
+\[
+R(z)=\frac{z}{z-1}.
+\]
+\[
+Y(z)=G(z)R(z)=\frac{(1-a)z}{(z-a)(z-1)}
+=\frac{z}{z-1}-\frac{z}{z-a}.
+\]
+先反变换得到样值，再写成理想采样器输出。
+\[
+y[k]=1-a^k=1-\ee^{-k}\quad(k\ge0).
+\]
+\[
+\boxed{y^*(t)=\sum_{k=0}^\infty(1-\ee^{-k})\delta(t-k\,\mathrm{s}).}
+\]
+\knowledge{零阶保持器的因子应与对象的单位阶跃响应配合使用。这里的 $G(z)$ 用零初态下的输入、输出采样序列定义；采样输出本身写成带权冲激串。}{7.2.2、7.3.3 与 7.5.3}
+
+\problem{7-6}{不同周期下的采样输出}{第 7 章\quad 线性离散控制系统}
+\step{确定输入与通用输出}
+原题只给了采样周期，按承接 7-5 取单位阶跃输入。对图 7-61，先写保持器与对象的关系。
+\[
+G(z)=\frac{1-\ee^{-T}}{z-\ee^{-T}}.
+\]
+\[
+Y(z)=\frac{1-\ee^{-T}}{z-\ee^{-T}}\frac{z}{z-1}
+=\frac{z}{z-1}-\frac{z}{z-\ee^{-T}}.
+\]
+\[
+y[k]=1-\ee^{-kT}.
+\]
+\step{分别代入周期}
+\[
+\boxed{y^*_{0.1}(t)=\sum_{k=0}^\infty(1-\ee^{-0.1k})\delta(t-0.1k).}
+\]
+\[
+\boxed{y^*_{0.5}(t)=\sum_{k=0}^\infty(1-\ee^{-0.5k})\delta(t-0.5k).}
+\]
+两者第零拍都为零，第一拍的权重分别为
+\[
+y_{0.1}[1]=1-\ee^{-0.1}\approx0.09516.
+\]
+\[
+y_{0.5}[1]=1-\ee^{-0.5}\approx0.39347.
+\]
+若输入另行指定，保留该题的 $G(z)$，代入相应的 $R(z)$ 再反变换。
+\knowledge{改变采样周期会改变离散极点和样值的时刻。对从零时刻开始的单位阶跃，保持器输出始终为 1，两个冲激串因此是同一条连续阶跃响应在不同网格上的采样。}{7.2.2、7.3.2 与 7.5.3}
+
+\problem{7-8}{双反馈采样系统}{第 7 章\quad 线性离散控制系统}
+\step{识别两条反馈路径}
+假定采样开关同步，系统取零初态。记方括号加下标 $z$ 表示对整个连续环节的冲激响应采样后作 Z 变换。记第一个采样器前的误差为 $e_1$。输出先采样再经 $H_2$，其结果在外侧求和后再次采样，得到
+\[
+E_1(z)=R(z)-H_2(z)Y(z).
+\]
+内侧反馈先采样输出，经 $H_1$ 进入第二个求和点，随后进入 $G_1$。途中无新采样器，所以这个分支的连续环节合并后再取 Z 变换。
+\[
+Y(z)=G_1(z)E_1(z)-[G_1H_1]_zY(z).
+\]
+\step{消去中间信号}
+\[
+Y(z)=G_1(z)R(z)-G_1(z)H_2(z)Y(z)-[G_1H_1]_zY(z).
+\]
+\[
+\bigl(1+G_1(z)H_2(z)+[G_1H_1]_z\bigr)Y(z)=G_1(z)R(z).
+\]
+\[
+\boxed{\frac{Y(z)}{R(z)}
+=\frac{G_1(z)}{1+G_1(z)H_2(z)+[G_1H_1]_z}.}
+\]
+\knowledge{先沿信号传递方向定位采样开关。开关隔开的连续环节可各自取脉冲传递函数再相乘。没有采样开关隔开的环节要先在 $s$ 域合并，避免把内外回路当成同一种结构。}{7.5.3–7.5.4}
+
+\problem{7-9}{混合连续与采样环路的输出}{第 7 章\quad 线性离散控制系统}
+\step{从连续域的信号方程出发}
+设 $v^*(t)$ 为 $H_1$ 后采样器的输出，采用同步采样与零初态。输出先采样、经过 $H_1$、再采样，故
+\[
+V(z)=H_1(z)Y(z).
+\]
+另一路输出不经采样，直接与 $v^*(t)$ 相加后进入 $G_2$。将外侧负反馈写入连续域方程：
+\[
+Y(s)=G_1(s)\{R(s)-G_2(s)[Y(s)+V^*(s)]\}.
+\]
+\[
+[1+G_1(s)G_2(s)]Y(s)
+=G_1(s)R(s)-G_1(s)G_2(s)V^*(s).
+\]
+\[
+Y(s)=\frac{G_1(s)R(s)}{1+G_1(s)G_2(s)}
+-\frac{G_1(s)G_2(s)}{1+G_1(s)G_2(s)}V^*(s).
+\]
+\step{对输出采样，再消去 $V(z)$}
+第一项里的参考输入没有预先采样，必须连同连续通道整体变换。第二项的 $V^*$ 已是同步采样信号，可把它的变换提出。
+\[
+Y(z)=
+\left[\frac{G_1R}{1+G_1G_2}\right]_z
+-\left[\frac{G_1G_2}{1+G_1G_2}\right]_zV(z).
+\]
+\[
+\boxed{
+Y(z)=
+\frac{\displaystyle\left[\frac{G_1R}{1+G_1G_2}\right]_z}
+{\displaystyle 1+H_1(z)\left[\frac{G_1G_2}{1+G_1G_2}\right]_z}.
+}
+\]
+\knowledge{误差点没有采样，而且参考输入经连续通道直达输出。一般情况下，单凭 $R(z)$ 无法唯一恢复第一项。应先整理连续闭环，再从已采样的支路提取离散因子。}{7.5.4 知识点 24–25}
+
+\problem{7-10}{闭环稳定性与稳态误差}{第 7 章\quad 线性离散控制系统}
+\step{（1）求闭环特征根}
+记采样极点为
+\[
+a=\ee^{-0.5}.
+\]
+按图将零阶保持器与一阶对象离散化。
+\[
+G_0(z)=(1-z^{-1})\Z\left\{\frac{1}{s(s+1)}\right\}
+=(1-z^{-1})\left(\frac z{z-1}-\frac z{z-a}\right).
+\]
+\[
+G_0(z)=\frac{1-a}{z-a}.
+\]
+\[
+\Phi(z)=\frac{G_0(z)}{1+G_0(z)}
+=\frac{1-a}{z+1-2a}.
+\]
+唯一的闭环特征根为
+\[
+p=2a-1=2\ee^{-0.5}-1\approx0.21306.
+\]
+由于 $|p|<1$，系统渐近稳定。
+\step{（2）分别分析阶跃与斜坡误差}
+\[
+\Phi_e(z)=\frac1{1+G_0(z)}=\frac{z-a}{z+1-2a}.
+\]
+\[
+R(z)=\frac z{z-1}+\frac{0.5z}{(z-1)^2}.
+\]
+\[
+E(z)=\frac{z-a}{z+1-2a}
+\left[\frac z{z-1}+\frac{0.5z}{(z-1)^2}\right].
+\]
+在 $z=1$，误差传递函数的值为
+\[
+\Phi_e(1)=\frac{1-a}{2(1-a)}=\frac12.
+\]
+阶跃分量的稳态误差为 $1/2$。斜坡分量保留了 $z=1$ 的二重极点。该项的线性增长系数为
+\[
+\lim_{z\to1}\frac{(z-1)^2}{z}\,E(z)
+=0.5\Phi_e(1)=\frac14.
+\]
+因此误差序列由 $k/4$ 与有界项组成，故
+\[
+\boxed{\lim_{k\to\infty} e[k]=+\infty.}
+\]
+\knowledge{闭环稳定仍可能跟不住斜坡。本题的开环没有位于 $z=1$ 的极点，是 0 型系统。二重误差极点对应线性增长，此时有限终值定理的条件不成立。}{7.5.3、7.6.1 与 7.6.3}
+
+\problem{7-11}{求开环增益的稳定范围}{第 7 章\quad 线性离散控制系统}
+\step{保留增益，求开环脉冲传递函数}
+记采样极点为
+\[
+a=\ee^{-5}.
+\]
+部分分式展开为
+\[
+\frac{K}{s^2(s+5)}
+=\frac{K}{5s^2}-\frac{K}{25s}+\frac{K}{25(s+5)}.
+\]
+代入 $T=1$ 的变换对并乘保持器因子。
+\[
+\begin{gathered}
+G_0(z)
+=\frac{K}{25}(1-z^{-1})
+\left[\frac{5z}{(z-1)^2}-\frac{z}{z-1}+\frac{z}{z-a}\right]\\
+=\frac{K}{25}\left[\frac5{z-1}-1+\frac{z-1}{z-a}\right]\\
+=\frac{K}{25}\frac{5(z-a)+(z-1)(a-1)}{(z-1)(z-a)}\\
+=\frac{K}{25}\frac{(4+a)z+1-6a}{(z-1)(z-a)}.
+\end{gathered}
+\]
+\step{列特征式并用二阶单位圆判据}
+\[
+D(z)=z^2+bz+c.
+\]
+\[
+b=-1-a+\frac{K(4+a)}{25}.
+\]
+\[
+c=a+\frac{K(1-6a)}{25}.
+\]
+逐项应用二阶单位圆判据。
+\[
+D(1)=\frac{K(1-a)}5>0\quad\Longrightarrow\quad K>0.
+\]
+\[
+D(-1)=2(1+a)-\frac{K(3+7a)}{25}>0.
+\]
+\[
+K<\frac{50(1+a)}{3+7a}\approx16.5193.
+\]
+在前两项要求的正增益范围内，常数项为正，故第三个条件只需核对常数项小于 1。
+\[
+K<\frac{25(1-a)}{1-6a}\approx25.8777.
+\]
+取三个严格不等式的交集。
+\[
+\boxed{0<K<\frac{50(1+\ee^{-5})}{3+7\ee^{-5}}\approx16.5193.}
+\]
+\knowledge{带参数的离散闭环要对未约消的特征多项式应用单位圆判据。区间上端使 $D(-1)=0$，闭环根落在单位圆上，因此端点不能取。}{7.5.3、7.6.1 与 7.6.2 例题三}

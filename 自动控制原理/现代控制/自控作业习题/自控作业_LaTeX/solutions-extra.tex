@@ -1,0 +1,199 @@
+\problem{补充 1}{死区与饱和环节串联}{补充照片第 1 题}
+\step{（1）沿着串联信号求总静特性}
+输入 $x$ 先通过死区，得到中间信号 $y$。当输入幅值不超过 2 时，中间信号为零，饱和环节输出也为零。正输入越过 2 时，中间信号沿斜率为 1 的直线增大。
+\[
+y=x-2,\qquad x>2.
+\]
+这个中间信号第一次到达饱和限幅值 3 时，原输入为
+\[
+x-2=3\quad\Longrightarrow\quad x=5.
+\]
+因此，原输入在 2 到 5 之间时，后一级直接复制 $y$，原输入达到 5 后，总输出保持在 3。两个环节都具有原点对称性，所以由正半轴得到负半轴。
+\[
+\boxed{z(x)=
+\begin{cases}
+-3,&x\le -5,\\
+x+2,&-5<x<-2,\\
+0,&-2\le x\le2,\\
+x-2,&2<x<5,\\
+3,&x\ge5.
+\end{cases}}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=.86cm,y=.57cm]
+\draw[signal](-6.7,0)--(6.7,0)node[right]{$x$};
+\draw[signal](0,-3.8)--(0,4)node[above]{$z$};
+\draw[wire,dashed](-5,0)--(-5,-3)--(0,-3) (5,0)--(5,3)--(0,3);
+\draw[wave](-6.45,-3)--(-5,-3)--(-2,0)--(2,0)--(5,3)--(6.45,3);
+\foreach \a in {-5,-2,2,5}{\draw[wire](\a,-.11)--(\a,.11);\node[above] at (\a,.12){$\a$};}
+\node[right] at (0,-3){$-3$};\node[left] at (0,3){$3$};
+\end{tikzpicture}
+\captiontext{补充 1　死区与饱和串联后的静特性}
+\end{minipage}
+\step{（2）以原输入为正弦，提取总输出基波}
+描述函数中的振幅 $A$ 指原输入 $x$ 的幅值。令
+\[
+x=A\sin\theta,\qquad A>0.
+\]
+在正半周内，关于 $\pi/2$ 对称的两个角具有相同的正弦、相反的余弦，故余弦积分抵消。静特性又关于原点对称，正弦积分可取第一象限的四倍。因此
+\[
+N(A)=\frac{4}{\pi A}\int_0^{\pi/2}z(A\sin\theta)\sin\theta\dd\theta.
+\]
+振幅不超过 2 时，整段输入落在死区内，直接得到
+\[
+N(A)=0,\qquad 0<A\le2.
+\]
+\step{振幅越过死区时的积分}
+为写清分段，先用 $a$ 表示原输入上的一个阈值。只有 $A>a$ 时才用到它的越过角 $\gamma_a$。
+\[
+A\sin\gamma_a=a
+\quad\Longrightarrow\quad
+\gamma_a=\arcsin\frac aA.
+\]
+记 $J_a(A)$ 为斜坡段 $A\sin\theta-a$ 从越过角到 $\pi/2$ 的基波积分。
+\[
+J_a(A)=\int_{\gamma_a}^{\pi/2}(A\sin\theta-a)\sin\theta\dd\theta.
+\]
+拆开成两个积分。
+\[
+J_a(A)=A\int_{\gamma_a}^{\pi/2}\sin^2\theta\dd\theta
+       -a\int_{\gamma_a}^{\pi/2}\sin\theta\dd\theta.
+\]
+逐项代入原函数。
+\[
+\int_{\gamma_a}^{\pi/2}\sin^2\theta\dd\theta
+=\frac\pi4-\frac{\gamma_a}{2}+\frac{\sin(2\gamma_a)}{4}.
+\]
+\[
+\int_{\gamma_a}^{\pi/2}\sin\theta\dd\theta=\cos\gamma_a.
+\]
+由倍角公式及阈值条件，
+\[
+\sin(2\gamma_a)=2\sin\gamma_a\cos\gamma_a
+=\frac{2a}{A}\cos\gamma_a.
+\]
+代回、合并得到
+\[
+J_a(A)=A\left(\frac\pi4-\frac{\gamma_a}{2}\right)
++\frac{a}{2}\cos\gamma_a-a\cos\gamma_a.
+\]
+\[
+J_a(A)=\frac A2\left[\frac\pi2-\gamma_a-\frac aA\cos\gamma_a\right].
+\]
+当 $2<A\le5$ 时，第一象限只用到死区和斜坡段。越过角为 $\gamma_2$，所以
+\[
+N(A)=\frac{4}{\pi A}J_2(A).
+\]
+\[
+\boxed{
+N(A)=\frac2\pi\left[
+\frac\pi2-\arcsin\frac2A-\frac2A\sqrt{1-\frac4{A^2}}
+\right],\qquad 2<A\le5.}
+\]
+当 $A>5$ 时，第一象限在 $\gamma_2$ 至 $\gamma_5$ 间走斜坡段，随后输出保持为 3。于是
+\[
+N(A)=\frac4{\pi A}\left[
+\int_{\gamma_2}^{\gamma_5}(A\sin\theta-2)\sin\theta\dd\theta
++\int_{\gamma_5}^{\pi/2}3\sin\theta\dd\theta
+\right].
+\]
+若把第一项上限延伸到 $\pi/2$，在新增区间内应将斜坡值减回 3。两者之差为 $A\sin\theta-5$，所以
+\[
+N(A)=\frac4{\pi A}\bigl[J_2(A)-J_5(A)\bigr].
+\]
+用上面求出的 $J_a(A)$，并将余弦换成平方根，得到
+\[
+\boxed{\begin{gathered}
+N(A)=\frac2\pi\left[
+\arcsin\frac5A-\arcsin\frac2A
++\frac5A\sqrt{1-\frac{25}{A^2}}-\frac2A\sqrt{1-\frac4{A^2}}
+\right]\\
+A>5.
+\end{gathered}}
+\]
+在 $A=5$ 的右极限，减去的 $J_5(A)$ 趋于零，结果与上一段相接。
+\knowledge{串联时先沿真实信号求总静特性，再把正弦代入总特性做基波积分。前级死区使饱和点折算到原输入的幅值 5。这个阈值既决定静特性折点，也决定积分区间。}{8.2.1–8.2.2、8.3.1–8.3.3}
+
+\problem{补充 2}{理想继电与死区环节并联}{补充照片第 2 题}
+\step{（1）由两个支路求总描述函数}
+令公共输入是振幅为 $A$ 的正弦。
+\[
+x=A\sin\theta,\qquad A>0.
+\]
+两条支路的输出在末端线性相加。以 $B_{1,i}$ 表示第 $i$ 条支路的基波正弦系数，总输出的对应系数为
+\[
+B_1=\frac1\pi\int_0^{2\pi}[z_1(\theta)+z_2(\theta)]\sin\theta\dd\theta
+=B_{1,1}+B_{1,2}.
+\]
+余弦系数也可逐支路相加。因为两个描述函数都以同一个 $A$ 为输入振幅，所以
+\[
+N(A)=N_1(A)+N_2(A).
+\]
+当振幅不超过死区半宽时，第二支路始终输出零。
+\[
+\boxed{N(A)=\frac8{\pi A},\qquad 0<A\le1.}
+\]
+当振幅超过死区半宽时，代入两个已知描述函数。
+\[
+\boxed{\begin{gathered}
+N(A)=\frac8{\pi A}+
+\frac4\pi\left[
+\frac\pi2-\arcsin\frac1A-\frac1A\sqrt{1-\frac1{A^2}}
+\right]\\
+A>1.
+\end{gathered}}
+\]
+\step{（2）沿公共输入逐段计算总输出}
+第二支路在死区内输出零，在死区外以斜率 2 从边界处的零输出接起。
+\[
+z_2(x)=
+\begin{cases}
+2(x+1),&x<-1,\\
+0,&-1\le x\le1,\\
+2(x-1),&x>1.
+\end{cases}
+\]
+当输入小于 $-1$，继电器输出 $-2$，所以
+\[
+z=-2+2(x+1)=2x.
+\]
+当输入从 $-1$ 到零但尚未到零时，只有继电器的负电平。
+\[
+z=-2+0=-2.
+\]
+正输入在零与 1 之间时，继电器给出正电平。
+\[
+z=2+0=2.
+\]
+当输入超过 1，叠加两个支路可得
+\[
+z=2+2(x-1)=2x.
+\]
+原题未指定继电器在零点的输出。下式和图中采用奇对称约定，令零点输出为 0，基波积分与该单点取值无关。
+\[
+\boxed{z(x)=
+\begin{cases}
+2x,&x<-1,\\
+-2,&-1\le x<0,\\
+0,&x=0,\\
+2,&0<x\le1,\\
+2x,&x>1.
+\end{cases}}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=2.16cm,y=.55cm]
+\draw[signal](-2.55,0)--(2.55,0)node[right]{$x$};
+\draw[signal](0,-4.85)--(0,4.9)node[above]{$z$};
+\draw[wire,dashed](-1,0)--(-1,-2) (1,0)--(1,2);
+\draw[wave](-2.24,-4.48)--(-1,-2)--(0,-2);
+\draw[wave](0,2)--(1,2)--(2.24,4.48);
+\foreach \a in {-1,1}{\draw[wire](\a,-.10)--(\a,.10);\node[below] at (\a,-.12){$\a$};}
+\draw[wave,fill=white](0,2)circle[radius=2.1pt] (0,-2)circle[radius=2.1pt];
+\node[point]at(0,0){};
+\node[left]at(0,2){$2$};\node[right]at(0,-2){$-2$};
+\end{tikzpicture}
+\captiontext{补充 2　理想继电与死区并联后的静特性}
+\end{minipage}
+\knowledge{并联的两个支路共用同一个正弦输入，基波系数可以直接相加。静特性按同一个瞬时输入逐点求和，继电器造成零点跃变，死区环节决定外段斜率。}{8.2.2、8.2.4 与 8.3.3}

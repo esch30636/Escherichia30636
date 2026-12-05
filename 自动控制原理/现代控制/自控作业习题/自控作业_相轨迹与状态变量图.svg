@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="815" viewBox="0 0 1200 815" role="img" aria-labelledby="title desc">
+<title id="title">自控作业相轨迹与状态变量图</title>
+<desc id="desc">题 8-15 和 8-16 的相轨迹、切换线与行进方向，以及题 9-4 的三路并联积分器结构。</desc>
+<defs>
+  <marker id="dark" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="#344154"/></marker>
+  <marker id="blue" markerWidth="4" markerHeight="4" refX="3.1" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1759ad"/></marker>
+  <marker id="red" markerWidth="4" markerHeight="4" refX="3.1" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#a9342e"/></marker>
+</defs>
+<style>
+  text{font-family:'Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif;fill:#172130}
+  .heading{font-size:23px;font-weight:700}.label,.legend,.axisLabel{font-size:15px}
+  .label,.axisLabel{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .signal{font-size:18px}.blueText{fill:#1759ad}.redText{fill:#a9342e}
+  .grid,.axis,.switch,.wire,.curve{fill:none}
+  .grid{stroke:#e8ebf1}.axis,.wire{stroke:#344154;stroke-width:1.6}
+  .switch{stroke:#526071;stroke-width:1.35;stroke-dasharray:7 6}
+  .curve{stroke-width:3.3;stroke-linecap:round}.blue{stroke:#1759ad}.red{stroke:#a9342e}
+  .blue.head{marker-end:url(#blue)}.red.head{marker-end:url(#red)}
+  .arrow{marker-end:url(#dark)}.point{fill:#172130}.box{stroke:#344154;stroke-width:1.6;fill:white}
+</style>
+<rect width="1200" height="815" fill="white"/>
+<text x="44" y="42" class="heading" text-anchor="start">8-15　理想继电器的周期相轨迹</text>
+<text x="638" y="42" class="heading" text-anchor="start">8-16　带滞环继电器的相轨迹</text>
+<path d="M 44 283.37 L 562 283.37" class="grid"/><path d="M 44 258.68 L 562 258.68" class="grid"/><path d="M 44 209.32 L 562 209.32" class="grid"/><path d="M 44 184.63 L 562 184.63" class="grid"/><path d="M 44 234 L 562 234" class="axis arrow"/><path d="M 279.45 371 L 279.45 97" class="axis arrow"/><text x="558" y="225" class="axisLabel" text-anchor="end">y</text><text x="290.45" y="109" class="axisLabel" text-anchor="start">v = ẏ</text>
+<path d="M 303 358.66 L 303 109.34" class="switch"/>
+<path d="M 303 338.73 Q -120.82 234 303 129.27" class="curve blue"/>
+<path d="M 303 129.27 Q 726.82 234 303 338.73" class="curve red"/>
+<path d="M 176.91 167.35 Q 188.99 162.66 202.77 157.97" class="curve blue head"/>
+<path d="M 408.95 159.95 Q 420.26 163.9 430.35 167.85" class="curve red head"/>
+<path d="M 438.36 296.95 Q 428.75 300.9 417.94 304.85" class="curve red head"/>
+<path d="M 199.18 308.79 Q 187.05 304.6 176.28 300.4" class="curve blue head"/>
+<circle cx="91.09" cy="234" r="4.2" class="point"/>
+<circle cx="514.91" cy="234" r="4.2" class="point"/>
+<circle cx="303" cy="129.27" r="4.2" class="point"/>
+<circle cx="303" cy="338.73" r="4.2" class="point"/>
+<text x="87.09" y="258" class="label" text-anchor="start">(−8, 0)　起点</text>
+<text x="519.91" y="224" class="label" text-anchor="end">(10, 0)</text>
+<text x="316" y="120.27000000000001" class="label" text-anchor="start">(1, 3√2)</text>
+<text x="316" y="356.73" class="label" text-anchor="start">(1, −3√2)</text>
+<text x="44" y="402" class="legend blueText" text-anchor="start">蓝线　ÿ = +1</text>
+<text x="214" y="402" class="legend redText" text-anchor="start">红线　ÿ = −1</text>
+<text x="387" y="402" class="legend" text-anchor="start">虚线　y = 1</text>
+<path d="M 638 318.31 L 1164 318.31" class="grid"/><path d="M 638 276.15 L 1164 276.15" class="grid"/><path d="M 638 191.85 L 1164 191.85" class="grid"/><path d="M 638 149.69 L 1164 149.69" class="grid"/><path d="M 638 234 L 1164 234" class="axis arrow"/><path d="M 901 371 L 901 97" class="axis arrow"/><text x="1160" y="225" class="axisLabel" text-anchor="end">y</text><text x="912" y="109" class="axisLabel" text-anchor="start">v = ẏ</text>
+<path d="M 690.6 99.11 L 949.55 368.89" class="switch"/>
+<path d="M 852.45 99.11 L 1111.4 368.89" class="switch"/>
+<path d="M 901 318.31 Q 577.31 234 901 149.69" class="curve blue"/>
+<path d="M 901 149.69 Q 1224.69 234 901 318.31" class="curve red"/>
+<path d="M 797.42 284.58 Q 782.85 278.26 771.93 271.94" class="curve blue head"/>
+<path d="M 771.93 196.06 Q 782.49 189.95 796.45 183.84" class="curve blue head"/>
+<path d="M 1004.58 183.42 Q 1019.15 189.74 1030.07 196.06" class="curve red head"/>
+<path d="M 1030.07 271.94 Q 1019.15 278.26 1004.58 284.58" class="curve red head"/>
+<circle cx="739.15" cy="234" r="4.2" class="point"/>
+<circle cx="1062.85" cy="234" r="4.2" class="point"/>
+<circle cx="901" cy="149.69" r="4.2" class="point"/>
+<circle cx="901" cy="318.31" r="4.2" class="point"/>
+<text x="735.15" y="258" class="label" text-anchor="start">(−2, 0)</text>
+<text x="1069.85" y="258" class="label" text-anchor="start">(2, 0)　起点</text>
+<text x="911" y="140.69" class="label" text-anchor="start">(0, 2)　t = 6 s</text>
+<text x="911" y="337.31" class="label" text-anchor="start">(0, −2)　t = 2, 10 s</text>
+<text x="638" y="402" class="legend blueText" text-anchor="start">蓝线　u = +1</text>
+<text x="808" y="402" class="legend redText" text-anchor="start">红线　u = −1</text>
+<text x="975" y="402" class="legend" text-anchor="start">虚线　y + 0.5v = ±1</text>
+<path d="M 44 437 H 1164" stroke="#dce2eb"/>
+<text x="44" y="476" class="heading" text-anchor="start">9-4　对角线标准形的状态变量图</text>
+<path d="M 54 641 H 128 M 128 545 V 737" class="wire"/>
+<circle cx="128" cy="545" r="4.2" class="point"/><circle cx="128" cy="641" r="4.2" class="point"/><circle cx="128" cy="737" r="4.2" class="point"/>
+<text x="52" y="631" class="signal" text-anchor="start">u</text>
+<path d="M 128 545 H 223" class="wire arrow"/>
+<circle cx="240" cy="545" r="17" class="box"/><text x="240" y="551" class="signal" text-anchor="middle">Σ</text>
+<path d="M 257 545 H 345" class="wire arrow"/>
+<rect x="345" y="529" width="76" height="32" rx="3" class="box"/><text x="383" y="551" class="signal" text-anchor="middle">1/s</text>
+<path d="M 421 545 H 650" class="wire arrow"/>
+<circle cx="535" cy="545" r="4.2" class="point"/>
+<text x="510" y="537" class="signal" text-anchor="start">x₁</text>
+<path d="M 535 545 V 581 H 427" class="wire arrow"/>
+<rect x="351" y="565" width="76" height="32" rx="3" class="box"/><text x="389" y="587" class="signal" text-anchor="middle">−1</text>
+<path d="M 351 581 H 240 V 562" class="wire arrow"/>
+<rect x="650" y="529" width="76" height="32" rx="3" class="box"/><text x="688" y="551" class="signal" text-anchor="middle">3</text>
+<path d="M 726 545 H 1000 V 624" class="wire arrow"/>
+<path d="M 128 641 H 223" class="wire arrow"/>
+<circle cx="240" cy="641" r="17" class="box"/><text x="240" y="647" class="signal" text-anchor="middle">Σ</text>
+<path d="M 257 641 H 345" class="wire arrow"/>
+<rect x="345" y="625" width="76" height="32" rx="3" class="box"/><text x="383" y="647" class="signal" text-anchor="middle">1/s</text>
+<path d="M 421 641 H 650" class="wire arrow"/>
+<circle cx="535" cy="641" r="4.2" class="point"/>
+<text x="510" y="633" class="signal" text-anchor="start">x₂</text>
+<path d="M 535 641 V 677 H 427" class="wire arrow"/>
+<rect x="351" y="661" width="76" height="32" rx="3" class="box"/><text x="389" y="683" class="signal" text-anchor="middle">−2</text>
+<path d="M 351 677 H 240 V 658" class="wire arrow"/>
+<rect x="650" y="625" width="76" height="32" rx="3" class="box"/><text x="688" y="647" class="signal" text-anchor="middle">−6</text>
+<path d="M 726 641 H 983" class="wire arrow"/>
+<path d="M 128 737 H 223" class="wire arrow"/>
+<circle cx="240" cy="737" r="17" class="box"/><text x="240" y="743" class="signal" text-anchor="middle">Σ</text>
+<path d="M 257 737 H 345" class="wire arrow"/>
+<rect x="345" y="721" width="76" height="32" rx="3" class="box"/><text x="383" y="743" class="signal" text-anchor="middle">1/s</text>
+<path d="M 421 737 H 650" class="wire arrow"/>
+<circle cx="535" cy="737" r="4.2" class="point"/>
+<text x="510" y="729" class="signal" text-anchor="start">x₃</text>
+<path d="M 535 737 V 773 H 427" class="wire arrow"/>
+<rect x="351" y="757" width="76" height="32" rx="3" class="box"/><text x="389" y="779" class="signal" text-anchor="middle">−3</text>
+<path d="M 351 773 H 240 V 754" class="wire arrow"/>
+<rect x="650" y="721" width="76" height="32" rx="3" class="box"/><text x="688" y="743" class="signal" text-anchor="middle">3</text>
+<path d="M 726 737 H 1000 V 658" class="wire arrow"/>
+<circle cx="1000" cy="641" r="17" class="box"/><text x="1000" y="647" class="signal" text-anchor="middle">Σ</text>
+<path d="M 1017 641 H 1126" class="wire arrow"/>
+<text x="1136" y="647" class="signal" text-anchor="start">y</text>
+</svg>

@@ -1,0 +1,346 @@
+\input{common.tex}
+\begin{document}
+\problem{7-1}{采样输出与离散拉氏变换}{教材第 233 页}
+已知采样器的采样周期为 $T$，连续信号分别是
+\[
+\text{（1）}\quad x(t)=t\ee^{-at}.
+\]
+\[
+\text{（2）}\quad x(t)=\ee^{-at}\sin\omega t.
+\]
+\[
+\text{（3）}\quad x(t)=t^2\cos\omega t.
+\]
+\[
+\text{（4）}\quad x(t)=t a^{4t}.
+\]
+求各信号采样后的离散输出 $x^*(t)$ 与离散拉氏变换 $X^*(s)$。
+
+\problem{7-2}{求 Z 变换}{教材第 233 页}
+求下列各项的 Z 变换。
+\[
+\text{（1）}\quad x(kT)=1-\ee^{-akT}.
+\]
+\[
+\text{（2）}\quad x(kT)=\ee^{-akT}\cos\omega kT.
+\]
+\[
+\text{（3）}\quad x(t)=t^2\ee^{-5t}.
+\]
+\[
+\text{（4）}\quad x(t)=t\sin\omega t.
+\]
+\[
+\text{（5）}\quad G(s)=\frac{k}{s(s+a)}.
+\]
+\[
+\text{（6）}\quad G(s)=\frac1{s(s+1)(s+2)}.
+\]
+\[
+\text{（7）}\quad G(s)=\frac{1-\ee^{-Ts}}s\frac{s+1}{s^2}.
+\]
+\[
+\text{（8）}\quad G(s)=\frac{\ee^{-5Ts}}{s(s+1)}.
+\]
+
+\problem{7-3}{求 Z 反变换}{教材第 233 页}
+求下列各项 $X(z)$ 的原函数。
+\[
+\text{（1）}\quad X(z)=\frac{6z}{(z+1)(z+5)}.
+\]
+\[
+\text{（2）}\quad X(z)=\frac1{z+1}.
+\]
+\[
+\text{（3）}\quad X(z)=\frac{z}{(z+1)(z+2)^2}.
+\]
+\[
+\text{（4）}\quad X(z)=\frac{z^2}{(z-0.6)(z-1)}.
+\]
+
+\problem{7-5}{脉冲传递函数与阶跃采样输出}{教材第 233–234 页}
+图 7-61 所示采样系统的采样周期为
+\[
+T=1\,\mathrm{s}.
+\]
+（1）求系统的脉冲传递函数。
+\[
+G(z)=\frac{Y(z)}{R(z)}.
+\]
+（2）输入为单位阶跃时，求采样输出 $y^*(t)$。
+\sampleloop{\dfrac{1}{s+1}}{0}{1}{7-61}
+
+\problem{7-6}{不同周期下的采样输出}{教材第 234 页}
+对图 7-61 所示采样系统，分别求下列两个采样周期下的输出 $y^*(t)$。
+\[
+T=0.1\,\mathrm{s}.
+\]
+\[
+T=0.5\,\mathrm{s}.
+\]
+
+\sampleloop{\dfrac{1}{s+1}}{0}{1}{7-61}
+
+\problem{7-8}{双反馈采样系统}{教材第 234 页}
+求图 7-63 所示系统的闭环脉冲传递函数或输出的 Z 变换表达式。
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=.93cm]
+\node[sum](a) at (0,0){$\times$};\node[sum](b) at (2.6,0){$\times$};
+\node[box](g) at (5.6,0){$G_1(s)$};
+\node[box](h) at (4.9,-1.45){$H_1(s)$};
+\node[box](i) at (3.65,-2.85){$H_2(s)$};
+\draw[signal] (-1.15,0)node[left]{$r(t)$}--(a);
+\draw[wire] (a)--(.84,0);\switch{.84}{0}
+\draw[signal] (1.36,0)--(b);\draw[signal] (b)--(g);
+\draw[signal] (g)--(9,0)node[right]{$y(t)$};
+\draw[wire] (7.4,0)--(7.4,-2.85)--(6.4,-2.85);
+\draw[wire] (7.4,-1.45)--(6.4,-1.45);
+\switchback{6.4}{-1.45}\switchback{6.4}{-2.85}
+\draw[signal] (5.88,-1.45)--(h.east);\draw[signal] (5.88,-2.85)--(i.east);
+\draw[signal] (h.west)-|(b.south);\draw[signal] (i.west)-|(a.south);
+\foreach \yy in {0,-1.45}{\node[point] at (7.4,\yy){};}
+\node at (.32,-.38){$-$};\node at (2.93,-.38){$-$};
+\sampleout{7.4}
+\end{tikzpicture}
+\end{center}
+\captiontext{原图 7-63}
+
+\problem{7-9}{混合连续与采样环路的输出}{教材第 234 页}
+求图 7-64 所示采样系统输出的 Z 变换表达式 $Y(z)$。
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=.93cm]
+\node[sum](a) at (0,0){$\times$};\node[box](g) at (6,0){$G_1(s)$};
+\node[box](g2) at (1.15,-1.65){$G_2(s)$};
+\node[sum](b) at (3,-1.65){$\times$};
+\node[box](h) at (5.5,-1.65){$H_1(s)$};
+\draw[signal] (-1.15,0)node[left]{$r(t)$}--(a);\draw[signal](a)--(g);
+\draw[signal] (g)--(9.65,0)node[right]{$y(t)$};
+\draw[wire] (8.2,0)--(8.2,-2.74);
+\draw[wire] (8.2,-1.65)--(7.4,-1.65);\switchback{7.4}{-1.65}
+\draw[signal] (6.88,-1.65)--(h.east);
+\draw[wire] (h.west)--(4.5,-1.65);\switchback{4.5}{-1.65}
+\draw[signal] (3.98,-1.65)--(b.east);
+\draw[signal] (8.2,-2.74)-|(b.south);
+\draw[signal] (b.west)--(g2.east);
+\draw[signal] (g2.west)-|(a.south);
+\foreach \yy in {0,-1.65}{\node[point] at (8.2,\yy){};}
+\node at (.32,-.38){$-$};\node at (3.34,-1.32){$+$};\node at (3.34,-2){$+$};
+\sampleout{8.2}
+\end{tikzpicture}
+\end{center}
+\captiontext{原图 7-64}
+
+\problem{7-10}{闭环稳定性与稳态误差}{教材第 234 页}
+已知图 7-65 所示采样系统，采样周期为
+\[
+T=0.5\,\mathrm{s}.
+\]
+（1）判别系统的稳定性。
+
+（2）输入如下时，求系统的稳态误差。
+\[
+r(t)=1(t)+t.
+\]
+\sampleloop{\dfrac1{s+1}}{1}{1}{7-65}
+
+\problem{7-11}{求开环增益的稳定范围}{教材第 234–235 页}
+已知图 7-66 所示采样系统，求使系统稳定的 $K$ 的取值范围。
+\[
+T=1\,\mathrm{s}.
+\]
+\sampleloop{\dfrac{K}{s(s+5)}}{1}{1}{7-66}
+
+\problem{7-14}{三阶离散闭环判稳}{教材第 235 页}
+已知系统结构如图 7-68 所示，分析系统稳定性。
+\[
+T=0.2\,\mathrm{s}.
+\]
+\sampleloop{\dfrac{1}{s(0.05s+1)(0.2s+1)}}{1}{0}{7-68}
+
+\problem{7-15}{斜坡输入的最少拍控制}{教材第 235 页}
+已知图 7-69 所示系统，参数与输入为
+\[
+T=1\,\mathrm{s}.
+\]
+\[
+K=1.
+\]
+\[
+r(t)=t,\qquad t\ge0.
+\]
+求数字控制器 $D(z)$，使系统达到无稳态误差的最短时间响应，并绘制 $r^*(t)$、$e_1^*(t)$、$e_2^*(t)$、$x(t)$、$y^*(t)$、$y(t)$ 的波形。
+\digitaldiagram
+
+\problem{7-16}{无纹波的最少拍控制}{教材第 235 页}
+沿用 7-15 的系统、参数和输入。重新设计 $D(z)$，使斜坡跟踪达到无纹波、无稳态误差的最短时间响应，并绘制对应波形。
+\[
+r(t)=t,\qquad t\ge0.
+\]
+\digitaldiagram
+
+\problem{8-2}{分段线性特性的描述函数}{教材第 262 页}
+求图 8-41 所示的非线性特性的描述函数。
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=1.13cm]
+\draw[signal](-3.10,0)--(3.10,0)node[right]{$e$};
+\draw[signal](0,-2.45)--(0,2.5)node[above]{$x$};
+\draw[wire,dashed](-1.15,0)--(-1.15,-.52) (1.15,0)--(1.15,.52);
+\draw[wave](-2.26,-2.05)--(-1.15,-.52)--(1.15,.52)--(2.26,2.05);
+\node[above] at (-1.15,0){$-a$};\node[below] at (1.15,0){$a$};
+\node[above left] at (.77,.36){$k_1$};\node[left] at (2.14,1.83){$k_2$};
+\end{tikzpicture}
+\end{center}
+\captiontext{原图 8-41}
+
+\problem{8-7}{描述函数法求自激振荡}{教材第 262 页}
+非线性系统的前向通路包含一个非线性元件，其描述函数为
+\[
+N(A)=\frac1A\ee^{-\jj\pi/4}.
+\]
+线性部分传递函数为
+\[
+G(s)=\frac{15}{s(0.5s+1)}.
+\]
+试用描述函数法判断系统是否存在自激振荡。如有，求自激振荡参数。
+
+\problem{8-15}{理想继电系统的周期运动}{教材第 264 页}
+图 8-51 所示系统的输入为单位阶跃。绘制由以下初始状态出发的相轨迹。
+\[
+y(0)=-8.
+\]
+\[
+\dot y(0)=0.
+\]
+分析系统是否存在周期运动。如有，求振荡振幅和振荡频率。
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.97cm]
+\node[sum](a) at (0,0){$\times$};\node[box](b) at (5.8,0){$1/s^2$};
+\draw[signal](-1.05,0)node[left]{$r$}--(a);
+\draw[signal](a)--(1.6,0);
+\draw[wire](1.6,-.96)rectangle(4.24,.96);
+\draw[signal](1.81,0)--(4.0,0);
+\draw[signal](2.88,-.74)--(2.88,.8);
+\draw[wave](1.99,-.51)--(2.88,-.51) (2.88,.51)--(3.72,.51);
+\node[above left] at (2.87,.46){\scriptsize $1$};\node[below right] at (2.87,-.46){\scriptsize $-1$};
+\draw[signal](4.24,0)--(b);\draw[signal](b)--(8.45,0)node[right]{$y$};
+\node[point]at (7.2,0){};
+\draw[signal](7.2,0)--(7.2,-1.54)-|(a.south);
+\node at (.32,-.37){$-$};
+\end{tikzpicture}
+\end{center}
+\captiontext{原图 8-51}
+
+\problem{8-16}{带滞环继电系统的相轨迹}{教材第 264 页}
+非线性系统如图 8-52 所示。已知初始状态
+\[
+y(0)=2.
+\]
+\[
+\dot y(0)=0.
+\]
+绘制系统相轨迹，并求 $t=10\,\mathrm{s}$ 时的 $y$ 和 $\dot y$。
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=.97cm]
+\node[sum](a) at (0,0){$\times$};\node[sum](fb) at (0,-1.95){$\times$};
+\node[box](iv) at (5.4,0){$1/s$};\node[box](iy) at (8.2,0){$1/s$};
+\node[box](kv) at (3.75,-1.95){$-0.5$};\node[box](ky) at (3.75,-3.12){$-1$};
+\draw[signal](-1.25,0)node[left]{$r=0$}--(a);
+\draw[signal](a)--node[above]{$e$}(1.47,0);
+\draw[wire](1.47,-1)rectangle(4,1);
+\draw[signal](1.66,0)--(3.85,0);
+\draw[signal](2.73,-.81)--(2.73,.86);
+\draw[wave,->](3.61,.53)--(2.35,.53);
+\draw[wave,->](2.09,.53)--(2.09,-.53);
+\draw[wave,->](1.83,-.53)--(3.2,-.53);
+\draw[wave,->](3.36,-.53)--(3.36,.53);
+\draw[wave](2.09,.53)--(2.35,.53) (3.2,-.53)--(3.36,-.53);
+\node[above left]at (2.73,.51){\scriptsize $1$};
+\node[below right]at (3.36,0){\scriptsize $1$};
+\node[above left]at (2.09,0){\scriptsize $-1$};
+\node[below right]at (2.73,-.52){\scriptsize $-1$};
+\draw[signal](4,0)--node[above]{$u$}(iv);
+\draw[signal](iv)--node[above,pos=.54]{$\dot y$}(iy);
+\draw[signal](iy)--(11,0)node[right]{$y$};
+\node[point]at (6.78,0){};\node[point]at (9.58,0){};
+\draw[signal](6.78,0)|-(kv.east);\draw[signal](kv.west)--(fb);
+\draw[signal](9.58,0)|-(ky.east);\draw[signal](ky.west)-|(fb.south);
+\draw[signal](fb.north)--(a.south);
+\node at (.32,-.42){$+$};\node at (.36,-1.58){$+$};\node at (.32,-2.39){$+$};
+\end{tikzpicture}
+\end{center}
+\captiontext{原图 8-52}
+
+\problem{9-4}{对角线标准形与状态变量图}{教材第 345 页}
+考虑下列单输入、单输出系统。
+\[
+\dddot y+6\ddot y+11\dot y+6y=6u.
+\]
+求该系统状态空间表达式的对角线标准形，并画出状态变量图。
+
+\problem{9-5}{可控标准形与可观测标准形}{教材第 345 页}
+考虑以下系统的传递函数。
+\[
+\frac{Y(s)}{U(s)}=\frac{s+6}{s^2+5s+6}.
+\]
+求该系统状态空间表达式的可控标准形与可观测标准形。
+
+\problem{9-8}{坐标变换到可控标准形}{教材第 346 页}
+考虑下列系统。
+\[
+\dot x=Ax+Bu.
+\]
+\[
+y=Cx.
+\]
+\[
+A=\begin{bmatrix}1&2\\-4&-3\end{bmatrix}.
+\]
+\[
+B=\begin{bmatrix}1\\2\end{bmatrix}.
+\]
+\[
+C=\begin{bmatrix}1&1\end{bmatrix}.
+\]
+将该系统的状态空间表达式变换为可控标准形。
+
+\problem{9-9}{从状态方程求传递函数}{教材第 346 页}
+考虑下列系统。
+\[
+\dot x=Ax+Bu.
+\]
+\[
+y=Cx.
+\]
+\[
+A=\begin{bmatrix}-1&0&1\\1&-2&0\\0&0&-3\end{bmatrix}.
+\]
+\[
+B=\begin{bmatrix}0\\0\\1\end{bmatrix}.
+\]
+\[
+C=\begin{bmatrix}1&1&0\end{bmatrix}.
+\]
+求其传递函数 $Y(s)/U(s)$。
+
+\problem{9-10}{三种方法求矩阵指数}{教材第 346 页}
+考虑矩阵
+\[
+A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}.
+\]
+试用三种方法计算 $e^{At}$。
+
+\problem{9-11}{齐次状态方程求解}{教材第 346 页}
+给定线性定常系统
+\[
+\dot x=Ax.
+\]
+其中
+\[
+A=\begin{bmatrix}0&1\\-3&-2\end{bmatrix}.
+\]
+\[
+x(0)=\begin{bmatrix}1\\-1\end{bmatrix}.
+\]
+求齐次状态方程的解 $x(t)$。
+\input{problems-extra.tex}
+\end{document}
