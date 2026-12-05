@@ -1,0 +1,81 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,tikz,xcolor}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\definecolor{navy}{HTML}{153D58}
+\definecolor{soft}{HTML}{506673}
+\definecolor{accent}{HTML}{067567}
+\definecolor{rust}{HTML}{A44632}
+\definecolor{gridline}{HTML}{D7E5E8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{3pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{plain}
+\newcommand{\problem}[3]{\clearpage
+  {\small\color{accent}\bfseries #3\par}
+  {\LARGE\bfseries\color{navy}#1\quad #2\par}
+  \smallskip{\color{gridline}\hrule}\medskip}
+\newcommand{\step}[1]{\par\medskip\noindent{\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\knowledge}[2]{\step{知识点}#1\par
+  {\small\color{soft}方法来源\quad《现代控制》笔记 #2\par}}
+\newcommand{\captiontext}[1]{\par{\centering\small\color{soft}#1\par}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\jj}{\mathrm j}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\hold}{\dfrac{1-\ee^{-Ts}}{s}}
+\tikzset{>={Stealth[length=2mm]},wire/.style={draw=navy,line width=.7pt},
+  signal/.style={wire,->},box/.style={draw=navy,line width=.7pt,fill=white,minimum height=9mm,minimum width=14mm,inner sep=3pt},
+  sum/.style={draw=navy,line width=.7pt,circle,fill=white,minimum size=6mm,inner sep=0pt},
+  wave/.style={wire,draw=accent,line width=1pt},point/.style={circle,fill=navy,inner sep=1.6pt},
+  direction/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth}}}}}
+\newcommand{\switch}[2]{\draw[wire] (#1,#2)--++(.52,.36);}
+\newcommand{\switchback}[2]{\draw[wire] (#1,#2)--++(-.52,.36);}
+\newcommand{\sampleout}[1]{\draw[signal,dashed] (#1,0) |- ++(.28,1) coordinate (open);
+ \draw[wire,dashed] (open)--++(.51,.35);
+ \draw[signal,dashed] ($(open)+(.51,0)$)--++(.72,0) node[right]{$y^*(t)$};}
+\newcommand{\sampleloop}[4]{%
+\begin{center}\begin{tikzpicture}[x=.96cm,y=.94cm]
+\node[sum] (sum) at (0,0) {$\times$};
+\draw[signal] (-1.25,0) node[left]{$r(t)$} -- (sum);
+\draw[wire] (sum) -- (.75,0);
+\switch{.75}{0}
+\node[box] (hold) at (2.5,0) {$\hold$};
+\node[box] (plant) at (5.15,0) {$#1$};
+\draw[signal] (1.28,0) -- (hold);
+\draw[signal] (hold) -- (plant);
+\draw[signal] (plant) -- (8.3,0) node[right]{$y(t)$};
+\node[point] at (7.4,0) {};
+\ifnum#2=1
+\draw[signal] (7.4,0) -- (7.4,-1.12) -| (sum.south);
+\node at (.33,-.38) {$-$};
+\fi
+\ifnum#3=1\sampleout{7.4}\fi
+\end{tikzpicture}\end{center}
+\captiontext{原图 #4}
+}
+\newcommand{\digitaldiagram}{%
+\begin{center}\begin{tikzpicture}[x=.95cm,y=.9cm]
+\node[sum] (sum) at (0,0) {$\times$};
+\node[box] (c) at (2.3,0) {$D(z)$};
+\node[box] (h) at (5,0) {$\hold$};
+\node[box] (p) at (8,0) {$\dfrac{K}{s(0.1s+1)}$};
+\draw[signal] (-1.1,0) node[left]{$r(t)$} --(sum);
+\draw[wire] (sum)--(.66,0);\switch{.66}{0}
+\draw[signal] (1.18,0)--(c);
+\node at (1.12,.76) {$e_1^*(t)$};
+\draw[wire] (c)--(3.35,0);\switch{3.35}{0}
+\draw[signal] (3.87,0)--(h);
+\node at (3.83,.76) {$e_2^*(t)$};
+\draw[signal] (h)--node[above]{$x(t)$}(p);
+\draw[signal] (p)--(11.75,0)node[right]{$y(t)$};
+\node[point] at (9.75,0) {};
+\draw[signal] (9.75,0)--(9.75,-1.04)-|(sum.south);
+\node at (.33,-.37) {$-$};
+\sampleout{9.75}
+\end{tikzpicture}\end{center}
+\captiontext{原图 7-69}
+}

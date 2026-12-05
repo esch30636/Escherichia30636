@@ -1,0 +1,315 @@
+\problem{8-2}{分段线性特性的描述函数}{第 8 章\quad 非线性系统}
+\step{由两种斜率写出静特性}
+中段通过原点，斜率为 $k_1$。右段斜率为 $k_2$，经过拐点 $(a,k_1a)$。左段由原点对称得到。
+\[
+f(e)=
+\begin{cases}
+k_2(e+a)-k_1a,&e<-a,\\
+k_1e,&-a\le e\le a,\\
+k_2(e-a)+k_1a,&e>a.
+\end{cases}
+\]
+\step{用正弦输入提取输出基波}
+令
+\[
+\theta=\omega t.
+\]
+输入取振幅为 $A$ 的正弦。
+\[
+e(t)=A\sin\theta.
+\]
+\[
+B_1=\frac1\pi\int_0^{2\pi}f(A\sin\theta)\sin\theta\dd\theta.
+\]
+\[
+A_1=\frac1\pi\int_0^{2\pi}f(A\sin\theta)\cos\theta\dd\theta.
+\]
+在半个周期中，关于半周期中点对称的角度具有相同的正弦与相反的余弦，因此余弦积分抵消。正弦积分利用原点对称与半周内的镜像对称可合并为第一象限的四倍。
+\[
+A_1=0.
+\]
+\[
+N(A)=\frac{B_1+\jj A_1}{A}
+=\frac4{\pi A}\int_0^{\pi/2}f(A\sin\theta)\sin\theta\dd\theta.
+\]
+\step{情形一：振幅未超过拐点}
+\[
+0<A\le a.
+\]
+\[
+N(A)=\frac{4k_1}{\pi}\int_0^{\pi/2}\sin^2\theta\dd\theta=k_1.
+\]
+\step{情形二：振幅超过拐点}
+用下列两个量定位第一象限内的分界。
+\[
+\rho=\frac aA.
+\]
+\[
+\gamma=\arcsin\rho.
+\]
+\[
+\begin{gathered}
+N(A)=\frac4{\pi A}\left[
+k_1 A\int_0^\gamma \sin^2\theta\dd\theta+
+\int_\gamma^{\pi/2}\left(k_2A\sin\theta+(k_1-k_2)a\right)\sin\theta\dd\theta\right]\\
+=\frac4\pi\left[\frac{\pi k_2}{4}+(k_1-k_2)\left(
+\int_0^\gamma\sin^2\theta\dd\theta+\rho\int_\gamma^{\pi/2}\sin\theta\dd\theta\right)\right].
+\end{gathered}
+\]
+\[
+\int_0^\gamma\sin^2\theta\dd\theta
+=\frac\gamma2-\frac{\sin2\gamma}{4}.
+\]
+\[
+\rho\int_\gamma^{\pi/2}\sin\theta\dd\theta=\rho\cos\gamma.
+\]
+两项相加，利用倍角公式，得
+\[
+\frac\gamma2-\frac{\sin2\gamma}{4}+\rho\cos\gamma
+=\frac{\gamma+\rho\cos\gamma}{2}.
+\]
+\[
+\boxed{
+N(A)=
+\begin{cases}
+k_1,&0<A\le a,\\[1mm]
+k_2+\dfrac{2(k_1-k_2)}{\pi}
+\left[\arcsin\dfrac aA+\dfrac aA\sqrt{1-\left(\dfrac aA\right)^2}\right],&A>a.
+\end{cases}}
+\]
+在 $A=a$ 的右极限，方括号趋于 $\pi/2$，与中间段的 $k_1$ 接上。
+\knowledge{描述函数的实部来自同相基波，虚部来自正交基波。对单值且原点对称的分段静特性，按正弦越过拐点的角度分段积分。外段的截距由连续接合决定。}{8.2、8.3.1–8.3.2}
+
+\problem{8-7}{描述函数法求自激振荡}{第 8 章\quad 非线性系统}
+\step{建立谐波平衡条件}
+对零外激励下的负反馈回路，采用基波近似。
+\[
+1+N(A)G(\jj\omega)=0.
+\]
+\[
+N(A)G(\jj\omega)=-1.
+\]
+由此分别要求环路基波比的相角等于 $-\pi$，模等于 1。
+\step{相角条件给出角频率}
+\[
+G(\jj\omega)=\frac{15}{\jj\omega(1+\jj0.5\omega)}.
+\]
+对正频率，$\jj\omega$ 的相角为 $\pi/2$，$1+\jj0.5\omega$ 的相角为 $\arctan(0.5\omega)$。
+\[
+\angle[N(A)G(\jj\omega)]
+=-\frac\pi4-\frac\pi2-\arctan(0.5\omega)
+=-\pi.
+\]
+\[
+\arctan(0.5\omega)=\frac\pi4.
+\]
+\[
+\boxed{\omega=2\,\mathrm{rad/s}.}
+\]
+$\arctan(0.5\omega)$ 在正频率上严格递增，因此这里只有一个正频率解。
+\step{模值条件给出振幅}
+\[
+|N(A)|=\frac1A.
+\]
+\[
+|G(\jj\omega)|=\frac{15}{\omega\sqrt{1+(0.5\omega)^2}}.
+\]
+\[
+\frac{15}{A\cdot2\sqrt2}=1.
+\]
+\[
+\boxed{A=\frac{15}{2\sqrt2}\approx5.3033.}
+\]
+\[
+\boxed{T_{\mathrm{osc}}=\frac{2\pi}{\omega}=\pi\,\mathrm{s}.}
+\]
+\[
+\boxed{f=\frac{\omega}{2\pi}=\frac1\pi\,\mathrm{Hz}.}
+\]
+描述函数法预测上述自激振荡，振幅 $A$ 指非线性元件输入端的基波振幅。
+\knowledge{用相位条件确定候选频率，再用模值条件确定候选振幅。描述函数忽略了非线性输出的高次谐波，谐波平衡解是近似预测。}{8.3.1 与 8.3.4}
+
+\problem{8-15}{理想继电系统的周期运动}{第 8 章\quad 非线性系统}
+\step{建立相平面方程}
+用 $v$ 表示速度。单位阶跃后，继电器输入为 $1-y$。在该量为零时切换。由双积分器得到
+\[
+\dot y=v.
+\]
+\[
+\dot v=
+\begin{cases}
+1,&y<1,\\
+-1,&y>1.
+\end{cases}
+\]
+起点 $(-8,0)$ 在切换线左侧，故首先以正加速度运动。
+\step{逐段求相轨迹与端点}
+利用 $\dot y=v$ 消去时间。
+\[
+\frac{\dd}{\dd t}\frac{v^2}{2}=v\dot v=\dot y\,\dot v.
+\]
+第一段从 $(-8,0)$ 积分。
+\[
+\frac{v^2}2=y+8.
+\]
+在 $y=1$ 处，速度为正。
+\[
+V=v=\sqrt{2(1+8)}=3\sqrt2.
+\]
+进入右侧后，加速度变为 $-1$。以 $(1,V)$ 为起点积分。
+\[
+\frac{v^2-V^2}2=-(y-1).
+\]
+\[
+y=10-\frac{v^2}2.
+\]
+因此在速度减为零时到达 $(10,0)$，之后仍在这条右侧抛物线上向左运动，经过 $(1,-V)$ 时切回正加速度。
+\[
+\frac{v^2-V^2}2=y-1.
+\]
+\[
+y=-8+\frac{v^2}2.
+\]
+该弧在 $v=0$ 时回到起点。各段加速度不变，以速度增量除以加速度即可求用时。
+\[
+\Delta t_1=\frac{V-0}{1}=V.
+\]
+\[
+\Delta t_2=\frac{0-V}{-1}=V.
+\]
+\[
+\Delta t_3=\frac{-V-0}{-1}=V.
+\]
+\[
+\Delta t_4=\frac{0-(-V)}{1}=V.
+\]
+\step{画相图并求振荡参数}
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.49cm]
+\draw[signal](-9.5,0)--(11.65,0)node[right]{$y$};
+\draw[signal](0,-5.45)--(0,5.65)node[above]{$v=\dot y$};
+\draw[wire,dashed](1,-5.2)--(1,5.2);
+\draw[wave,direction] plot[domain=0:4.242640687,samples=32] ({-8+\x*\x/2},\x);
+\draw[wave,direction] plot[domain=-4.242640687:0,samples=32] ({-8+\x*\x/2},\x);
+\draw[wave,draw=rust,direction] plot[domain=4.242640687:0,samples=32] ({10-\x*\x/2},\x);
+\draw[wave,draw=rust,direction] plot[domain=0:-4.242640687,samples=32] ({10-\x*\x/2},\x);
+\foreach \x/\y in {-8/0,10/0,1/4.242640687,1/-4.242640687}{\node[point]at(\x,\y){};}
+\node[below left]at(-8,0){$(-8,0)$};
+\node[above right]at(10,0){$(10,0)$};
+\node[above right]at(1,4.242640687){$(1,V)$};
+\node[below right]at(1,-4.242640687){$(1,-V)$};
+\end{tikzpicture}
+\end{center}
+\captiontext{8-15 相轨迹，虚线为切换线，箭头为运行方向}
+状态和继电器所处区间同时复位，故发生周期运动，轨迹沿顺时针方向。
+\[
+\boxed{A_y=\frac{10-(-8)}2=9.}
+\]
+\[
+\boxed{T_{\mathrm{osc}}=4V=12\sqrt2\,\mathrm{s}.}
+\]
+\[
+\boxed{f=\frac1{12\sqrt2}\,\mathrm{Hz}\approx0.05893\,\mathrm{Hz}.}
+\]
+\[
+\boxed{\omega=\frac{\pi}{6\sqrt2}\,\mathrm{rad/s}\approx0.37024\,\mathrm{rad/s}.}
+\]
+\knowledge{分段模型要在切换线上接续，并且用速度的实际符号选交点。由不同初态可得到大小不同的闭轨迹，本题的周期轨迹并非孤立的极限环。}{8.4.1、8.4.3–8.4.4}
+
+\problem{8-16}{带滞环继电系统的相轨迹}{第 8 章\quad 非线性系统}
+\step{由反馈连接写出切换条件}
+以 $v$ 表示速度，定义切换变量
+\[
+w=y+0.5v.
+\]
+两条反馈支路直接相加。
+\[
+e=-y-0.5v=-w.
+\]
+\[
+\dot y=v,\qquad \dot v=u.
+\]
+当 $u=-1$ 时，继电器在 $w$ 下降到 $-1$ 时切为 $+1$。当 $u=+1$ 时，在 $w$ 上升到 $+1$ 时切为 $-1$。阈值之间维持原值。
+\step{第一段：从初态到 $w=-1$}
+初态给出 $w=2$，此时继电器输出 $-1$。积分得到
+\[
+v=-t.
+\]
+\[
+y=2-\frac{t^2}2.
+\]
+\[
+w=2-\frac{t^2+t}2.
+\]
+\[
+w=-1\quad\Longrightarrow\quad (t-2)(t+3)=0.
+\]
+取首次正时间根。
+\[
+t_1=2\,\mathrm{s},\qquad (y_1,v_1)=(0,-2).
+\]
+\step{第二段：由 $w=-1$ 到 $w=+1$}
+以 $\tau=t-2$ 为本段时间，$u=+1$。
+\[
+v=-2+\tau.
+\]
+\[
+y=-2\tau+\frac{\tau^2}2.
+\]
+\[
+w=-1-\frac32\tau+\frac{\tau^2}2.
+\]
+\[
+w=1\quad\Longrightarrow\quad(\tau-4)(\tau+1)=0.
+\]
+取 $\tau=4$；中途 $\tau=2$ 时速度为零、位置为 $-2$。
+\[
+t_2=6\,\mathrm{s},\qquad (y_2,v_2)=(0,2).
+\]
+\step{第三段：再次到达 $w=-1$}
+以 $\sigma=t-6$ 为本段时间，$u=-1$。
+\[
+v=2-\sigma.
+\]
+\[
+y=2\sigma-\frac{\sigma^2}2.
+\]
+\[
+w=1+\frac32\sigma-\frac{\sigma^2}2.
+\]
+\[
+w=-1\quad\Longrightarrow\quad(\sigma-4)(\sigma+1)=0.
+\]
+取 $\sigma=4$，此刻是 $t=10\,\mathrm{s}$。
+\[
+\boxed{y(10)=0,\qquad \dot y(10)=-2.}
+\]
+\step{消去时间并绘制相轨迹}
+对 $u=+1$ 的支路，把 $\tau=v+2$ 代入 $y=-2\tau+\tau^2/2$。
+\[
+y=-2+\frac{v^2}{2},\qquad -2\le v\le2.
+\]
+对 $u=-1$ 的支路，把 $\sigma=2-v$ 代入 $y=2\sigma-\sigma^2/2$。
+\[
+y=2-\frac{v^2}{2},\qquad -2\le v\le2.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=.89cm]
+\draw[signal](-3,0)--(3.05,0)node[right]{$y$};
+\draw[signal](0,-3.05)--(0,3.05)node[above]{$v=\dot y$};
+\draw[wire,dashed](-2.45,2.9)--(.45,-2.9) (-.45,2.9)--(2.45,-2.9);
+\draw[wave,direction] plot[domain=-2:0,samples=28] ({-2+\x*\x/2},\x);
+\draw[wave,direction] plot[domain=0:2,samples=28] ({-2+\x*\x/2},\x);
+\draw[wave,draw=rust,direction] plot[domain=2:0,samples=28] ({2-\x*\x/2},\x);
+\draw[wave,draw=rust,direction] plot[domain=0:-2,samples=28] ({2-\x*\x/2},\x);
+\foreach \x/\y in {-2/0,2/0,0/2,0/-2}{\node[point]at(\x,\y){};}
+\node[below left]at(-2,0){$(-2,0)$};\node[below right]at(2,0){$(2,0)$};
+\node[above right]at(0,2){$(0,2)$};\node[below left]at(0,-2){$(0,-2)$};
+\end{tikzpicture}
+\end{center}
+\captiontext{8-16 相轨迹，虚线为两条滞环切换线}
+第三段在 $\sigma=2$ 时回到 $(2,0)$，此刻继电器仍取 $-1$，与初态一致。
+\[
+T_{\mathrm{osc}}=6+2=8\,\mathrm{s}.
+\]
+\knowledge{滞环有记忆，同一位置速度组合在滞环带内可能对应两种输出。每段轨迹必须同时追踪当前输出和正确的切换方向。理想切换使加速度跳变，位置与速度连续。}{8.2.4 与 8.4.4}

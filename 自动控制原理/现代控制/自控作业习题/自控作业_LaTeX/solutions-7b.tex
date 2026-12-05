@@ -1,0 +1,522 @@
+\problem{7-14}{三阶离散闭环判稳}{第 7 章\quad 线性离散控制系统}
+\step{求保持器后的脉冲传递函数}
+两个采样极点分别由连续极点 $-20$ 和 $-5$ 得到。
+\[
+p=\ee^{-4}.
+\]
+\[
+q=\ee^{-1}.
+\]
+先展开对象的阶跃响应变换。
+\[
+\frac{1}{s^2(0.05s+1)(0.2s+1)}
+=\frac1{s^2}-\frac1{4s}-\frac1{60(s+20)}+\frac4{15(s+5)}.
+\]
+例如，乘以 $s+20$ 后代入该极点，可核对其留数。
+\[
+\frac{100}{(-20)^2(-20+5)}=-\frac1{60}.
+\]
+取 Z 变换并乘保持器因子。
+\[
+\begin{gathered}
+G_0(z)=(1-z^{-1})\left[\frac{0.2z}{(z-1)^2}
+-\frac{z}{4(z-1)}-\frac{z}{60(z-p)}+\frac{4z}{15(z-q)}\right]\\
+=\frac{0.2}{z-1}-\frac14-\frac{z-1}{60(z-p)}+\frac{4(z-1)}{15(z-q)}.
+\end{gathered}
+\]
+\step{整理闭环特征多项式}
+将 $1+G_0(z)$ 乘上公分母，得
+\[
+\begin{gathered}
+D(z)=\frac34(z-1)(z-p)(z-q)+0.2(z-p)(z-q)\\
+\quad-\frac{(z-1)^2(z-q)}{60}+\frac4{15}(z-1)^2(z-p).
+\end{gathered}
+\]
+\[
+D(z)\approx z^3-1.338399156z^2+0.464966447z-0.002458717.
+\]
+\step{做双线性变换并列劳斯表}
+采用下列变换，把单位圆内部映射到 $w$ 平面左半部。
+\[
+z=\frac{1+w}{1-w}.
+\]
+特征多项式按系数记为
+\[
+D(z)=z^3+bz^2+cz+d.
+\]
+代入后清除分母，得到
+\[
+\begin{gathered}
+D_w(w)=(1-w)^3D\!\left(\frac{1+w}{1-w}\right)\\
+=(1+w)^3+b(1+w)^2(1-w)\\
+\quad+c(1+w)(1-w)^2+d(1-w)^3\\
+\approx2.805824w^3+3.866057w^2+1.204011w+0.124109.
+\end{gathered}
+\]
+\[
+\begin{array}{c|cc}
+w^3 & 2.805824 &1.204011\\
+w^2 & 3.866057 &0.124109\\
+w^1 &\dfrac{3.866057(1.204011)-2.805824(0.124109)}{3.866057}&0\\
+w^0 & 0.124109&0
+\end{array}
+\]
+第一列均为正，且三次项系数非零，说明 $z=-1$ 也不是根。于是闭环根全在单位圆内部，\textbf{系统渐近稳定}。
+\knowledge{劳斯判据的稳定区域是左半平面。判断高阶离散闭环时，先完成双线性变换并清除分母，再按第一列符号判定。}{7.5.3 与 7.6.1 例题三}
+
+\problem{7-15}{斜坡输入的最少拍控制}{第 7 章\quad 线性离散控制系统}
+\step{求零阶保持下的对象模型}
+记一拍延迟因子和非零采样极点为
+\[
+q=z^{-1}.
+\]
+\[
+p=\ee^{-10}.
+\]
+\[
+\frac{1}{s^2(0.1s+1)}
+=\frac1{s^2}-\frac1{10s}+\frac1{10(s+10)}.
+\]
+\[
+G(z)=(1-q)\left[\frac{q}{(1-q)^2}-\frac{0.1}{1-q}+\frac{0.1}{1-pq}\right].
+\]
+\[
+G(z)=\frac{q}{1-q}-\frac{0.1(1-p)q}{1-pq}.
+\]
+\[
+G(z)=\frac{q(\alpha+\beta q)}{(1-q)(1-pq)}.
+\]
+\[
+\alpha=0.9+0.1p.
+\]
+\[
+\beta=0.1-1.1p.
+\]
+该模型有一拍延迟，且唯一有限零点 $-\beta/\alpha$ 在单位圆内。
+\step{按斜坡输入选闭环函数}
+\[
+R(z)=\frac{q}{(1-q)^2}.
+\]
+误差要在有限拍后为零，误差传递函数至少含因子 $(1-q)^2$。取最低阶的一个。
+\[
+\Phi_e(z)=(1-q)^2.
+\]
+\[
+\Phi(z)=1-\Phi_e(z)=2q-q^2.
+\]
+该 $\Phi$ 已满足一拍延迟。若试图用一阶形式，则无差跟踪的两个条件分别给出
+\[
+\Phi(q)=bq.
+\]
+\[
+\Phi(1)=1\quad\Longrightarrow\quad b=1.
+\]
+\[
+\Phi'(1)=0\quad\Longrightarrow\quad b=0.
+\]
+两式无法同时成立。
+\[
+\begin{gathered}
+D(z)=\frac{\Phi}{G\Phi_e}\\
+=\frac{q(2-q)(1-q)(1-pq)}{q(\alpha+\beta q)(1-q)^2}\\
+=\boxed{\frac{(2-q)(1-pq)}{(1-q)(\alpha+\beta q)}}.
+\end{gathered}
+\]
+该控制器以非负次幂的延迟因子表示，可因果实现。约消的对象零点位于单位圆内，误差函数保留了对象单位圆上极点所要求的因子。
+\step{求五种离散或保持信号}
+\[
+r[k]=k,\qquad k\ge0.
+\]
+\[
+E_1(z)=\Phi_e(z)R(z)=q.
+\]
+\[
+e_1[k]=\delta[k-1].
+\]
+\[
+y[k]=k-\delta[k-1].
+\]
+控制量等于控制器输出。将误差变换乘以控制器，得
+\[
+U(z)=\frac{q(2-q)(1-pq)}{(1-q)(\alpha+\beta q)}.
+\]
+为求各拍，分离稳态项。合并分子时用到
+\[
+\alpha+\beta=1-p.
+\]
+\[
+\begin{gathered}
+U(z)-\frac{q}{1-q}
+=\frac{q[(2-q)(1-pq)-(\alpha+\beta q)]}{(1-q)(\alpha+\beta q)}\\
+=\frac{q[(2-\alpha)-pq]}{\alpha+\beta q}.
+\end{gathered}
+\]
+记
+\[
+\rho=-\frac{\beta}{\alpha}.
+\]
+按几何级数展开。
+\[
+u[0]=0.
+\]
+\[
+u[1]=\frac2\alpha.
+\]
+\[
+u[k]=1+\frac{2-\alpha}{\alpha}\rho^{k-1}
+-\frac p\alpha\rho^{k-2},\qquad k\ge2.
+\]
+其中 $u[k]=e_2[k]$。三个带星号输入侧信号与输出采样信号均由对应样值生成冲激串。
+\[
+r^*(t)=\sum_{k=0}^\infty k\,\delta(t-k).
+\]
+\[
+e_1^*(t)=\delta(t-1).
+\]
+\[
+e_2^*(t)=\sum_{k=0}^\infty u[k]\delta(t-k).
+\]
+\[
+y^*(t)=\sum_{k=0}^\infty [k-\delta[k-1]]\delta(t-k).
+\]
+\[
+x(k+\tau)=u[k],\qquad 0\le\tau<1.
+\]
+\step{求连续输出并作图}
+以 $v$ 表示输出速度，以 $y_k$、$v_k$ 表示第 $k$ 拍的位移与速度。在每一拍内输入恒为 $u[k]$。
+\[
+0.1\dot v+v=u[k].
+\]
+\[
+v(k+\tau)=u[k]+(v_k-u[k])\ee^{-10\tau}.
+\]
+\[
+y(k+\tau)=y_k+u[k]\tau+\frac{v_k-u[k]}{10}(1-\ee^{-10\tau}).
+\]
+\[
+v_{k+1}=pv_k+(1-p)u[k].
+\]
+从 $y_0=v_0=0$ 递推，各段曲线与下图对应。误差从第 2 拍起在采样点为零，但控制量仍含非零衰减项，连续输出在此后仍有采样间误差。
+\begin{samepage}
+\begin{center}
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.23571cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,7)node[above,scale=.88]{$r^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[draw=gridline] (0,4) node[left,scale=.68]{$4$} -- (6.15,4);
+\draw[draw=gridline] (0,6) node[left,scale=.68]{$6$} -- (6.15,6);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (1,0)--(1,1);
+\draw[signal,draw=accent] (2,0)--(2,2);
+\draw[signal,draw=accent] (3,0)--(3,3);
+\draw[signal,draw=accent] (4,0)--(4,4);
+\draw[signal,draw=accent] (5,0)--(5,5);
+\draw[signal,draw=accent] (6,0)--(6,6);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=1.17857cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,1.4)node[above,scale=.88]{$e_1^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,1) node[left,scale=.68]{$1$} -- (6.15,1);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (1,0)--(1,1);
+\fill[accent] (2,0) circle[radius=1.15pt];
+\fill[accent] (3,0) circle[radius=1.15pt];
+\fill[accent] (4,0) circle[radius=1.15pt];
+\fill[accent] (5,0) circle[radius=1.15pt];
+\fill[accent] (6,0) circle[radius=1.15pt];
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.55cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,3)node[above,scale=.88]{$e_2^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,1) node[left,scale=.68]{$1$} -- (6.15,1);
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (1,0)--(1,2.22221);
+\draw[signal,draw=accent] (2,0)--(2,0.86422);
+\draw[signal,draw=accent] (3,0)--(3,1.01508);
+\draw[signal,draw=accent] (4,0)--(4,0.99833);
+\draw[signal,draw=accent] (5,0)--(5,1.00019);
+\draw[signal,draw=accent] (6,0)--(6,0.99998);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.55cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,3)node[above,scale=.88]{$x(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,1) node[left,scale=.68]{$1$} -- (6.15,1);
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[wave] (0,0) -| (1,2.22221) -| (2,0.86422) -| (3,1.01508) -| (4,0.99833) -| (5,1.00019) -| (6,0.99998);
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.23571cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,7)node[above,scale=.88]{$y^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[draw=gridline] (0,4) node[left,scale=.68]{$4$} -- (6.15,4);
+\draw[draw=gridline] (0,6) node[left,scale=.68]{$6$} -- (6.15,6);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\fill[accent] (1,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (2,0)--(2,2);
+\draw[signal,draw=accent] (3,0)--(3,3);
+\draw[signal,draw=accent] (4,0)--(4,4);
+\draw[signal,draw=accent] (5,0)--(5,5);
+\draw[signal,draw=accent] (6,0)--(6,6);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.23571cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,7)node[above,scale=.88]{$y(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[draw=gridline] (0,4) node[left,scale=.68]{$4$} -- (6.15,4);
+\draw[draw=gridline] (0,6) node[left,scale=.68]{$6$} -- (6.15,6);
+\draw[wave] plot coordinates {(0,0) (0.0625,0) (0.125,0) (0.1875,0) (0.25,0) (0.3125,0) (0.375,0) (0.4375,0) (0.5,0) (0.5625,0) (0.625,0) (0.6875,0) (0.75,0) (0.8125,0) (0.875,0) (0.9375,0) (1,0) (1.0625,0.03561) (1.125,0.11922) (1.1875,0.22852) (1.25,0.35157) (1.3125,0.48198) (1.375,0.61633) (1.4375,0.75279) (1.5,0.89038) (1.5625,1.02857) (1.625,1.16709) (1.6875,1.30578) (1.75,1.44456) (1.8125,1.58339) (1.875,1.72225) (1.9375,1.86112) (2,2) (2.0625,2.11712) (2.125,2.20491) (2.1875,2.27701) (2.25,2.3407) (2.3125,2.39989) (2.375,2.45668) (2.4375,2.51217) (2.5,2.56698) (2.5625,2.62142) (2.625,2.67566) (2.6875,2.7298) (2.75,2.78388) (2.8125,2.83793) (2.875,2.89196) (2.9375,2.94598) (3,3) (3.0625,3.05643) (3.125,3.11613) (3.1875,3.17756) (3.25,3.23993) (3.3125,3.30279) (3.375,3.36593) (3.4375,3.42921) (3.5,3.49256) (3.5625,3.55596) (3.625,3.61937) (3.6875,3.6828) (3.75,3.74624) (3.8125,3.80968) (3.875,3.87312) (3.9375,3.93656) (4,4) (4.0625,4.06317) (4.125,4.12599) (4.1875,4.1886) (4.25,4.25112) (4.3125,4.31358) (4.375,4.37601) (4.4375,4.43842) (4.5,4.50083) (4.5625,4.56323) (4.625,4.62562) (4.6875,4.68802) (4.75,4.75042) (4.8125,4.81281) (4.875,4.87521) (4.9375,4.9376) (5,5) (5.0625,5.06243) (5.125,5.12489) (5.1875,5.18738) (5.25,5.24988) (5.3125,5.31238) (5.375,5.37489) (5.4375,5.4374) (5.5,5.49991) (5.5625,5.56242) (5.625,5.62493) (5.6875,5.68744) (5.75,5.74995) (5.8125,5.81247) (5.875,5.87498) (5.9375,5.93749) (6,6)};
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\end{center}
+\captiontext{7-15 六种信号。冲激箭头高度表示权重，连续输出按分段解析式绘制。}
+\end{samepage}
+\knowledge{最少拍的对象是指定输入下的采样误差。斜坡所需的二阶误差因子决定最短解的基本形式。有保持器时，连续输出必须由每一拍内的微分方程计算。}{7.7 第 2–4 部分与 9.4.4}
+
+\problem{7-16}{无纹波的最少拍控制}{第 7 章\quad 线性离散控制系统}
+\step{在最少拍约束上加入无纹波条件}
+对象模型仍为
+\[
+G(z)=\frac{q(\alpha+\beta q)}{(1-q)(1-pq)},\qquad q=z^{-1}.
+\]
+其中 $p$、$\alpha$、$\beta$ 沿用 7-15 的定义。为使控制量有限拍后精确成为维持斜坡所需的常数，保留对象的圆内零点因子。令
+\[
+\Phi(q)=q(\alpha+\beta q)(c+dq).
+\]
+斜坡要求误差函数含 $(1-q)^2$，所以闭环函数需同时满足
+\[
+\Phi(1)=1.
+\]
+\[
+\Phi'(1)=0.
+\]
+若补偿多项式只取一个常数 $c$，这两个条件分别变为
+\[
+(\alpha+\beta)c=1.
+\]
+\[
+(\alpha+2\beta)c=0.
+\]
+二者不相容，因此至少要补一个一次因子。
+\step{由两个条件联立系数}
+记
+\[
+S=\alpha+\beta=1-p.
+\]
+将 $q$ 取为 1，分别计算闭环函数值和一阶导数。
+\[
+S(c+d)=1.
+\]
+\[
+(\alpha+2\beta)(c+d)+Sd=0.
+\]
+\[
+d=-\frac{\alpha+2\beta}{S^2}.
+\]
+\[
+c=\frac1S-d=\frac{2\alpha+3\beta}{S^2}.
+\]
+由于误差函数是三次多项式，其常数项为 1，且含 $(1-q)^2$，故可写成
+\[
+\Phi_e(q)=(1-q)^2(1+\lambda q).
+\]
+比较最高次项得到
+\[
+\lambda=-\beta d.
+\]
+于是数字控制器为
+\[
+\begin{gathered}
+D(z)=\frac{\Phi}{G\Phi_e}\\
+=\frac{q(\alpha+\beta q)(c+dq)(1-q)(1-pq)}
+{q(\alpha+\beta q)(1-q)^2(1+\lambda q)}\\
+=\boxed{\frac{(c+dq)(1-pq)}{(1-q)(1+\lambda q)}}.
+\end{gathered}
+\]
+\step{求误差、控制量与采样输出}
+\[
+E_1(z)=\Phi_e(z)R(z)=q+\lambda q^2.
+\]
+\[
+e_1[k]=\delta[k-1]+\lambda\delta[k-2].
+\]
+\[
+y[k]=k-\delta[k-1]-\lambda\delta[k-2].
+\]
+\[
+U(z)=D(z)E_1(z)=\frac{q(c+dq)(1-pq)}{1-q}.
+\]
+\[
+U(z)=(cq+(d-pc)q^2-pd q^3)(1+q+q^2+\cdots).
+\]
+累加各拍系数得到
+\[
+u[0]=0.
+\]
+\[
+u[1]=c.
+\]
+\[
+u[2]=(1-p)c+d.
+\]
+\[
+u[k]=(1-p)(c+d)=1,\qquad k\ge3.
+\]
+\[
+r^*(t)=\sum_{k=0}^{\infty}k\,\delta(t-k).
+\]
+\[
+e_1^*(t)=\delta(t-1)+\lambda\delta(t-2).
+\]
+\[
+e_2^*(t)=\sum_{k=0}^{\infty}u[k]\delta(t-k).
+\]
+\[
+y^*(t)=\sum_{k=0}^{\infty}y[k]\delta(t-k).
+\]
+\[
+x(k+\tau)=u[k],\qquad 0\le\tau<1.
+\]
+\step{验算采样点之间也恰好跟踪}
+在每个保持区间，速度和位移满足与 7-15 相同的分段方程。
+\[
+v_{k+1}=pv_k+Su[k].
+\]
+\[
+y(k+\tau)=y_k+u[k]\tau+\frac{v_k-u[k]}{10}(1-\ee^{-10\tau}).
+\]
+从 $v_0=0$ 依次递推，可得
+\[
+v_1=0.
+\]
+\[
+v_2=Sc.
+\]
+\[
+v_3=pSc+S(Sc+d)=S(c+d)=1.
+\]
+已知 $y_3=3$，而第 3 拍及以后 $u[k]=1$。因此从该时刻起速度保持 1，连续输出精确为
+\[
+\boxed{y(t)=t,\qquad t\ge3\ \mathrm{s}.}
+\]
+\begin{samepage}
+\begin{center}
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.23571cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,7)node[above,scale=.88]{$r^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[draw=gridline] (0,4) node[left,scale=.68]{$4$} -- (6.15,4);
+\draw[draw=gridline] (0,6) node[left,scale=.68]{$6$} -- (6.15,6);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (1,0)--(1,1);
+\draw[signal,draw=accent] (2,0)--(2,2);
+\draw[signal,draw=accent] (3,0)--(3,3);
+\draw[signal,draw=accent] (4,0)--(4,4);
+\draw[signal,draw=accent] (5,0)--(5,5);
+\draw[signal,draw=accent] (6,0)--(6,6);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=1.17857cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,1.4)node[above,scale=.88]{$e_1^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,1) node[left,scale=.68]{$1$} -- (6.15,1);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (1,0)--(1,1);
+\draw[signal,draw=accent] (2,0)--(2,0.10995);
+\fill[accent] (3,0) circle[radius=1.15pt];
+\fill[accent] (4,0) circle[radius=1.15pt];
+\fill[accent] (5,0) circle[radius=1.15pt];
+\fill[accent] (6,0) circle[radius=1.15pt];
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.55cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,3)node[above,scale=.88]{$e_2^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,1) node[left,scale=.68]{$1$} -- (6.15,1);
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (1,0)--(1,2.10005);
+\draw[signal,draw=accent] (2,0)--(2,0.99995);
+\draw[signal,draw=accent] (3,0)--(3,1);
+\draw[signal,draw=accent] (4,0)--(4,1);
+\draw[signal,draw=accent] (5,0)--(5,1);
+\draw[signal,draw=accent] (6,0)--(6,1);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.55cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,3)node[above,scale=.88]{$x(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,1) node[left,scale=.68]{$1$} -- (6.15,1);
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[wave] (0,0) -| (1,2.10005) -| (2,0.99995) -| (3,1) -| (4,1) -| (5,1) -| (6,1);
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.23571cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,7)node[above,scale=.88]{$y^*(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[draw=gridline] (0,4) node[left,scale=.68]{$4$} -- (6.15,4);
+\draw[draw=gridline] (0,6) node[left,scale=.68]{$6$} -- (6.15,6);
+\fill[accent] (0,0) circle[radius=1.15pt];
+\fill[accent] (1,0) circle[radius=1.15pt];
+\draw[signal,draw=accent] (2,0)--(2,1.89005);
+\draw[signal,draw=accent] (3,0)--(3,3);
+\draw[signal,draw=accent] (4,0)--(4,4);
+\draw[signal,draw=accent] (5,0)--(5,5);
+\draw[signal,draw=accent] (6,0)--(6,6);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=0.23571cm]
+\draw[signal](-.25,0)--(6.34,0)node[right,scale=.76]{$t/\mathrm{s}$};
+\draw[signal](0,-.16)--(0,7)node[above,scale=.88]{$y(t)$};
+\foreach \k in {0,1,...,6}{\node[below,scale=.70] at (\k,0){\k};}
+\draw[draw=gridline] (0,2) node[left,scale=.68]{$2$} -- (6.15,2);
+\draw[draw=gridline] (0,4) node[left,scale=.68]{$4$} -- (6.15,4);
+\draw[draw=gridline] (0,6) node[left,scale=.68]{$6$} -- (6.15,6);
+\draw[wave] plot coordinates {(0,0) (0.0625,0) (0.125,0) (0.1875,0) (0.25,0) (0.3125,0) (0.375,0) (0.4375,0) (0.5,0) (0.5625,0) (0.625,0) (0.6875,0) (0.75,0) (0.8125,0) (0.875,0) (0.9375,0) (1,0) (1.0625,0.03366) (1.125,0.11267) (1.1875,0.21596) (1.25,0.33225) (1.3125,0.45549) (1.375,0.58245) (1.4375,0.71141) (1.5,0.84143) (1.5625,0.97203) (1.625,1.10293) (1.6875,1.234) (1.75,1.36515) (1.8125,1.49635) (1.875,1.62757) (1.9375,1.75881) (2,1.89005) (2.0625,2.00367) (2.125,2.09353) (2.1875,2.17068) (2.25,2.24101) (2.3125,2.30771) (2.375,2.37245) (2.4375,2.43615) (2.5,2.49929) (2.5625,2.56213) (2.625,2.62481) (2.6875,2.68741) (2.75,2.74996) (2.8125,2.81248) (2.875,2.87499) (2.9375,2.9375) (3,3) (3.0625,3.0625) (3.125,3.125) (3.1875,3.1875) (3.25,3.25) (3.3125,3.3125) (3.375,3.375) (3.4375,3.4375) (3.5,3.5) (3.5625,3.5625) (3.625,3.625) (3.6875,3.6875) (3.75,3.75) (3.8125,3.8125) (3.875,3.875) (3.9375,3.9375) (4,4) (4.0625,4.0625) (4.125,4.125) (4.1875,4.1875) (4.25,4.25) (4.3125,4.3125) (4.375,4.375) (4.4375,4.4375) (4.5,4.5) (4.5625,4.5625) (4.625,4.625) (4.6875,4.6875) (4.75,4.75) (4.8125,4.8125) (4.875,4.875) (4.9375,4.9375) (5,5) (5.0625,5.0625) (5.125,5.125) (5.1875,5.1875) (5.25,5.25) (5.3125,5.3125) (5.375,5.375) (5.4375,5.4375) (5.5,5.5) (5.5625,5.5625) (5.625,5.625) (5.6875,5.6875) (5.75,5.75) (5.8125,5.8125) (5.875,5.875) (5.9375,5.9375) (6,6)};
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\end{center}
+\captiontext{7-16 六种信号。冲激箭头高度表示权重，连续输出从第 3 拍起与斜坡重合。}
+\end{samepage}
+\knowledge{无纹波设计要检查保持器输入是否已进入所需的稳态序列，并用连续对象核对采样间的状态。此题对斜坡跟踪，控制量需稳定在 1。还要验证第 3 拍时位置与速度均正确。}{7.7 第 3–4 部分与 9.4.4}

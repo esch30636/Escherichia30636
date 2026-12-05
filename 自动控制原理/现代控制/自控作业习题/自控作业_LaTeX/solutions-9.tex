@@ -1,0 +1,428 @@
+\problem{9-4}{对角线标准形与状态变量图}{第 9 章\quad 状态空间分析与综合}
+\step{从微分方程求传递函数}
+零初态下，对微分方程逐项作拉氏变换。
+\[
+(s^3+6s^2+11s+6)Y(s)=6U(s).
+\]
+\[
+G(s)=\frac{6}{s^3+6s^2+11s+6}
+=\frac{6}{(s+1)(s+2)(s+3)}.
+\]
+\step{按不同极点做并联分解}
+设三个简单极点的留数分别为 $r_1,r_2,r_3$。乘去对应一次因子，再代入该极点。
+\[
+r_1=\frac6{(-1+2)(-1+3)}=3.
+\]
+\[
+r_2=\frac6{(-2+1)(-2+3)}=-6.
+\]
+\[
+r_3=\frac6{(-3+1)(-3+2)}=3.
+\]
+\[
+G(s)=\frac3{s+1}-\frac6{s+2}+\frac3{s+3}.
+\]
+令每个未加权的一阶支路输出为一个状态。
+\[
+X_i(s)=\frac{U(s)}{s+i},\qquad i=1,2,3.
+\]
+\[
+sX_i(s)=-iX_i(s)+U(s).
+\]
+换回时域并把三个输出支路按留数加权。
+\[
+\boxed{\dot x=
+\begin{bmatrix}-1&0&0\\0&-2&0\\0&0&-3\end{bmatrix}x+
+\begin{bmatrix}1\\1\\1\end{bmatrix}u.}
+\]
+\[
+\boxed{y=\begin{bmatrix}3&-6&3\end{bmatrix}x,\qquad D=0.}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+\step{绘制状态变量图}
+每个加法器先形成该状态的导数，积分器输出是该状态。三个加权状态送入最后的求和点。
+
+\begin{center}
+\begin{tikzpicture}[x=1.11cm,y=1cm]
+\node[sum](out) at (9.4,-1.48){$\Sigma$};
+\draw[wire](-.55,-1.48)node[left]{$u$}--(.5,-1.48) (.5,0)--(.5,-2.96);
+\foreach \i/\y/\coef/\dir in {1/0/3/north,2/-1.48/-6/west,3/-2.96/3/south}{
+  \node[sum](s\i) at (1.65,\y){$\Sigma$};
+  \node[box](int\i) at (3.44,\y){$1/s$};
+  \node[box](fb\i) at (3.44,{\y-.83}){$-\i$};
+  \node[box](gain\i) at (7,\y){$\coef$};
+  \node[point] at (.5,\y){};
+  \draw[signal](.5,\y)--(s\i);
+  \draw[signal](s\i)--(int\i);
+  \draw[signal](int\i)--(gain\i);
+  \node[point] at (5.2,\y){};
+  \node[above] at (5.2,\y){$x_\i$};
+  \draw[signal](5.2,\y)|-(fb\i.east);
+  \draw[signal](fb\i.west)-|(s\i.south);
+  \ifnum\i=2
+  \draw[signal](gain\i.east)--(out.west);
+  \else
+  \draw[signal](gain\i.east)-|(out.\dir);
+  \fi
+}
+\draw[signal](out)--(10.9,-1.48)node[right]{$y$};
+\end{tikzpicture}
+\end{center}
+\captiontext{9-4 三个并联的一阶积分支路}
+
+\knowledge{简单互异极点可直接做部分分式并联实现。对角元是各支路极点，输出权重是对应留数。画状态变量图时应让积分器输出对应状态。}{9.3.3–9.3.5}
+\end{minipage}
+
+\problem{9-5}{可控标准形与可观测标准形}{第 9 章\quad 状态空间分析与综合}
+\step{可控标准形}
+取中间信号 $W$，把分母和分子分开。
+\[
+W(s)=\frac{U(s)}{s^2+5s+6}.
+\]
+\[
+Y(s)=(s+6)W(s).
+\]
+由分母多项式与分子多项式分别得到
+\[
+\ddot w+5\dot w+6w=u.
+\]
+\[
+y=\dot w+6w.
+\]
+依次选中间信号及其导数作为状态。
+\[
+x_1=w.
+\]
+\[
+x_2=\dot w.
+\]
+于是
+\[
+\dot x_1=x_2.
+\]
+\[
+\dot x_2=-6x_1-5x_2+u.
+\]
+\[
+y=6x_1+x_2.
+\]
+\[
+\boxed{\dot x=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}x+\begin{bmatrix}0\\1\end{bmatrix}u.}
+\]
+\[
+\boxed{y=\begin{bmatrix}6&1\end{bmatrix}x,\qquad D=0.}
+\]
+\step{可观测标准形}
+对偶实现将 $A_c$ 转置并交换输入、输出矩阵的位置。在单输入、单输出时，传递函数为标量，其转置保持原值。
+\[
+C_o(sI-A_o)^{-1}B_o
+=B_c^{\mathsf T}(sI-A_c^{\mathsf T})^{-1}C_c^{\mathsf T}
+=\bigl[C_c(sI-A_c)^{-1}B_c\bigr]^{\mathsf T}.
+\]
+\[
+\boxed{\dot z=\begin{bmatrix}0&-6\\1&-5\end{bmatrix}z+\begin{bmatrix}6\\1\end{bmatrix}u.}
+\]
+\[
+\boxed{y=\begin{bmatrix}0&1\end{bmatrix}z,\qquad D=0.}
+\]
+\step{把可观测形式代回}
+零初态变换后由第二条方程解出 $Z_1$。
+\[
+sZ_1=-6Z_2+6U.
+\]
+\[
+Z_1=(s+5)Z_2-U.
+\]
+\[
+s[(s+5)Z_2-U]=-6Z_2+6U.
+\]
+\[
+(s^2+5s+6)Z_2=(s+6)U.
+\]
+$Y=Z_2$，故得到题给传递函数。
+\knowledge{可控标准形的分母系数进入伴随矩阵，分子系数进入输出组合。可观测标准形可用对偶关系构造。两种标准形可以有不同的状态坐标。}{9.3.5 从传递函数直接写标准型、9.5.3}
+
+\problem{9-8}{坐标变换到可控标准形}{第 9 章\quad 状态空间分析与综合}
+\step{先检查可控性}
+\[
+AB=\begin{bmatrix}1&2\\-4&-3\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}
+=\begin{bmatrix}5\\-10\end{bmatrix}.
+\]
+\[
+Q_c=[\,B\ \ AB\,]=\begin{bmatrix}1&5\\2&-10\end{bmatrix}.
+\]
+\[
+\det Q_c=-10-10=-20\ne0.
+\]
+完全可控，故能通过非奇异坐标变换得到二阶可控标准形。
+\step{确定目标伴随矩阵与坐标变换}
+\[
+\det(sI-A)=(s-1)(s+3)+8=s^2+2s+5.
+\]
+\[
+A_c=\begin{bmatrix}0&1\\-5&-2\end{bmatrix}.
+\]
+\[
+B_c=\begin{bmatrix}0\\1\end{bmatrix}.
+\]
+定义新坐标与变换矩阵。
+\[
+x=Pz.
+\]
+\[
+P=[\,p_1\ \ p_2\,].
+\]
+从输入矩阵的变换关系得到
+\[
+PB_c=B\quad\Longrightarrow\quad p_2=B.
+\]
+比较 $AP$ 与 $PA_c$ 的第二列，得到
+\[
+Ap_2=p_1-2p_2.
+\]
+\[
+p_1=AB+2B=\begin{bmatrix}7\\-6\end{bmatrix}.
+\]
+\[
+P=\begin{bmatrix}7&1\\-6&2\end{bmatrix},\qquad \det P=20.
+\]
+\[
+P^{-1}=\frac1{20}\begin{bmatrix}2&-1\\6&7\end{bmatrix}.
+\]
+\step{计算并验算矩阵}
+\[
+AP=\begin{bmatrix}-5&5\\-10&-10\end{bmatrix}.
+\]
+\[
+P^{-1}AP=\frac1{20}\begin{bmatrix}0&20\\-100&-40\end{bmatrix}
+=\begin{bmatrix}0&1\\-5&-2\end{bmatrix}.
+\]
+\[
+P^{-1}B=\frac1{20}\begin{bmatrix}2-2\\6+14\end{bmatrix}
+=\begin{bmatrix}0\\1\end{bmatrix}.
+\]
+\[
+CP=\begin{bmatrix}7-6&1+2\end{bmatrix}=\begin{bmatrix}1&3\end{bmatrix}.
+\]
+\[
+\boxed{\dot z=\begin{bmatrix}0&1\\-5&-2\end{bmatrix}z+\begin{bmatrix}0\\1\end{bmatrix}u.}
+\]
+\[
+\boxed{y=\begin{bmatrix}1&3\end{bmatrix}z,\qquad z=P^{-1}x.}
+\]
+\knowledge{对已有状态模型，“变换为标准形”要给出非奇异坐标变换。选定 $x=Pz$ 后，状态矩阵、输入矩阵、输出矩阵分别按 $P^{-1}AP$、$P^{-1}B$、$CP$ 变换。}{9.3.5 与 9.5.1.3}
+
+\problem{9-9}{从状态方程求传递函数}{第 9 章\quad 状态空间分析与综合}
+\step{展开状态方程并变换}
+\[
+\dot x_1=-x_1+x_3.
+\]
+\[
+\dot x_2=x_1-2x_2.
+\]
+\[
+\dot x_3=-3x_3+u.
+\]
+\[
+y=x_1+x_2.
+\]
+取零初态后，对每行作拉氏变换并移项。
+\[
+(s+1)X_1=X_3.
+\]
+\[
+(s+2)X_2=X_1.
+\]
+\[
+(s+3)X_3=U.
+\]
+\step{沿输入到输出逐级代入}
+\[
+X_3=\frac{U}{s+3}.
+\]
+\[
+X_1=\frac{U}{(s+1)(s+3)}.
+\]
+\[
+X_2=\frac{U}{(s+1)(s+2)(s+3)}.
+\]
+\[
+\begin{gathered}
+\frac{Y}{U}
+=\frac{X_1+X_2}{U}\\
+=\frac{1}{(s+1)(s+3)}
++\frac{1}{(s+1)(s+2)(s+3)}\\
+=\frac{(s+2)+1}{(s+1)(s+2)(s+3)}\\
+=\boxed{\frac{1}{(s+1)(s+2)}}.
+\end{gathered}
+\]
+这里约消了 $s+3$。例如取 $v=[1,-1,-2]^{\mathsf T}$，矩阵乘法给出
+\[
+Av=\begin{bmatrix}-3\\3\\6\end{bmatrix}=-3v.
+\]
+\[
+Cv=1-1=0.
+\]
+所以 $-3$ 模态在输出中不可观测。
+\knowledge{求传递函数要先令初态为零。逐行消元等同于求解 $(sI-A)X=BU$ 后计算 $CX$。约消的模态仍属于原状态模型。}{9.3.3 与 9.5.2.2}
+
+\problem{9-10}{三种方法求矩阵指数}{第 9 章\quad 状态空间分析与综合}
+\[
+A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}.
+\]
+\[
+\det(sI-A)=s(s+3)+2=(s+1)(s+2).
+\]
+\step{方法一：线性变换法}
+把两个特征值分别代入特征向量方程，得到
+\[
+\lambda=-1:\quad p_1+p_2=0.
+\]
+\[
+\lambda=-2:\quad 2p_1+p_2=0.
+\]
+分别取向量 $(1,-1)^{\mathsf T}$ 和 $(1,-2)^{\mathsf T}$。
+\[
+P=\begin{bmatrix}1&1\\-1&-2\end{bmatrix},\qquad
+P^{-1}=\begin{bmatrix}2&1\\-1&-1\end{bmatrix}.
+\]
+\[
+P^{-1}AP=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}.
+\]
+\[
+\begin{gathered}
+\ee^{At}
+=P\begin{bmatrix}\ee^{-t}0\\0\ee^{-2t}\end{bmatrix}P^{-1}\\
+=\begin{bmatrix}\ee^{-t}\ee^{-2t}\\-\ee^{-t}-2\ee^{-2t}\end{bmatrix}
+\begin{bmatrix}21\\-1-1\end{bmatrix}\\
+=\boxed{\begin{bmatrix}
+2\ee^{-t}-\ee^{-2t}\ee^{-t}-\ee^{-2t}\\
+-2\ee^{-t}+2\ee^{-2t}-\ee^{-t}+2\ee^{-2t}
+\end{bmatrix}}.
+\end{gathered}
+\]
+\step{方法二：拉普拉斯变换法}
+设 $\Phi(t)=\ee^{At}$。将 $\dot\Phi=A\Phi$ 变换，并代入 $\Phi(0)=I$。
+\[
+s\Lap\{\Phi\}-I=A\Lap\{\Phi\}.
+\]
+\[
+\Lap\{\Phi\}=(sI-A)^{-1}.
+\]
+\[
+sI-A=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}.
+\]
+\[
+(sI-A)^{-1}=\frac1{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}.
+\]
+依次乘以 $(s+1)$ 和 $(s+2)$ 并在各自的极点代值，可一次求出整块留数矩阵。
+\[
+\lim_{s\to-1}(s+1)(sI-A)^{-1}=\begin{bmatrix}2&1\\-2&-1\end{bmatrix}.
+\]
+\[
+\lim_{s\to-2}(s+2)(sI-A)^{-1}=\begin{bmatrix}-1&-1\\2&2\end{bmatrix}.
+\]
+逐项反变换。
+\[
+\ee^{At}=\ee^{-t}\begin{bmatrix}2&1\\-2&-1\end{bmatrix}
++\ee^{-2t}\begin{bmatrix}-1&-1\\2&2\end{bmatrix}.
+\]
+\step{方法三：幂级数法，用凯莱–哈密顿定理降幂}
+代入特征多项式得到
+\[
+A^2+3A+2I=0.
+\]
+将 $s^m$ 除以 $(s+1)(s+2)$，余式设为 $\alpha_m+\beta_m s$。在 $s=-1$、$-2$ 处，商乘除数的项为零。
+\[
+\alpha_m-\beta_m=(-1)^m.
+\]
+\[
+\alpha_m-2\beta_m=(-2)^m.
+\]
+\[
+\beta_m=(-1)^m-(-2)^m.
+\]
+\[
+\alpha_m=2(-1)^m-(-2)^m.
+\]
+取 $s=A$ 时，凯莱–哈密顿定理保证只有余式保留。
+\[
+A^m=(-1)^m(A+2I)-(-2)^m(A+I).
+\]
+\[
+\begin{gathered}
+\ee^{At}
+=\sum_{m=0}^\infty\frac{t^mA^m}{m!}\\
+=(A+2I)\sum_{m=0}^\infty\frac{(-t)^m}{m!}
+ -(A+I)\sum_{m=0}^\infty\frac{(-2t)^m}{m!}\\
+=(A+2I)\ee^{-t}-(A+I)\ee^{-2t}.
+\end{gathered}
+\]
+展开后与前两法一致。验算初值及初始导数：
+\[
+\Phi(0)=(A+2I)-(A+I)=I.
+\]
+\[
+\dot\Phi(0)=-(A+2I)+2(A+I)=A.
+\]
+\knowledge{互异特征值时可优先对角化。需要避开求特征向量时，可以对 $(sI-A)^{-1}$ 取反变换。幂级数降幂依赖特征多项式，使无限级数只保留有限种矩阵幂。}{9.4.2–9.4.3 与 9.5.1.2}
+
+\problem{9-11}{齐次状态方程求解}{第 9 章\quad 状态空间分析与综合}
+\step{保留初值作拉氏变换}
+齐次线性定常系统的解为
+\[
+x(t)=\ee^{At}x(0).
+\]
+这里用拉氏变换法直接求 $X(s)$。
+\[
+sX(s)-x(0)=AX(s).
+\]
+\[
+X(s)=(sI-A)^{-1}x(0).
+\]
+\[
+sI-A=\begin{bmatrix}s&-1\\3&s+2\end{bmatrix}.
+\]
+\[
+\det(sI-A)=s(s+2)+3=s^2+2s+3=(s+1)^2+2.
+\]
+\[
+\begin{gathered}
+X(s)=\frac1{(s+1)^2+2}
+\begin{bmatrix}s+21\\-3s\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}\\
+=\frac1{(s+1)^2+2}\begin{bmatrix}s+1\\-(s+1)-2\end{bmatrix}.
+\end{gathered}
+\]
+\step{按移位后的正弦和余弦反变换}
+\[
+\Lap\{\ee^{-t}\cos(\sqrt2t)\}
+=\frac{s+1}{(s+1)^2+2}.
+\]
+\[
+\Lap\{\ee^{-t}\sin(\sqrt2t)\}
+=\frac{\sqrt2}{(s+1)^2+2}.
+\]
+\[
+X_1(s)=\frac{s+1}{(s+1)^2+2}.
+\]
+\[
+X_2(s)=-\frac{s+1}{(s+1)^2+2}
+-\sqrt2\,\frac{\sqrt2}{(s+1)^2+2}.
+\]
+\[
+\boxed{x(t)=\ee^{-t}
+\begin{bmatrix}
+\cos(\sqrt2t)\\
+-\cos(\sqrt2t)-\sqrt2\sin(\sqrt2t)
+\end{bmatrix},\qquad t\ge0.}
+\]
+\step{核对初始条件和方程}
+\[
+x(0)=\begin{bmatrix}1\\-1\end{bmatrix}.
+\]
+第一分量求导得到第二分量。第二分量的导数为
+\[
+\dot x_2(t)=\ee^{-t}\bigl[-\cos(\sqrt2t)+2\sqrt2\sin(\sqrt2t)\bigr].
+\]
+直接组合 $-3x_1-2x_2$ 得到同一个结果，故解满足两条原状态方程。
+\knowledge{齐次状态响应完全由初态激发。拉氏变换中的 $x(0)$ 必须保留。此题的一对共轭极点使两个状态分量都含有指数衰减的正弦或余弦。}{9.4.1 与 9.4.3}
