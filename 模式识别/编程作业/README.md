@@ -1,9 +1,23 @@
 # 模式识别编程作业（Python 实现）
 
 本目录把 `D:\Repositories\Escherichia30636\模式识别` 下各次作业 docx 中的**编程题**
-全部用 Python 实现，文件以「讲义号_题号」命名。每个脚本可独立运行，运行后在
-`results/` 下保存图与表格，并在控制台打印题目要求的结果（迭代过程、正确率、
-支撑向量、概率值等）。
+全部用 Python 实现，按讲义分成 8 个文件夹（L1、L2、L3、L4-1、L4-2、L5、L6、L7-8），
+文件以「讲义号_题号」命名。每个脚本可独立运行，运行后在**本文件夹的** `results/`
+下保存图与表格，并在控制台打印题目要求的结果（迭代过程、正确率、支撑向量、
+概率值等）。L1 绪论只有理论题，没有编程作业。
+
+```
+编程作业/
+├── L1/            说明.txt（无编程题）
+├── L2/            L2_编程1~4 + results/
+├── L3/            L3_编程1~5 + results/
+├── L4-1/          L4-1_编程1~2 + results/
+├── L4-2/          L4-2_编程1~2 + results/
+├── L5/            L5_编程1~4 + results/
+├── L6/            L6_编程1~2、mnist_loader.py、data/MNIST + results/
+├── L7-8/          L7-8_编程1~2、mnist_loader.py、data/MNIST + results/
+└── README.md
+```
 
 ## 运行环境（统一一个 conda 环境：`pr`）
 
@@ -20,9 +34,9 @@ pillow 13.0.0、torch 2.15.0+cpu、cvxopt 1.3.3。**所有脚本都只用这一�
 
 ```bash
 conda activate pr
-python L2_编程2_高斯数据实验.py
+python L2/L2_编程2_高斯数据实验.py
 # 或不激活环境直接用解释器全路径：
-D:\Applications\Anaconda3\envs\pr\python.exe L2_编程2_高斯数据实验.py
+D:\Applications\Anaconda3\envs\pr\python.exe L2\L2_编程2_高斯数据实验.py
 ```
 
 说明：
@@ -58,8 +72,9 @@ D:\Applications\Anaconda3\envs\pr\python.exe L2_编程2_高斯数据实验.py
 | L7-8神经网络与深度学习作业 | 编程1（IRIS 自设计神经网络讨论） | `L7-8_编程1_IRIS神经网络.py` |
 | L7-8神经网络与深度学习作业 | 编程2（LeNet on MNIST，10 epoch） | `L7-8_编程2_MNIST_LeNet.py` |
 
-辅助模块（非题目）：`mnist_loader.py` —— MNIST idx.gz 读取/自动下载，被
-`L6_编程2`、`L7-8_编程2` 共用。
+辅助模块（非题目）：`mnist_loader.py` —— MNIST idx.gz 读取/自动下载，在 `L6/` 和
+`L7-8/` 各放一份，供各自的编程 2 使用；数据默认读自本文件夹 `data/MNIST`（缺失
+自动下载）。
 
 ## 实现要点
 
