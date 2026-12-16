@@ -1,0 +1,31 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@deepseek-ai/dsh-client-ui-commands": "0.2.1-rc.2",
+    "@kenz1117/dsh-ui-usage-billing": "1.5.0",
+    "dsh-codex-effort-slider": "github:Microqian2th/dsh-codex-effort-slider#d8d7d7aa1f7aef2ed34442da1c9072784a5ecbcd",
+    "dsh-dream-skin": "10.26.1",
+    "dsh-memory-evolve": "git+https://github.com/csyangwen/dsh-memory-evolve.git",
+    "dsh-usage-stats": "github:Make0209/dsh-usage-stats",
+    "dshmarket": "git+https://github.com/dsh-market/dsh-market.git"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-desktop-host",
+        "dsh-dream-skin",
+        "dshmarket",
+        "dsh-memory-evolve",
+        "@kenz1117/dsh-ui-usage-billing",
+        "dsh-usage-stats",
+        "dsh-codex-effort-slider",
+        "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-inspector-profile"
+      ]
+    }
+  }
+}
