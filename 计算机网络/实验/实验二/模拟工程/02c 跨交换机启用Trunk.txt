@@ -1,0 +1,58 @@
+﻿PC0  192.168.1.11  255.255.255.0  GW 0.0.0.0
+PC1  192.168.1.12  255.255.255.0  GW 0.0.0.0
+PC2  192.168.1.13  255.255.255.0  GW 0.0.0.0
+PC3  192.168.1.14  255.255.255.0  GW 0.0.0.0
+
+! switchA
+enable
+configure terminal
+hostname switchA
+!
+vlan 10
+ name vlan10
+!
+vlan 20
+ name vlan20
+!
+interface FastEthernet0/1
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+end
+write memory
+
+! switchB
+enable
+configure terminal
+hostname switchB
+!
+vlan 10
+ name vlan10
+!
+vlan 20
+ name vlan20
+!
+interface FastEthernet0/1
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+end
+write memory
