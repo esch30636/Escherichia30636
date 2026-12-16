@@ -1,0 +1,123 @@
+﻿Finance  172.16.1.130  255.255.255.224  GW 172.16.1.129
+Academic  172.16.1.162  255.255.255.224  GW 172.16.1.161
+Equipment  172.16.1.66  255.255.255.192  GW 172.16.1.65
+Lab  172.16.0.2  255.255.255.0  GW 172.16.0.1
+Dorm  172.16.1.2  255.255.255.192  GW 172.16.1.1
+Logistics  172.16.1.194  255.255.255.224  GW 172.16.1.193
+External  198.51.100.10  255.255.255.0  GW 198.51.100.1
+
+! Core
+enable
+configure terminal
+hostname Core
+!
+vlan 10
+ name vlan10
+!
+vlan 20
+ name vlan20
+!
+vlan 30
+ name vlan30
+!
+vlan 40
+ name vlan40
+!
+vlan 50
+ name vlan50
+!
+vlan 60
+ name vlan60
+!
+interface FastEthernet0/1
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+!
+end
+write memory
+
+! Edge
+enable
+configure terminal
+hostname Edge
+!
+interface GigabitEthernet0/0
+ no shutdown
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 172.16.1.129 255.255.255.224
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 172.16.1.161 255.255.255.224
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 172.16.1.65 255.255.255.192
+!
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 172.16.0.1 255.255.255.0
+!
+interface GigabitEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 172.16.1.1 255.255.255.192
+!
+interface GigabitEthernet0/0.60
+ encapsulation dot1Q 60
+ ip address 172.16.1.193 255.255.255.224
+!
+interface GigabitEthernet0/1
+ ip address 192.0.2.1 255.255.255.252
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 192.0.2.2
+end
+write memory
+
+! ISP
+enable
+configure terminal
+hostname ISP
+!
+interface GigabitEthernet0/0
+ ip address 192.0.2.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+!
+ip route 172.16.0.0 255.255.254.0 192.0.2.1
+end
+write memory

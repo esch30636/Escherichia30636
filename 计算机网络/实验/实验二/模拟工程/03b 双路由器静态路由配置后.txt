@@ -1,0 +1,53 @@
+﻿PCA  10.100.110.10  255.255.255.0  GW 10.100.110.1
+PCB  10.100.120.11  255.255.255.0  GW 10.100.120.1
+
+! SWA
+enable
+configure terminal
+hostname SWA
+!
+end
+write memory
+
+! RouterA
+enable
+configure terminal
+hostname RouterA
+!
+interface FastEthernet0/0
+ ip address 10.100.110.1 255.255.255.0
+ no shutdown
+!
+interface Serial0/0/0
+ ip address 192.10.1.1 255.255.255.0
+ clock rate 800000
+ no shutdown
+!
+ip route 10.100.120.0 255.255.255.0 192.10.1.2
+end
+write memory
+
+! SWB
+enable
+configure terminal
+hostname SWB
+!
+end
+write memory
+
+! RouterB
+enable
+configure terminal
+hostname RouterB
+!
+interface FastEthernet0/0
+ ip address 10.100.120.1 255.255.255.0
+ no shutdown
+!
+interface Serial0/0/0
+ ip address 192.10.1.2 255.255.255.0
+ no shutdown
+!
+ip route 10.100.110.0 255.255.255.0 192.10.1.1
+end
+write memory
