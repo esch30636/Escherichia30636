@@ -1,0 +1,14 @@
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+
+allowBuilds:
+  dshmarket@https://codeload.github.com/dsh-market/dsh-market/tar.gz/328d7567f066816a948f2f8dc2718e4c08bb11c6: true
+  dshmarket@git+https://github.com/dsh-market/dsh-market.git#328d7567f066816a948f2f8dc2718e4c08bb11c6: true
+  dshmarket@https://codeload.github.com/dsh-market/dsh-market/tar.gz/fed92f3b07169b4ddc79852a42484c5b252abb0a: set this to true or false
+
+minimumReleaseAgeExclude:
+  - '@kenz1117/dsh-ui-usage-billing@1.5.0'
+  - dsh-dream-skin@10.26.1
