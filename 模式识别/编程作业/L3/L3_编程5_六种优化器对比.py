@@ -62,16 +62,15 @@ NAMES = ["GD", "SGD", "Adagrad", "RMSProp", "Momentum", "Adam"]
 
 
 def report(n_iter, title, adam_beta1=0.9, fname=None):
-    print("\n===== %s（迭代 %d 次, lr=0.4, Adam beta1=%.3f）====="
-          % (title, n_iter, adam_beta1))
-    print("%-6s | %s" % ("步数", "  ".join("%-11s" % n for n in NAMES)))
+    print()
+    print(title, n_iter, "步，lr=0.4，Adam beta1 =", adam_beta1)
     traj = {}
     for name in NAMES:
         kw = dict(beta1=adam_beta1) if name == "Adam" else {}
-        traj[name] = run(name, n_iter, **kw)
-    for t in range(n_iter + 1):
-        print("%-6d | %s" % (t, "  ".join("%-11.5f" % traj[n][0][t] for n in NAMES)))
-    print("%-6s | %s" % ("f(x)", "  ".join("%-11.5f" % traj[n][1][-1] for n in NAMES)))
+        xs, fs = run(name, n_iter, **kw)
+        traj[name] = xs, fs
+        print(name, "每步的 x", np.round(xs, 5))
+        print("最后的 f(x)", round(fs[-1], 5))
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.4))
     xc = np.linspace(-6, 6, 400)
@@ -91,13 +90,13 @@ def report(n_iter, title, adam_beta1=0.9, fname=None):
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, fname), dpi=150)
     plt.close(fig)
-    print("图已保存: results/%s" % fname)
+    print("图在 results/" + fname)
 
 
 if __name__ == "__main__":
     report(10, "第一种情形", adam_beta1=0.9, fname="L3_编程5_迭代10次.png")
     report(50, "第二种情形", adam_beta1=0.99, fname="L3_编程5_迭代50次_Adam_beta1_0.99.png")
-    print("观察：GD/SGD 几步落到最近的局部极小 x≈-1.095；Adagrad 学习率衰减太快后期"
-          "几乎不动；RMSProp 收敛最快最稳；动量法惯性大，冲出浅坑在 x≈0.6~6 震荡，"
-          "50 步时落在更深的极小 x≈4.16 附近；Adam 每步约 0.4 匀速前进，lr=0.4 太大时"
-          "一直在两个极小之间游移，beta1=0.99 让方向更新更慢、游移更久。")
+    print()
+    print("GD 和 SGD 都到了 -1.095 附近。Adagrad 后面的步子越来越小。")
+    print("RMSProp 前几步下降很快。Momentum 越过了第一个低点，50 步走到 4.16 附近。")
+    print("Adam 改用 beta1=0.99 后，跑到第 50 步还在摆动。")

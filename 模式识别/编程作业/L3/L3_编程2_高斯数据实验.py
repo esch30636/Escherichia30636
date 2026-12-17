@@ -68,14 +68,13 @@ def draw(w, X_train, y_train, X_test, y_test, title, path):
 
 def main(m1, m2, tag):
     X_train, y_train, X_test, y_test = make_data(m1, m2)
-    print("数据：每类 200 个，训练 %d / 测试 %d，均值 %s 和 %s"
-          % (len(y_train), len(y_test), m1, m2))
+    print("每类 200 个，均值", m1, m2)
+    print("训练", len(y_train), "测试", len(y_test))
     w_pinv = lstsq_pinv(X_train, y_train)
     w_gd, history = lstsq_gd(X_train, y_train)
     for name, w in (("广义逆", w_pinv), ("梯度下降", w_gd)):
-        print("%s：训练 %.2f%% | 测试 %.2f%% | w = %s"
-              % (name, accuracy(w, X_train, y_train) * 100,
-                 accuracy(w, X_test, y_test) * 100, np.round(w, 4)))
+        print(name, "w =", np.round(w, 4))
+        print(f"训练 {accuracy(w, X_train, y_train):.2%}，测试 {accuracy(w, X_test, y_test):.2%}")
         draw(w, X_train, y_train, X_test, y_test, "L3 %s：%s 分类面" % (tag, name),
              os.path.join(OUT, "L3_%s_%s_分类面.png" % (tag, name)))
     fig, ax = plt.subplots(figsize=(6, 4.5))
@@ -87,7 +86,7 @@ def main(m1, m2, tag):
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "L3_%s_损失曲线.png" % tag), dpi=150)
     plt.close(fig)
-    print("图已保存到 results 文件夹")
+    print("分类面和损失曲线在 results")
 
 
 if __name__ == "__main__":

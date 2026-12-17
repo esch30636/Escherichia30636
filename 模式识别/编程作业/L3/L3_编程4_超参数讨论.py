@@ -66,13 +66,14 @@ def bench(tag, lr=0.05, epochs=200, batch=None, n_per=200, cov=1.0, m1=None, m2=
 
 
 def show(rows, title):
-    print("\n== %s ==" % title)
-    print("%-16s | %-16s | %-16s | %s"
-          % ("配置", "广义逆 训/测", "梯度下降 训/测", "GD 终值损失"))
-    for r in rows:
-        print("%-16s | %5.1f%% / %5.1f%%  | %5.1f%% / %5.1f%%  | %.3e"
-              % (r["tag"], r["acc_p"][0] * 100, r["acc_p"][1] * 100,
-                 r["acc_g"][0] * 100, r["acc_g"][1] * 100, r["loss_end"]))
+    print()
+    print(title)
+    for row in rows:
+        print(row["tag"])
+        train, test = row["acc_p"]
+        print(f"  广义逆训练 {train:.1%}，测试 {test:.1%}")
+        train, test = row["acc_g"]
+        print(f"  GD 训练 {train:.1%}，测试 {test:.1%}，loss {row['loss_end']:.3e}")
     return rows
 
 
@@ -103,7 +104,7 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "L3_编程4_超参数讨论.png"), dpi=150)
     plt.close(fig)
-    print("\n图已保存: results/L3_编程4_超参数讨论.png")
-    print("讨论：lr 太小收敛慢、太大震荡发散；batch=1 毛刺多但前期快，全批量平滑；"
-          "epoch 够了 GD 就贴上广义逆解；样本越多越稳；协方差 9*I 时数据尺度变大，"
-          "固定 lr=0.05 的 GD 发散，而广义逆不受影响，说明 lr 要和数据尺度匹配。")
+    print()
+    print("学习率太大时，GD 的 loss 越跑越高。")
+    print("协方差放到 9I 后，原来的 lr=0.05 也会发散。")
+    print("三个对比图在 results/L3_编程4_超参数讨论.png")

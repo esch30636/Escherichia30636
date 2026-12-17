@@ -76,16 +76,14 @@ def draw(w, X_train, y_train, X_test, y_test, title, path):
 
 if __name__ == "__main__":
     X_train, y_train, X_test, y_test = make_data(M1, M2)
-    print("数据：每类 %d 个，训练 %d / 测试 %d，均值 %s 和 %s"
-          % (N_PER, len(y_train), len(y_test), M1, M2))
+    print("均值改成", M1, M2)
+    print("每类", N_PER, "个，训练", len(y_train), "测试", len(y_test))
     for name, use_pocket in (("PLA", False), ("Pocket", True)):
         start = time.perf_counter()
         w, converged = run_pla_or_pocket(X_train, y_train, use_pocket=use_pocket)
         cost = time.perf_counter() - start
-        state = "已收敛" if converged else ("跑满 %d 次未收敛" % MAX_ITER)
-        print("%s：%s | 用时 %.4f 秒 | 训练 %.2f%% | 测试 %.2f%%"
-              % (name, state, cost, accuracy(w, X_train, y_train) * 100,
-                 accuracy(w, X_test, y_test) * 100))
+        print(name, "收敛", converged, "迭代上限", MAX_ITER, "用时", round(cost, 4), "秒")
+        print(f"训练 {accuracy(w, X_train, y_train):.2%}，测试 {accuracy(w, X_test, y_test):.2%}")
         draw(w, X_train, y_train, X_test, y_test, "L2 编程3：%s 分类面" % name,
              os.path.join(OUT, "L2_编程3_%s_分类面.png" % name))
-    print("图已保存到 results 文件夹")
+    print("分类面图在 results")

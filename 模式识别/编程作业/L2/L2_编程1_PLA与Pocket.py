@@ -43,9 +43,10 @@ if __name__ == "__main__":
     X1 = np.array([[3., 3.], [4., 3.], [1., 1.]])
     y1 = np.array([1., 1., -1.])
     w, times = pla(X1, y1)
-    print("可分数据：PLA 修正 %d 次后收敛，w = %s" % (times, np.round(w, 3)))
+    print("可分数据，PLA 修正次数", times)
+    print("w =", np.round(w, 3))
     test = np.array([1., 0., 1.])
-    print("测试样本 (0,1)：判为 %+d 类" % (1 if w @ test > 0 else -1))
+    print("(0, 1) 的预测类别", 1 if w @ test > 0 else -1)
 
     X2 = np.array([[0.2, 0.7], [0.3, 0.3], [0.4, 0.5], [0.6, 0.5], [0.1, 0.4],
                    [0.4, 0.6], [0.6, 0.2], [0.7, 0.4], [0.8, 0.6], [0.7, 0.5]])
@@ -53,7 +54,6 @@ if __name__ == "__main__":
     X2_aug = np.hstack([np.ones((10, 1)), X2])
     w_pla, _ = pla(X2, y2, max_iter=200)
     w_pk, _ = pocket(X2, y2, max_iter=200)
-    print("不可分数据：PLA 错 %d 个，Pocket 错 %d 个"
-          % (int(np.sum(y2 * (X2_aug @ w_pla) <= 0)),
-             int(np.sum(y2 * (X2_aug @ w_pk) <= 0))))
+    print("不可分数据，PLA 错分", np.sum(y2 * (X2_aug @ w_pla) <= 0))
+    print("Pocket 错分", np.sum(y2 * (X2_aug @ w_pk) <= 0))
     print("Pocket 的 w =", np.round(w_pk, 3))
