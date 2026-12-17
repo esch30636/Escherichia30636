@@ -68,14 +68,13 @@ def bench(tag, **kw):
 
 
 def show(rows, title):
-    print("\n== %s ==" % title)
-    print("%-24s | %-26s | %s" % ("配置", "PLA 训练/测试, 次数, 收敛",
-                                  "Pocket 训练/测试, 次数, 收敛"))
+    print()
+    print(title)
     for row in rows:
-        def fmt(v):
-            return "%.1f%%/%.1f%%, %4d, %s" % (v[0] * 100, v[1] * 100, v[2],
-                                               "是" if v[3] else "否")
-        print("%-24s | %-26s | %s" % (row["配置"], fmt(row["PLA"]), fmt(row["Pocket"])))
+        print(row["配置"])
+        for name in ("PLA", "Pocket"):
+            train, test, steps, converged = row[name]
+            print(f"  {name} 训练 {train:.1%}，测试 {test:.1%}，{steps} 步，收敛 {converged}")
     return rows
 
 
@@ -105,7 +104,7 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "L2_编程4_超参数讨论.png"), dpi=150)
     plt.close(fig)
-    print("\n图已保存: results/L2_编程4_超参数讨论.png")
-    print("讨论：两类可分时 PLA 几步收敛、与 Pocket 相同；协方差变大或均值靠近后"
-          "线性不可分，PLA 跑满上限且震荡，Pocket 保留错分最少的权向量，测试正确率"
-          "不低于 PLA 并趋向贝叶斯上限；样本数只影响稳定性；选样方式只影响收敛步数。")
+    print()
+    print("两类分得开时，PLA 和 Pocket 都只用了几步。")
+    print("均值靠近那组跑满了上限，Pocket 在测试集上分对的点更多。")
+    print("对比图在 results/L2_编程4_超参数讨论.png")

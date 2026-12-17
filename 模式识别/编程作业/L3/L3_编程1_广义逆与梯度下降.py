@@ -38,7 +38,7 @@ if __name__ == "__main__":
 
     w_pinv = lstsq_pinv(X, y)
     w_gd, history = lstsq_gd(X, y, lr=0.5, epochs=300)
-    print("广义逆解   w =", np.round(w_pinv, 6), "| 损失 %.6f" % loss_of(w_pinv, X, y))
-    print("梯度下降解 w =", np.round(w_gd, 6), "| 损失 %.6f" % loss_of(w_gd, X, y))
+    print("广义逆 w =", np.round(w_pinv, 6), "损失", round(loss_of(w_pinv, X, y), 6))
+    print("梯度下降 w =", np.round(w_gd, 6), "损失", round(loss_of(w_gd, X, y), 6))
     print("两解差距 =", round(float(np.linalg.norm(w_gd - w_pinv)), 6))
-    print("损失：第 1 轮 %.4f -> 最后一轮 %.4f" % (history[0], history[-1]))
+    print("第 1 轮损失", round(history[0], 4), "最后一轮", round(history[-1], 4))
