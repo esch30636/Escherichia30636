@@ -1,2 +1,0 @@
-gui.column.format: "No.", "%m", "Time", "%t", "Source", "%s", "Destination", "%d", "Protocol", "%p", "Length", "%L", "Info", "%i"
-gui.font_name: Consolas,12,-1,5,50,0,0,0,0,0
