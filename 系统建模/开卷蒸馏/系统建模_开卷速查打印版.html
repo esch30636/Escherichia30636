@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>《系统建模》全 8 章开卷速查打印版</title>
+<meta name="author" content="华中科技大学《系统建模》开卷蒸馏">
+<style>
+  @page { size: A4; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.48;
+    color: #1B2631;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ============ 封面与总控页 ============ */
+  .top-rule { height: 2.8px; background: #123A5E; margin-bottom: 2.8mm; }
+  .kicker { font-size: 8pt; letter-spacing: .22em; color: #54728C; margin-bottom: 1.4mm; font-weight: 600; }
+  .cover-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; margin-bottom: 2mm; }
+  h1.title { font-size: 19pt; font-weight: 800; color: #123A5E; margin: 0; letter-spacing: .02em; line-height: 1.15; }
+  .subtitle { font-size: 9.2pt; color: #245B8E; margin: 1mm 0 0; font-weight: 600; }
+  .exam-badge-box {
+    border: 1.2px solid #123A5E; background: #EEF5FB; color: #123A5E;
+    padding: 1.4mm 2.8mm; border-radius: 1mm; font-size: 8pt; text-align: right; white-space: nowrap; line-height: 1.4;
+  }
+  .source { font-size: 7.8pt; color: #5E6D7A; line-height: 1.45; margin-bottom: 2.4mm; border-bottom: 1px solid #D5E0EA; padding-bottom: 1.6mm; }
+
+  /* ============ 章节横幅 ============ */
+  .chapter {
+    background: linear-gradient(90deg, #1B4F7E 0%, #3F7CB4 100%);
+    color: #FFFFFF;
+    border-radius: 1mm;
+    padding: 1.6mm 3.4mm;
+    display: flex; align-items: center; gap: 2.8mm;
+    margin: 2.5mm 0 2.2mm;
+    page-break-before: always;
+    page-break-after: avoid;
+  }
+  .chapter.no-break { page-break-before: avoid; margin-top: 3.5mm; }
+  .chapter .num {
+    width: 6.2mm; height: 6.2mm; flex: 0 0 6.2mm;
+    background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45); border-radius: .8mm;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10pt; font-weight: 800;
+  }
+  .chapter .title { flex: 1; font-size: 12.2pt; font-weight: 800; letter-spacing: .01em; }
+  .chapter .tag { font-size: 8pt; opacity: .94; white-space: nowrap; }
+
+  /* ============ 标题层级 ============ */
+  h2.section {
+    font-size: 9.8pt; font-weight: 700; color: #123A5E;
+    border-left: 3.2px solid #245B8E; padding-left: 2.2mm;
+    margin: 2.8mm 0 1.4mm; page-break-after: avoid;
+  }
+  h3.sub {
+    font-size: 8.8pt; font-weight: 700; color: #1B4F7E;
+    margin: 1.8mm 0 1mm; page-break-after: avoid;
+  }
+  .badge {
+    display: inline-block; background: #B83227; color: #fff;
+    font-size: 6.8pt; font-weight: 700; line-height: 1.35;
+    padding: 0 1.3mm; border-radius: .7mm; vertical-align: 1px; margin-left: 1.2mm;
+  }
+  .badge.blue { background: #245B8E; }
+  .badge.dark { background: #3D4F5F; }
+  .badge.gold { background: #9C6B16; }
+
+  p { margin: 0 0 1.2mm; }
+  .small { font-size: 7.8pt; color: #4A5968; }
+  .pg { font-size: 7.5pt; color: #64748B; font-weight: 400; }
+
+  /* ============ 列表 ============ */
+  ul.sq { list-style: none; padding: 0; margin: .8mm 0 1.6mm; }
+  ul.sq > li { position: relative; padding-left: 3.4mm; margin-bottom: .75mm; }
+  ul.sq > li::before {
+    content: ""; position: absolute; left: .4mm; top: 1.35mm;
+    width: 1.3mm; height: 1.3mm; background: #2B6CB0;
+  }
+  ol.num { padding-left: 4.4mm; margin: .8mm 0 1.6mm; }
+  ol.num > li { margin-bottom: .75mm; }
+
+  /* ============ 表格 ============ */
+  table { width: 100%; border-collapse: collapse; margin: 1.4mm 0 2.2mm; font-size: 8pt; page-break-inside: avoid; }
+  table.breakable { page-break-inside: auto; }
+  table.breakable tr { page-break-inside: avoid; }
+  thead th {
+    background: #E2ECF5; color: #123A5E; font-weight: 700; text-align: left;
+    padding: 1.1mm 1.6mm; border-top: 1.2px solid #245B8E; border-bottom: 1px solid #9CB6CF; line-height: 1.35;
+  }
+  tbody td {
+    padding: 1.05mm 1.6mm; border-bottom: 1px solid #DDE5ED; vertical-align: top; line-height: 1.4;
+  }
+  tbody tr:nth-child(even) td { background: #F7FAFC; }
+  td.c, th.c { text-align: center; }
+  td.r, th.r { text-align: right; }
+  td.k { font-weight: 700; color: #123A5E; white-space: nowrap; }
+  table.compact td, table.compact th { padding: .85mm 1.3mm; font-size: 7.7pt; }
+
+  /* ============ 数学公式与矩阵 ============ */
+  .m, td.m { font-family: "Times New Roman", "Cambria Math", "Songti SC", serif; font-size: 9pt; }
+  .mi { font-family: "Times New Roman", serif; font-style: italic; }
+  .formula-card {
+    border: 1px dashed #7FA2C4; background: #F8FBFE; border-radius: 1mm;
+    padding: 1.4mm 2.4mm; margin: 1.4mm 0; text-align: center;
+    font-family: "Times New Roman", "Songti SC", serif;
+    font-size: 9.4pt; color: #123A5E; page-break-inside: avoid; line-height: 1.5;
+  }
+  .formula-card .note {
+    display: block; font-family: "Microsoft YaHei", sans-serif;
+    font-size: 7.6pt; color: #4A5968; margin-top: .7mm;
+  }
+  .frac {
+    display: inline-flex; flex-direction: column; vertical-align: middle;
+    text-align: center; font-size: .88em; line-height: 1.1; margin: 0 1px;
+  }
+  .frac > span:first-child { border-bottom: 0.8px solid currentColor; padding: 0 2px 1px; }
+  .frac > span:last-child { padding: 1px 2px 0; }
+  table.mat {
+    width: auto !important; display: inline-table; vertical-align: middle; border-collapse: collapse; margin: 1px 3px;
+    border-left: 1.2px solid #123A5E; border-right: 1.2px solid #123A5E;
+    padding: 0 2px; font-family: "Times New Roman", serif; font-size: 7.9pt; page-break-inside: avoid;
+  }
+  table.mat td { border: none !important; background: transparent !important; padding: 0.15mm 1.1mm; text-align: center; line-height: 1.2; }
+  .mat-wrap { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+
+  /* ============ 提示/SOP/易错框 ============ */
+  .callout {
+    padding: 1.5mm 2.4mm; margin: 1.5mm 0; border-radius: .9mm;
+    border: 1px solid; border-left: 3.2px solid; font-size: 8pt; page-break-inside: avoid; line-height: 1.44;
+  }
+  .callout .label { font-weight: 700; }
+  .callout.sop     { background: #EEF5FB; border-color: #BDD3E8; border-left-color: #245B8E; color: #143350; }
+  .callout.mistake { background: #FDF2F2; border-color: #EBC4C4; border-left-color: #B83227; color: #6E1D19; }
+  .callout.tip     { background: #FEF8EC; border-color: #ECD9AF; border-left-color: #B7791F; color: #5C4314; }
+  .callout.example { background: #F5F8F6; border-color: #C7DCD0; border-left-color: #2A7B56; color: #1C3F2F; }
+
+  /* ============ 网格与代码 ============ */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; margin: 1.4mm 0; page-break-inside: avoid; }
+  .grid-2-uneven { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.6mm; margin: 1.4mm 0; page-break-inside: avoid; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2mm; margin: 1.4mm 0; page-break-inside: avoid; }
+  .card {
+    border: 1px solid #CFDCE8; border-radius: 1mm; padding: 1.6mm 2.2mm; background: #FFFFFF; page-break-inside: avoid;
+  }
+  .card .ct { font-weight: 700; font-size: 8.4pt; color: #123A5E; border-bottom: 1px solid #E2ECF5; padding-bottom: .7mm; margin-bottom: 1mm; }
+  pre.code {
+    background: #F4F7FA; border: 1px solid #D1DCE6; border-left: 2.8px solid #3F7CB4;
+    border-radius: .8mm; padding: 1.2mm 2mm; margin: 1mm 0 1.4mm;
+    font-family: "Consolas", "Courier New", monospace; font-size: 7.4pt; line-height: 1.36;
+    color: #1A2733; white-space: pre-wrap; page-break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace; font-size: 7.9pt;
+    background: #EDF2F7; padding: 0 2px; border-radius: 2px; color: #123A5E;
+  }
+
+  /* ============ 矢量图框 ============ */
+  figure.fig {
+    margin: 1.6mm 0 1.8mm; padding: 1.6mm 2mm 1.2mm;
+    border: 1px solid #D4E0EC; border-radius: 1mm; background: #FFFFFF;
+    text-align: center; page-break-inside: avoid;
+  }
+  figure.fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  figure.fig figcaption { font-size: 7.5pt; color: #566573; margin-top: 1mm; }
+
+  .new-page { page-break-before: always; }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ================= 第 1 页：封面与考场 1 秒定位总控页 ================= -->
+<div class="top-rule"></div>
+<div class="kicker">SYSTEM MODELING · HUST AIA · 全 8 章开卷速查打印版</div>
+<div class="cover-head">
+  <div>
+    <h1 class="title">《系统建模》开卷核心蒸馏手册</h1>
+    <div class="subtitle">1 秒定位索引 · 概念辨析可抄表 · 全套公式查表 · 必考大题 SOP 与代入模板</div>
+  </div>
+  <div class="exam-badge-box">
+    <strong>考试形式：开卷（期末 80% + 平时 20%）</strong><br>
+    依据：陈曦 2025/2026 全 8 章课件 · 已剔除不考项
+  </div>
+</div>
+<div class="source">
+  覆盖范围：第 1 章绪论(78P)｜第 2 章 ISM(115P)｜第 3 章系统动力学(142P)｜第 4 章模糊数学(173P，按 P173 剔除自学不考的梯形 FAHP)｜第 5 章神经网络(153P)｜第 6 章统计分析(117P)｜第 7 章 Petri 网(88P)｜第 8 章基于 Agent(60P)。全部矩阵与例题经 Python 复算并标红原课件笔误。
+</div>
+
+<h2 class="section" style="margin-top:1.5mm">考场 1 秒定位索引：看到题干关键词立刻翻页</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:7%" class="c">页码</th><th style="width:15%">章节</th><th style="width:45%">考卷高频关键词 / 题型识别</th><th style="width:33%">核心动作与必查表</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c k">P3</td><td class="k">第 1 章 绪论</td><td>系统定义、忒修斯之船、三要素、六分类、白灰黑箱、物理/概念/数学模型、演绎/归纳、可信度、六原则、五步建模、模型简化</td><td>直接照抄分类对比表、三水平三维度、六原则、五步法与简化五法</td></tr>
+    <tr><td class="c k">P5</td><td class="k">第 2 章 ISM</td><td>邻接矩阵 A、可达矩阵 M、布尔幂乘、Warshall、R/A/C/B/E、区域划分、级位划分、骨架矩阵 A′、V/A/X 方格图</td><td>幂乘/Warshall 求 M → 区域/级位剥离 → 去强连接/越级/I → 补强连接绘图</td></tr>
+    <tr><td class="c k">P7</td><td class="k">第 3 章 SD</td><td>因果回路极性、主环转移、系统流图 L/R/A、DYNAMO 时间下标(.J/.K/.JK/.KL)、TABLE、一阶正负反馈、两阶库存延迟、Vensim</td><td>偶负正奇负负 → L/R/A 四原则 → 时间标记表排错 → 三大典型结构手算表</td></tr>
+    <tr><td class="c k">P9</td><td class="k">第 4 章 模糊数学</td><td>排中律/矛盾律、模糊算子、一/二级综合评判、规格化4法、相似矩阵8法、传递闭包 t(R)、直接聚类、F 检验、AHP CR、三角 FAHP</td><td>五类合成算子 / 平方法到 R<sup>2k</sup>=R<sup>k</sup> / 和法·方根法+RI表 / 交叉除 D<sub>i</sub>+可能度 V</td></tr>
+    <tr><td class="c k">P11</td><td class="k">第 5 章 神经网络</td><td>MP 模型、Sigmoid 导数、感知机、XOR、Hebb、竞争学习、BP 单样本/批量推导、动量/自适应学习率、早停过拟合、前馈 vs 反馈</td><td>核对 δ 符号约定 → 单步前向/反传手算模板 → 工程调参与过拟合早停图</td></tr>
+    <tr><td class="c k">P13</td><td class="k">第 6 章 统计分析</td><td>PCA 协方差阵/相关阵、累计贡献率≥85%、载荷 l<sub>ij</sub>、Q型/R型、L<sub>1</sub>/L<sub>2</sub>/L<sub>∞</sub>、4种标准化、直接聚类谱系图、k-means</td><td>同量纲用 S / 异量纲用 R → 划较大编号行列画谱系 → k-means 质心与 J<sub>e</sub> 迭代</td></tr>
+    <tr><td class="c k">P15</td><td class="k">第 7 章 Petri 网</td><td>六元组/五元组、使能点火、冲突/冲撞/迷惑/死锁、FMS 建模、活性 L<sub>0</sub>–L<sub>4</sub>、可达树 ω、关联阵 C、S/T 不变量、状态方程反例</td><td>照图判六逻辑关系 → 画 ω 可达树 → C=C<sup>+</sup>−C<sup>−</sup> → I<sup>T</sup>C=0, CJ=0 → 非负整数解</td></tr>
+    <tr><td class="c k">P17</td><td class="k">第 8 章 Agent</td><td>Agent vs 对象/主动对象、三层次、个体识别、通用模型、&lt;A,Choose,Change&gt;、慎思/反应/混合、MAS 五问题、ACL/FIPA、六协调</td><td>自治性最本质 / 慎思两难题 / 反应高优先 / MAS 5 问题 + 3 通信 + 6 协调</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">八大建模方法横向辨析总表（综合简答 / 方法选型直接套用）</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:10%">维度</th><th>ISM 结构模型</th><th>系统动力学 SD</th><th>模糊数学 / AHP</th><th>神经网络 BP</th><th>统计分析 PCA/聚类</th><th>Petri 网</th><th>基于 Agent (ABM)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">视角机理</td><td>自顶向下定性结构</td><td>宏观连续信息反馈</td><td>不确定性/专家经验</td><td>黑箱数据拟合映射</td><td>数据降维/无监督群</td><td>离散事件异步并发</td><td>自底向上微观涌现</td></tr>
+    <tr><td class="k">核心工具</td><td>邻接/可达阵、递阶图</td><td>因果图、流图、DYNAMO</td><td>隶属度、截阵、判断阵</td><td>多层权值、梯度反传</td><td>协方差/相关/距离阵</td><td>库所/变迁/令牌/关联阵</td><td>Agent、规则、环境、ACL</td></tr>
+    <tr><td class="k">典型适用</td><td>多因素层级原因剖析</td><td>人口/库存/政策趋势</td><td>多指标评价/聚类/选优</td><td>非线性分类/滚动预测</td><td>指标浓缩/样本分群</td><td>互斥/同步/死锁验证</td><td>异质群体/交通/博弈</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">全书最高频核心公式与常数极速查表</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:19%">考点模块</th><th style="width:52%">必用核心公式 / 判据</th><th style="width:29%">考场防错红线</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">ISM 可达与分层</td><td class="m">M = (A+I)<sup>r−1</sup> = (A+I)<sup>r</sup> (布尔, r≤n)；L<sub>k</sub> 判据：R(S<sub>i</sub>)∩A(S<sub>i</sub>) = R(S<sub>i</sub>)</td><td>每剥一层须从 R,A 中删去已选元素再重算；A 表示列→行</td></tr>
+    <tr><td class="k">SD 水准方程</td><td class="m">L.K = L.J + DT·(R<sub>in</sub>.JK − R<sub>out</sub>.JK)；两阶阻尼比 ζ = ½√(Z/W)</td><td>L.K 右端用 .J/.JK；R.KL 右端用 .K/.JK；S 禁被引用</td></tr>
+    <tr><td class="k">模糊合成与闭包</td><td class="m">c<sub>ij</sub> = ∨<sub>k</sub>(a<sub>ik</sub>∧b<sub>kj</sub>)；评判 M(∧,∨), M(·,∨), M(·,+), M(∧,⊕)；t(R)=R<sup>2k</sup>=R<sup>k</sup></td><td>平方法须验至下次平方不变；排中律与矛盾律均不成立</td></tr>
+    <tr><td class="k">AHP 一致性</td><td class="m">CI = (λ<sub>max</sub>−n)/(n−1)，CR = CI / RI &lt; 0.10；RI(3..6)=0.58, 0.90, 1.12, 1.24</td><td>无计算器用和法或方根法求 W 与 λ<sub>max</sub></td></tr>
+    <tr><td class="k">三角 FAHP</td><td class="m">D<sub>i</sub> = (L<sub>i</sub>/U<sub>sum</sub>, M<sub>i</sub>/M<sub>sum</sub>, U<sub>i</sub>/L<sub>sum</sub>)；V(M<sub>1</sub>≥M<sub>2</sub>) = (l<sub>2</sub>−u<sub>1</sub>)/[(m<sub>1</sub>−u<sub>1</sub>)−(m<sub>2</sub>−l<sub>2</sub>)]</td><td>倒数与求 D<sub>i</sub> 必须交叉除 u 与 l！定性定量区别打分</td></tr>
+    <tr><td class="k">BP 反传(版本B)</td><td class="m">δ<sub>Q</sub>=(d−x)μx(1−x)；δ<sub>q</sub>=(∑δ<sub>q+1</sub>w<sub>q+1</sub>)μx(1−x)；w ← w + α∑δx</td><td>版本 A(δ=+∂e/∂net)隐层无负号(P99 有错)！用旧 w 反传</td></tr>
+    <tr><td class="k">PCA 降维与载荷</td><td class="m">S = BB<sup>T</sup>/(n−1)；∑λ<sub>i</sub> = tr(S) 或 p；累计贡献率 ≥85%；l<sub>ij</sub> = √λ<sub>i</sub>·e<sub>ij</sub></td><td>量纲不同必用相关阵 R；按变量平方和=λ<sub>i</sub>，按主成分=共同度</td></tr>
+    <tr><td class="k">Petri 网矩阵</td><td class="m">C = C<sup>+</sup>−C<sup>−</sup>；M = M<sub>0</sub> + C·U；S-不变量 I<sup>T</sup>C = 0<sup>T</sup>；T-不变量 CJ = 0</td><td>状态方程有非负整数解仅是可达必要非充分条件！</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">全书原课件高危笔误 / 考场排雷总表（绝不照抄原课件错式！）</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:9%" class="c">章 / 页</th><th style="width:41%">原课件印刷 / 符号笔误</th><th style="width:50%">正确公式 / 考场写法（均经 Python 独立复算核验）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c k">Ch2 P19/49</td><td>幂乘停止写 r &lt; n−1；区域标准 2 写 E(b<sub>u</sub>)</td><td>必收敛于 <strong>r ≤ n</strong>；终止集区域判据为 <strong>A(e<sub>u</sub>)∩A(e<sub>v</sub>)</strong></td></tr>
+    <tr><td class="c k">Ch3 P28/51</td><td>图 11.4 <code>商业用地→商业活动</code> 标 <code>−</code>；流位方程漏导数点</td><td>该箭头应为 <strong><code>+</code></strong>（与 P29 一致）；流位方程为 <strong>L̇<sub>r</sub>=R<sub>in</sub>−R<sub>out</sub></strong></td></tr>
+    <tr><td class="c k">Ch3 P67/122</td><td>林业 <code>R1=C4</code>；野兔 <code>TABLE(TLNBF,LSUBR,K,...)</code></td><td>应为 <strong><code>R1=R4=C4*L3</code></strong>；应为 <strong><code>LSUBR.K</code></strong>（小数点非逗号）；P104 R1=<strong>409.6</strong></td></tr>
+    <tr><td class="c k">Ch4 P76/91</td><td>二级评判 R<sub>3</sub>(3,1) 印 <code>0.40</code>；相关系数分子加绝对值</td><td>应为 <strong><code>0.24</code></strong>(方得二级品)；相关系数分子不加绝对值，须对整体取 |r| 或 (1+r)/2</td></tr>
+    <tr><td class="c k">Ch4 P127/134</td><td>AHP 例 B<sub>5</sub> 非互反；三角 FAHP 除法易顺除</td><td>B<sub>5</sub> 应为 [1,1,1/4;1,1,1/4;4,4,1]；<strong>D<sub>i</sub>=(L<sub>i</sub>/U<sub>sum</sub>, M<sub>i</sub>/M<sub>sum</sub>, U<sub>i</sub>/L<sub>sum</sub>)</strong> 交叉除！</td></tr>
+    <tr><td class="c k">Ch5 P40/99</td><td>Sigmoid 漏 x；<strong>P99 隐层 δ<sub>k</sub> 多印负号！</strong></td><td>f(x)=1/(1+e<sup>−αx</sup>)；<strong>按 δ=+∂e/∂net 隐层必无负号</strong>，否则梯度反转不收敛！</td></tr>
+    <tr><td class="c k">Ch5 P136/149</td><td>蚊子例隐层导数误用 u<sub>2</sub>(1)；MATLAB 写 <code>LP.lr=0.1</code></td><td>必须用隐层自身 <strong>u<sub>1</sub>(i)</strong> 与更新前 W<sub>2</sub>；应设 <strong><code>net.trainParam.lr=0.1</code></strong></td></tr>
+    <tr><td class="c k">Ch6 P56/98/111</td><td>载荷列/行平方和混述；d(9,7)=3.32；d(M<sub>1</sub>,X<sub>3</sub>)=0.83</td><td>∑<sub>j</sub>l<sub>ij</sub><sup>2</sup>=λ<sub>i</sub>，∑<sub>i</sub>l<sub>ij</sub><sup>2</sup>=h<sub>j</sub><sup>2</sup>(共同度)；d(9,7)=<strong>4.13</strong>；d(M<sub>1</sub>,X<sub>3</sub>)=<strong>0.69</strong></td></tr>
+    <tr><td class="c k">Ch7 P13/75/77</td><td>F=(P×T)∪(T×P)；可达树 M<sub>1</sub> 标“新的”；C<sub>2,4</sub>=−1</td><td>应为子集 <strong>F⊆</strong>；M<sub>1</sub>(0,0,1) 应标<strong>“死的”</strong>；<strong>C<sub>2,4</sub>=+1</strong>（t<sub>3</sub>→p<sub>2</sub>）</td></tr>
+  </tbody>
+</table>
+
+<div class="callout tip">
+  <span class="label">开卷考场高效得分 Checklist（双面打印 9 张纸 = 首页 1 张 + 每章恰好 1 张正反面！）：</span><br>
+  1. <strong>简答 / 辨析题</strong>：先写出<strong>核心定义 + 分类/维度小标题</strong>，再展开要点（直接照抄本手册粗体关键词，按点给分极稳）。<br>
+  2. <strong>计算大题（ISM / SD / 模糊 / AHP / BP / PCA / Petri）</strong>：严格按本手册 <strong>SOP 编号分步写</strong>——先写公式再代入中间数，最后给明确结论与排序/性质判定（即使末位四舍五入略差也能拿 95%+ 步骤分）。<br>
+  3. <strong>考前必带</strong>：科学计算器（用于 AHP 方根/和法、FAHP 小数、BP 指数 e<sup>−x</sup>、PCA 开方与 k-means 欧氏距）+ 直尺（画 ISM 递阶图、动态聚类树与 Petri 网图）。
+</div>
+
+<!-- ================= 第 1 章：绪论 ================= -->
+<div class="chapter">
+  <div class="num">1</div>
+  <div class="title">绪论：系统、模型分类、建模方法学与简化</div>
+  <div class="tag">第 1 章 · 全 78 页蒸馏</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">1.1 系统与模型核心概念 <span class="pg">(P8–P33)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">系统定义、三要素与边界</div>
+    <ul class="sq">
+      <li><strong>定义 (P8)</strong>：互相联系、互相制约、互相依存的若干组成部分结合形成的<strong>具有特定功能和运动规律的有机整体</strong>。</li>
+      <li><strong>忒修斯之船 (P9)</strong>：① 整体≠局部简单相加（涌现）；② <strong>系统结构决定功能</strong>。</li>
+      <li><strong>三要素双视角</strong>：静态(P10)=<strong>实体+连接/结构+功能/目标</strong>；动态(P13)=<strong>实体+属性+活动</strong>（属性随时间变化）。</li>
+      <li><strong>状态与边界 (P14–16)</strong>：任一时刻实体/属性/活动信息总和=<strong>状态</strong>；边界划分<strong>取决于研究目的</strong>；系统研究三方面=<strong>系统分析、系统综合(设计)、系统预测</strong>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">模型定义、动因、特征与闭环</div>
+    <ul class="sq">
+      <li><strong>不能在真实系统试验 (P23)</strong>：① 系统尚不存在(设计期)；② 不安全、不经济、不道德(火箭/经济政策/谣言)。</li>
+      <li><strong>模型定义与三理解 (P24–25)</strong>：为特定目的抽象出的“替身”；非对象本身、只描述某方面本质属性、高于实际具同类共性。</li>
+      <li><strong>适当模型三特征 (P27)</strong>：① 现实抽象模仿；② 由本质主要因素构成；③ 集中体现主要因素间关系。</li>
+      <li><strong>为什么用/能用 (P30–31)</strong>：认识世界三法(理论/实验/类比仿真)；五大动因(开发/经济/安全/时间/易懂)；能用根本原因=<strong>事物具有同型性(相似规律)</strong>。</li>
+    </ul>
+  </div>
+</div>
+
+<h3 class="sub">系统的六大分类方法 <span class="pg">(P17–P22)</span></h3>
+<table class="compact">
+  <thead>
+    <tr><th style="width:20%">分类维度</th><th style="width:55%">主要类别与要点</th><th style="width:25%">典型例子</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">1) 按特性</td><td><strong>工程(物理)系统</strong>(人为构造) vs <strong>非工程(非物理)系统</strong>(自然社会演化)</td><td>机械/电路 vs 社会/经济/交通</td></tr>
+    <tr><td class="k">2) 按状态时间变化</td><td><strong>连续系统</strong>；<strong>离散事件系统</strong>(离散点随机变化)；<strong>离散采集系统</strong>(本体连续离散采样)</td><td>温度炉；排队调度；数字控制</td></tr>
+    <tr><td class="k">3) 按内部了解程度</td><td><strong>白色系统</strong>(全已知) / <strong>灰色系统</strong>(部分已知) / <strong>黑色系统</strong>(全未知)</td><td>经典力学 / 经济预测 / 黑箱</td></tr>
+    <tr><td class="k">4) 按数学结构性质</td><td>线性/非线性；定常(时不变)/时变；集中参数(ODE)/分布参数(PDE)；SISO/MIMO</td><td>常微分方程 vs 偏微分方程</td></tr>
+    <tr><td class="k">5) 按子系统关联</td><td><strong>简单系统</strong>(少或关联简) vs <strong>复杂系统</strong>(多状态、非线性、高阶次、多回路反馈)</td><td>串并联网络 vs 人体/地理</td></tr>
+    <tr><td class="k">6) 按子系统数量</td><td>小(&lt;20) → 大(上百) → 巨(&gt;1000，分简单/复杂巨系统；与外界交换能量信息物质=<strong>开放复杂巨系统</strong>)</td><td>自然系统、社会系统</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">1.2 系统模型分类、特征趋势与选型原则 <span class="pg">(P34–P42)</span></h2>
+<figure class="fig">
+  <svg viewBox="0 0 740 82" width="740" height="82" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+    <defs>
+      <marker id="arB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1B4F7E"/></marker>
+      <marker id="arR" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#A62626"/></marker>
+    </defs>
+    <!-- 顶部向右递增 -->
+    <line x1="25" y1="12" x2="715" y2="12" stroke="#1B4F7E" stroke-width="1.5" marker-end="url(#arB)"/>
+    <text x="370" y="9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B4F7E">向右递增：研究速度 ↑　·　修改方便性 ↑　·　抽象性 ↑</text>
+    <!-- 中间模型链 -->
+    <rect x="16" y="22" width="56" height="36" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="1.1"/>
+    <text x="44" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">实际系统</text>
+    <line x1="72" y1="40" x2="88" y2="40" stroke="#475569" stroke-width="1.1" marker-end="url(#arB)"/>
+
+    <rect x="90" y="22" width="176" height="36" rx="4" fill="#FEF8EC" stroke="#B7791F" stroke-width="1.1"/>
+    <text x="178" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#744210">物理(实物)模型</text>
+    <text x="178" y="50" text-anchor="middle" font-size="8.2" fill="#744210">实体模型 → 比例模型 → 相似模型</text>
+    <line x1="266" y1="40" x2="282" y2="40" stroke="#475569" stroke-width="1.1" marker-end="url(#arB)"/>
+
+    <rect x="284" y="22" width="146" height="36" rx="4" fill="#EEF5FB" stroke="#2B6CB0" stroke-width="1.1"/>
+    <text x="357" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">概念模型</text>
+    <text x="357" y="50" text-anchor="middle" font-size="8" fill="#123A5E">框图/E-R图(仅抽象与常规设计)</text>
+    <line x1="430" y1="40" x2="446" y2="40" stroke="#475569" stroke-width="1.1" marker-end="url(#arB)"/>
+
+    <rect x="448" y="22" width="276" height="36" rx="4" fill="#E6F0FA" stroke="#123A5E" stroke-width="1.2"/>
+    <text x="586" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">数学模型（揭示内在动态特性）</text>
+    <text x="586" y="50" text-anchor="middle" font-size="8.2" fill="#123A5E">解析 → 逻辑 → 网络 → 图表 → 信息网络与数字化/仿真模型</text>
+
+    <!-- 底部向左递增 -->
+    <line x1="715" y1="70" x2="25" y2="70" stroke="#A62626" stroke-width="1.5" marker-end="url(#arR)"/>
+    <text x="370" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A62626">向左递增：现实感 ↑　·　费用 ↑（选型根本原则：根据研究目的决定，非自然特征）</text>
+  </svg>
+  <figcaption>图 1-1　三大模型谱系与特征变化趋势（整合 P35–P42；概念模型独立于执行，不用于专门执行设计）</figcaption>
+</figure>
+
+<p><strong>数学模型 10 对分类与表现形式 (P39–P40)</strong>：① 线性/非线性方程；② 静态(联立/空间 PDE)/动态(含时间微分/差分/状态方程)；③ 确定/随机(含随机变量)；④ 微观(微分/差分/状态)/宏观(联立/积分)；⑤ 定常(无时变系数)/非定常(含时间系数)；⑥ 集中参数(ODE)/分布参数(PDE)；⑦ 连续(微分)/离散(差分)；⑧ 参数(方程)/非参数(图表)；⑨ 时域(状态/微分/差分)/频域(频率特性)；⑩ 输入输出(传函/微分)/状态空间(状态方程)。</p>
+
+<h2 class="section">1.3 系统建模方法学与模型简化 <span class="pg">(P43–P77)</span></h2>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">三类信息源与三条建模途径 (P44–P49)</div>
+    <p><strong>三信息源</strong>：<strong>目标和目的</strong> + <strong>先验知识</strong>(类似系统试验概念) + <strong>试验数据</strong>。</p>
+    <ul class="sq">
+      <li><strong>分析法(演绎/机理，一般→特殊)</strong>：由已知定律推导，数据只用于证伪/证实；局限=仅适简系统，须简化假设。</li>
+      <li><strong>测试法(归纳/辨识/实验，特殊→一般)</strong>：由输入输出估计，不须懂内部机理；局限=难设计获最大信息量的实验。</li>
+      <li><strong>综合法</strong>：二者互补不可代——<strong>先分析法定结构，再辨识法定参数</strong>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">按白/灰/黑箱五种主要建模方法 (P50–P55)</div>
+    <ul class="sq">
+      <li><strong>推理法</strong>(简单白箱)：定律推导，如生产优化线性规划 LP。</li>
+      <li><strong>类似法</strong>(复杂白箱)：据<strong>同型性</strong>，机械 <span class="m">Mẍ+Dẋ+Kx=F(t)</span> ↔ 电路 <span class="m">Lq̈+Rq̇+(1/C)q=E(t)</span>（<span class="m">x↔q, ẋ↔i, F↔E, M↔L, D↔R, K↔1/C</span>）。</li>
+      <li><strong>实验法</strong>(允许实验的灰/黑箱)；<strong>统计分析法</strong>(不允许实验的灰/黑箱：回归/时序/传函)；<strong>混合法</strong>(综合运用)。</li>
+    </ul>
+  </div>
+</div>
+
+<table class="compact">
+  <thead>
+    <tr><th style="width:20%">核心考点</th><th style="width:80%">开卷直接可抄要点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">可信度三水平<br><span class="pg">(由易到难, P57)</span></td><td>① <strong>行为水平</strong>（复现真实系统行为） → ② <strong>状态结构水平</strong>（状态对应且唯一预测未来行为） → ③ <strong>分解结构水平</strong>（唯一表示内部工作情况）。</td></tr>
+    <tr><td class="k">可信性三维度<br><span class="pg">(P58–P60)</span></td><td>① <strong>演绎可信性</strong>（取决于先验知识：验前提正确性 + 验前提其他结果）；② <strong>归纳可信性</strong>（查程序数学逻辑 + 比数据偏离 + 随机时作统计检验）；③ <strong>目的可信性</strong>（能达到预期目的即成功可信）。</td></tr>
+    <tr><td class="k">建模六原则<br><span class="pg">(P61–P64)</span></td><td>① <strong>简单性</strong>(实用前提越简越好)；② <strong>清晰性</strong>(子模型耦合最少)；③ <strong>相关性</strong>(排无关信息，求<strong>精确性与复杂性折衷</strong>)；④ <strong>准确性</strong>(验原理范围与假设)；⑤ <strong>可辨识性</strong>(参数有唯一确定解)；⑥ <strong>集合性</strong>(个体可组合成更大实体)。</td></tr>
+    <tr><td class="k">三层分解与文档<br><span class="pg">(P68–69, P73–75)</span></td><td>集合分解：<strong>框架</strong>(输入输出行为 X,Y,T,Q) → <strong>结构</strong>(函数 f,g，不含常数) → <strong>参数</strong>(常数)；流程=框架定义→结构特征化→参数估计→可信性分析。模型文档四部分：[1]综述 [2]假设及适用范围 [3]模型描述 [4]质量保证。</td></tr>
+    <tr><td class="k">模型简化<br><span class="pg">(P76–P77)</span></td><td>实质=复杂高精度与简单低精度的科学折衷。<strong>三要求</strong>：① <strong>准确性</strong>(特性一致) ② <strong>稳定性</strong>(保稳与裕量) ③ <strong>简便性</strong>。<br><strong>五方法</strong>：① 减少次要变量(刚体假设)；② 改变变量性质(变常数/连续↔离散)；③ 合并变量(集结行业)；④ 改变函数关系(去耦/线性化)；⑤ 改变约束条件。</td></tr>
+  </tbody>
+</table>
+
+<figure class="fig">
+  <svg viewBox="0 0 740 66" width="740" height="66" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+    <defs><marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1B4F7E"/></marker></defs>
+    <g font-size="8.8" text-anchor="middle">
+      <rect x="10" y="6" width="122" height="30" rx="4" fill="#EEF5FB" stroke="#245B8E" stroke-width="1.1"/>
+      <text x="71" y="19" font-weight="700" fill="#123A5E">1. 思想开发</text><text x="71" y="31" font-size="7.8" fill="#334E68">→ 语言模型</text>
+      <line x1="132" y1="21" x2="154" y2="21" stroke="#1B4F7E" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <rect x="156" y="6" width="122" height="30" rx="4" fill="#EEF5FB" stroke="#245B8E" stroke-width="1.1"/>
+      <text x="217" y="19" font-weight="700" fill="#123A5E">2. 因素分析</text><text x="217" y="31" font-size="7.8" fill="#334E68">→ 网络模型(因果框图)</text>
+      <line x1="278" y1="21" x2="300" y2="21" stroke="#1B4F7E" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <rect x="302" y="6" width="122" height="30" rx="4" fill="#EEF5FB" stroke="#245B8E" stroke-width="1.1"/>
+      <text x="363" y="19" font-weight="700" fill="#123A5E">3. 量化</text><text x="363" y="31" font-size="7.8" fill="#334E68">→ 量化模型(概略定量)</text>
+      <line x1="424" y1="21" x2="446" y2="21" stroke="#1B4F7E" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <rect x="448" y="6" width="122" height="30" rx="4" fill="#EEF5FB" stroke="#245B8E" stroke-width="1.1"/>
+      <text x="509" y="19" font-weight="700" fill="#123A5E">4. 动态化</text><text x="509" y="31" font-size="7.8" fill="#334E68">→ 动态模型(数据序列)</text>
+      <line x1="570" y1="21" x2="592" y2="21" stroke="#1B4F7E" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+      <rect x="594" y="6" width="134" height="30" rx="4" fill="#E2ECF5" stroke="#123A5E" stroke-width="1.3"/>
+      <text x="661" y="19" font-weight="700" fill="#123A5E">5. 优化(系统重组)</text><text x="661" y="31" font-size="7.8" fill="#123A5E">→ 优化模型</text>
+
+      <path d="M661,36 L661,48 L71,48 L71,38" fill="none" stroke="#54728C" stroke-width="1.1" stroke-dasharray="4,2.5" marker-end="url(#ar1)"/>
+      <text x="366" y="61" font-size="7.8" fill="#4A5968">定性先导、定性定量结合，下阶段结果不断回馈迭代（P70–P72）</text>
+    </g>
+  </svg>
+  <figcaption>图 1-2　复杂系统五步建模循环流程图</figcaption>
+</figure>
+
+<h2 class="section">1.4 课件经典建模范例与高频简答直接可抄模板 <span class="pg">(P47, P51–P55, P78)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">三大课件建模范例速查</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>分析法示例 — 流体质量守恒方程 (P47)</strong>：文字平衡式 <code>流入 − 流出 ± 注入/采出 = 质量增加量</code>；微元体极限得
+        <span class="m">−∇·(ρv) + q = ∂(ρφ)/∂t</span>（或 <span class="m">−div(ρv)+q=∂(ρφ)/∂t</span>）。</li>
+      <li><strong>推理法示例 — 化工厂 LP 生产优化 (P51)</strong>：产 A, B (<span class="m">x<sub>1</sub>,x<sub>2</sub></span> kg)，目标 <span class="m">max Z=700x<sub>1</sub>+1200x<sub>2</sub></span>，约束：煤 <span class="m">9x<sub>1</sub>+4x<sub>2</sub>≤360</span>、电 <span class="m">4000x<sub>1</sub>+5000x<sub>2</sub>≤200000</span>、劳力 <span class="m">3x<sub>1</sub>+10x<sub>2</sub>≤300</span>(<span class="m">x<sub>1</sub>,x<sub>2</sub>≥0</span>) → 最优解 <span class="m">(20,24)</span>，<span class="m">Z<sub>max</sub>=42800</span> 元。</li>
+      <li><strong>统计分析法示例 — 粮食产量回归 (P55)</strong>：播种面积/灌溉/化肥/气候 <span class="m">x<sub>1</sub>…x<sub>n</sub></span> → <span class="m">y(t)=a<sub>0</sub>+a<sub>1</sub>x<sub>1</sub>(t)+…+a<sub>n</sub>x<sub>n</sub>(t)</span>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">绪论高频简答 4 问标准话术</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>Q1 概念模型的独特定位？</strong> 独立于系统执行，<strong>只用于抽象和常规设计</strong>，是系统信息定义的规范描述，不用于专门的执行设计 (P36)。</li>
+      <li><strong>Q2 分析法与测试法为何互补？</strong> 分析法(演绎)机理清但难解复杂系统；测试法(归纳)免机理但难设最优实验；综合法=<strong>先分析法定结构，再辨识法定参数</strong> (P49)。</li>
+      <li><strong>Q3 典型系统模型缩写 (P78)？</strong> <strong>ISM</strong>(解释结构)、<strong>SS</strong>(状态空间)、<strong>SD</strong>(系统动力学)、<strong>CA</strong>(冲突分析)、软计算(ANN/GA)、Petri 网、ABM。</li>
+      <li><strong>Q4 建模现实意义 (P6)？</strong> ① 预测系统发展规律；② 评估系统控制方法；③ 计算系统控制成本。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= 第 2 章：系统结构模型 (ISM) ================= -->
+<div class="chapter">
+  <div class="num">2</div>
+  <div class="title">系统结构模型建模方法（ISM 手算大题全 SOP）</div>
+  <div class="tag">第 2 章 · 必考手算大题</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">2.1 基本概念与邻接矩阵 A / 可达矩阵 M 特性 <span class="pg">(P2–P30)</span></h2>
+<p><strong>核心命题</strong>：<strong>结构决定功能，功能影响结构</strong>。<strong>ISM</strong>（解释结构模型）借助计算机与人直觉（人判二元关系、机推可达阵并分层），突出优势是<strong>能求出其他方法找不出的间接联系</strong>。<strong>骨架矩阵 A′</strong> = 实现同一可达矩阵 M 且“1”最少（最小实现）的邻接矩阵。</p>
+<table class="compact">
+  <thead>
+    <tr><th style="width:16%">比较特性</th><th style="width:42%">邻接矩阵 A（直接二元联系，路长 = 1）</th><th style="width:42%">可达矩阵 M（任意长度通路，含自身路长 = 0）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">与有向图 G 关系</td><td><strong>一一对应</strong>（<span class="m">a<sub>ij</sub>=1</span> 表示 <span class="m">S<sub>i</sub>→S<sub>j</sub></span>）</td><td><strong>不一一对应</strong>（含越级冗余边可有相同 M）</td></tr>
+    <tr><td class="k">汇点(输出)/源点(输入)</td><td><strong>全 0 行</strong>=汇点(出度0)；<strong>全 0 列</strong>=源点(入度0)</td><td>行<strong>仅对角为 1</strong>=汇点；列<strong>仅对角为 1</strong>=源点</td></tr>
+    <tr><td class="k">强连接与幂意义</td><td><span class="m">A<sup>k</sup></span> 表示恰为 k 步可达；<span class="m">(A+I)<sup>k</sup></span> 表示 ≤k 步可达</td><td>全 1 阵=<strong>强连接图</strong>；<strong>行列完全相同两节点=强连接回路集</strong></td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">2.2 手算 SOP 1：求可达矩阵 M（幂乘法 + Warshall 互验） <span class="badge">必考</span></h2>
+<div class="callout sop">
+  <span class="label">方法 A（课件幂乘法，P19）：</span>① 构造 <span class="m">A<sub>1</sub> = A + I</span>；② 按<strong>布尔代数</strong>（<span class="m">1+1=1, 1×1=1</span>，普通矩阵乘后所有非零元置 1）依次计算 <span class="m">A<sub>2</sub>=A<sub>1</sub><sup>2</sup>, A<sub>3</sub>=A<sub>2</sub>A<sub>1</sub>, …</span> 直至首次 <span class="m">A<sub>r−1</sub> = A<sub>r</sub></span>，则 <span class="m">M = A<sub>r−1</sub></span>（<strong>【勘误 P19】</strong>必有 <span class="m">r ≤ n</span>，原课件误印 <span class="m">r &lt; n−1</span>）。<br>
+  <span class="label">方法 B（Warshall 考场速算验算，推荐！）：</span>初始 <span class="m">M ← A + I</span>；依次把每个节点 <span class="m">k = 1, 2, …, n</span> 当作中转站，凡满足 <strong><span class="m">M[i, k] = 1</span></strong> 的第 <span class="m">i</span> 行，执行 <strong>第 <span class="m">i</span> 行 ← 第 <span class="m">i</span> 行 OR 第 <span class="m">k</span> 行</strong>！比幂乘快 3 倍且几乎不出错。
+</div>
+
+<div class="callout example">
+  <span class="label">代入模板（6 节点含回路图 P16→P28）：</span>边 <span class="m">S<sub>4</sub>→S<sub>3</sub>,S<sub>5</sub>,S<sub>6</sub>; S<sub>3</sub>→S<sub>1</sub>,S<sub>2</sub>; S<sub>2</sub>→S<sub>3</sub>; S<sub>5</sub>,S<sub>6</sub>→S<sub>1</sub></span>。初阵 <span class="m">M<sup>(0)</sup>=A<sub>6</sub>+I</span>。<br>
+  Warshall 追踪：<span class="m">k=1,2</span> 无新增；<strong><span class="m">k=3</span></strong> 时第 2 行 <span class="m">[0,1,1,0,0,0]</span> 与第 4 行 <span class="m">[0,0,1,1,1,1]</span> 第 3 列为 1，均 OR 第 3 行 <span class="m">[1,1,1,0,0,0]</span> → 第 2 行变 <span class="m">[1,1,1,0,0,0]</span>（新增 <span class="m">2→1</span>），第 4 行全变 1（新增 <span class="m">4→1,2</span>）；<span class="m">k=4,5,6</span> 无变。所得 <span class="m">M<sub>6</sub></span> 中 <strong>S<sub>2</sub>, S<sub>3</sub> 行列全同 → 构成回路集</strong>，删去 S<sub>2</sub> 行/列即得 5 阶缩减矩阵 <span class="m">M′<sub>6</sub></span>。
+</div>
+
+<h2 class="section">2.3 手算 SOP 2：规范法四步建立 ISM（附 7 节点完整模板） <span class="badge">必考</span></h2>
+<figure class="fig" style="padding:1.2mm 1.5mm">
+  <svg viewBox="0 0 740 40" width="740" height="40" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+    <defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1B4F7E"/></marker></defs>
+    <g font-size="8" text-anchor="middle">
+      <rect x="2" y="10" width="54" height="26" rx="3" fill="#EEF5FB" stroke="#245B8E"/><text x="29" y="26" font-weight="700" fill="#123A5E">可达阵 M</text>
+      <line x1="56" y1="23" x2="94" y2="23" stroke="#1B4F7E" marker-end="url(#ar2)"/><text x="75" y="9" font-size="6.8" fill="#54728C">区域划分</text>
+      <rect x="96" y="10" width="76" height="26" rx="3" fill="#EEF5FB" stroke="#245B8E"/><text x="134" y="22" font-weight="700" fill="#123A5E">M(P)</text><text x="134" y="32" font-size="6.8" fill="#4A5968">块对角阵</text>
+      <line x1="172" y1="23" x2="210" y2="23" stroke="#1B4F7E" marker-end="url(#ar2)"/><text x="191" y="9" font-size="6.8" fill="#54728C">级位划分</text>
+      <rect x="212" y="10" width="76" height="26" rx="3" fill="#EEF5FB" stroke="#245B8E"/><text x="250" y="22" font-weight="700" fill="#123A5E">M(L)</text><text x="250" y="32" font-size="6.8" fill="#4A5968">分阶块三角</text>
+      <line x1="288" y1="23" x2="328" y2="23" stroke="#1B4F7E" marker-end="url(#ar2)"/><text x="308" y="9" font-size="6.8" fill="#54728C">去强连接</text>
+      <rect x="330" y="10" width="58" height="26" rx="3" fill="#EEF5FB" stroke="#245B8E"/><text x="359" y="26" font-weight="700" fill="#123A5E">M′(L)</text>
+      <line x1="388" y1="23" x2="428" y2="23" stroke="#1B4F7E" marker-end="url(#ar2)"/><text x="408" y="9" font-size="6.8" fill="#54728C">去越级边</text>
+      <rect x="430" y="10" width="60" height="26" rx="3" fill="#EEF5FB" stroke="#245B8E"/><text x="460" y="26" font-weight="700" fill="#123A5E">M″(L)</text>
+      <line x1="490" y1="23" x2="532" y2="23" stroke="#1B4F7E" marker-end="url(#ar2)"/><text x="511" y="9" font-size="6.8" fill="#54728C">减单位阵I</text>
+      <rect x="534" y="10" width="76" height="26" rx="3" fill="#FEF8EC" stroke="#B7791F" stroke-width="1.2"/><text x="572" y="22" font-weight="700" fill="#744210">骨架阵 A′</text><text x="572" y="32" font-size="6.8" fill="#744210">最小实现</text>
+      <line x1="610" y1="23" x2="646" y2="23" stroke="#1B4F7E" marker-end="url(#ar2)"/><text x="628" y="9" font-size="6.8" fill="#54728C">补环绘图</text>
+      <rect x="648" y="10" width="88" height="26" rx="3" fill="#E2ECF5" stroke="#123A5E" stroke-width="1.2"/><text x="692" y="22" font-weight="700" fill="#123A5E">D(A′) → ISM</text><text x="692" y="32" font-size="6.8" fill="#123A5E">递阶有向图解释</text>
+    </g>
+  </svg>
+</figure>
+
+<table class="compact">
+  <thead>
+    <tr><th style="width:14%">步骤</th><th style="width:86%">操作公式与判定标准</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">0. 列五类集合</td><td>由 M 直接读：<strong>可达集</strong> <span class="m">R(S<sub>i</sub>)={S<sub>j</sub>|m<sub>ij</sub>=1}</span>(第 i 行 1)；<strong>先行集</strong> <span class="m">A(S<sub>i</sub>)={S<sub>j</sub>|m<sub>ji</sub>=1}</span>(第 i 列 1)；<strong>共同集</strong> <span class="m">C(S<sub>i</sub>)=R(S<sub>i</sub>)∩A(S<sub>i</sub>)</span>(仅含自身及强连接要素)；<strong>起始集(源)</strong> <span class="m">B(S)={S<sub>i</sub>|C=A}</span>；<strong>终止集(汇)</strong> <span class="m">E(S)={S<sub>i</sub>|C=R}</span>。</td></tr>
+    <tr><td class="k">1. 区域划分<br><span class="pg">(P47–59)</span></td><td>取 <span class="m">b<sub>u</sub>,b<sub>v</sub>∈B(S)</span>，若 <span class="m">R(b<sub>u</sub>)∩R(b<sub>v</sub>) = ∅</span> 则各携其可达集分属独立区域（等价判据：取 <span class="m">e<sub>u</sub>,e<sub>v</sub>∈E(S)</span> 查 <span class="m">A(e<sub>u</sub>)∩A(e<sub>v</sub>)</span>，<strong>【勘误 P49】</strong>原课件误印为 <span class="m">E(b<sub>u</sub>)</span>）。按区域重排行/列得块对角阵 <span class="m">M(P)</span>。</td></tr>
+    <tr><td class="k">2. 级位划分<br><span class="pg">(P60–70)</span></td><td>在每个独立区域内逐轮剥离：<span class="m">L<sub>0</sub>=∅</span>，第 k 轮找剩余子集中满足 <strong><span class="m">C<sub>k−1</sub>(S<sub>i</sub>) = R<sub>k−1</sub>(S<sub>i</sub>)</span></strong> 的全部要素构成 <span class="m">L<sub>k</sub></span>（<span class="m">L<sub>1</sub></span> 为最高层/汇点层），<strong>划去已选元素后重算剩余 R, A, C</strong> 再进行第 k+1 轮！按层级重排得区域块三角阵 <span class="m">M(L)</span>。</td></tr>
+    <tr><td class="k">3. 提取骨架阵<br><span class="pg">(P71–76)</span></td><td>① <strong>去强连接</strong>：同层行列全同节点只留 1 个代表得 <span class="m">M′(L)</span>；② <strong>去越级关系</strong>：若 <span class="m">S<sub>i</sub></span> 经中间节点 <span class="m">S<sub>k</sub></span> 可达 <span class="m">S<sub>j</sub></span>，置 <span class="m">(i,j)=0</span> 得 <span class="m">M″(L)</span>；③ <strong>减单位阵 I</strong>：对角 1 全置 0 得骨架矩阵 <span class="m">A′</span>。</td></tr>
+    <tr><td class="k">4. 画递阶图</td><td>分区域自上(<span class="m">L<sub>1</sub></span>)向下(<span class="m">L<sub>l</sub></span>)排列 → <strong>补回被删的强连接要素画双向弧</strong> → 按 <span class="m">A′</span> 画逐级有向弧 → 代入现实文字得 ISM。</td></tr>
+  </tbody>
+</table>
+
+<div class="grid-2-uneven">
+  <div class="callout example" style="margin:0">
+    <span class="label">7 节点规范法浓缩模板（P52–P78）：</span>边 <span class="m">7→2→1; 3→4→5; 4↔6</span>。<br>
+    ① <strong>分区</strong>：<span class="m">B(S)={3,7}</span>，<span class="m">R(3)={3,4,5,6}</span> 与 <span class="m">R(7)={1,2,7}</span> 交空 → <span class="m">P<sub>1</sub>={3,4,5,6}</span>，<span class="m">P<sub>2</sub>={1,2,7}</span>。<br>
+    ② <strong>分层</strong>(<span class="m">P<sub>1</sub></span>)：第 1 轮仅 5 满足 <span class="m">C=R={5}</span> → <span class="m">L<sub>1</sub>={5}</span>；<strong>删去 5</strong> 后第 2 轮 4,6 均有 <span class="m">R<sub>1</sub>=C<sub>1</sub>={4,6}</span> → <span class="m">L<sub>2</sub>={4,6}</span>；删去 4,6 得 <span class="m">L<sub>3</sub>={3}</span>。同理 <span class="m">P<sub>2</sub></span> 得 <span class="m">{1},{2},{7}</span>。<br>
+    ③ <strong>骨架阵 A′</strong>：缩减删 6；去越级 <span class="m">(3,5)=0, (7,1)=0</span>；减 I 后仅 <span class="m">4→5, 3→4, 2→1, 7→2</span> 为 1。绘图补回 <span class="m">4↔6</span>（如右图）。
+  </div>
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 280 112" width="280" height="112" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <defs><marker id="arU" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+      <!-- 背景框分区 -->
+      <rect x="34" y="4" width="136" height="102" rx="4" fill="#F8FBFE" stroke="#9CB6CF" stroke-dasharray="3,2"/>
+      <text x="102" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#245B8E">区域 P₁</text>
+      <rect x="180" y="4" width="92" height="102" rx="4" fill="#F8FBFE" stroke="#9CB6CF" stroke-dasharray="3,2"/>
+      <text x="226" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#245B8E">区域 P₂</text>
+      <!-- 层级标签 -->
+      <g font-size="8" font-weight="700" fill="#54728C">
+        <text x="6" y="34">L₁(顶)</text><text x="6" y="64">L₂(中)</text><text x="6" y="94">L₃(底)</text>
+      </g>
+      <!-- P1 节点 -->
+      <circle cx="80" cy="30" r="10" fill="#E2ECF5" stroke="#123A5E" stroke-width="1.2"/><text x="80" y="33.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">5</text>
+      <circle cx="80" cy="60" r="10" fill="#EEF5FB" stroke="#123A5E" stroke-width="1.2"/><text x="80" y="63.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">4</text>
+      <circle cx="136" cy="60" r="10" fill="#FEF8EC" stroke="#B7791F" stroke-width="1.2"/><text x="136" y="63.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#744210">6</text>
+      <circle cx="80" cy="90" r="10" fill="#EEF5FB" stroke="#123A5E" stroke-width="1.2"/><text x="80" y="93.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">3</text>
+      <line x1="80" y1="80" x2="80" y2="71" stroke="#123A5E" stroke-width="1.2" marker-end="url(#arU)"/>
+      <line x1="80" y1="50" x2="80" y2="41" stroke="#123A5E" stroke-width="1.2" marker-end="url(#arU)"/>
+      <line x1="90" y1="57" x2="125" y2="57" stroke="#B7791F" stroke-width="1.2" marker-end="url(#arU)"/>
+      <line x1="126" y1="63" x2="91" y2="63" stroke="#B7791F" stroke-width="1.2" marker-end="url(#arU)"/>
+      <text x="136" y="81" text-anchor="middle" font-size="7" fill="#9C6B16">补回强连接</text>
+      <!-- P2 节点 -->
+      <circle cx="226" cy="30" r="10" fill="#E2ECF5" stroke="#123A5E" stroke-width="1.2"/><text x="226" y="33.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">1</text>
+      <circle cx="226" cy="60" r="10" fill="#EEF5FB" stroke="#123A5E" stroke-width="1.2"/><text x="226" y="63.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">2</text>
+      <circle cx="226" cy="90" r="10" fill="#EEF5FB" stroke="#123A5E" stroke-width="1.2"/><text x="226" y="93.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#123A5E">7</text>
+      <line x1="226" y1="80" x2="226" y2="71" stroke="#123A5E" stroke-width="1.2" marker-end="url(#arU)"/>
+      <line x1="226" y1="50" x2="226" y2="41" stroke="#123A5E" stroke-width="1.2" marker-end="url(#arU)"/>
+    </svg>
+    <figcaption>图 2-1　7 节点递阶有向图 D(A′)（P78）</figcaption>
+  </figure>
+</div>
+
+<h2 class="section">2.4 手算 SOP 3：实用法 V/A/X 方格图法与高频避坑 <span class="pg">(P81–P92)</span></h2>
+<div class="grid-2">
+  <div class="callout sop" style="margin:0">
+    <span class="label">实用法快捷 3 步（中小规模手算最快）：</span><br>
+    1. <strong>读 V/A/X 写可达阵 M</strong>（对角全置 1）：<strong><code>V</code>=行→列</strong>(<span class="m">m<sub>行,列</sub>=1</span>)；<strong><code>A</code>=列→行</strong>(<span class="m">m<sub>列,行</sub>=1</span>)；<strong><code>X</code>=双向强连接</strong>(均置 1)；括号 <code>(V)/(A)</code> 为传递推断。<br>
+    2. <strong>化为缩减阵 M′ 后按行“1”个数升序同步重排行/列</strong>（注意须先删强连接，否则单位阵会被破坏）。<br>
+    3. <strong>从左上向右下依次框最大阶单位子阵 I</strong>：每个方框即一个层次（如 7 节点重排 <code>[1,5 | 2,4 | 7,3]</code> 得 3 个 2 阶单位阵，补回 S<sub>6</sub> 与规范法完全一致）。
+  </div>
+  <div class="callout mistake" style="margin:0">
+    <span class="label">ISM 考场 4 大高频失分陷阱：</span><br>
+    1. <strong><code>A</code> 方向写反！</strong>第 S<sub>2</sub> 行第 S<sub>5</sub> 列填 <code>A</code> 意为 S<sub>5</sub>→S<sub>2</sub>，置 <strong><span class="m">m<sub>52</sub>=1</span></strong> 而非 m<sub>25</sub>！<br>
+    2. <strong>级位划分不删元素！</strong>剥离 L<sub>1</sub> 后必须把 L<sub>1</sub> 从剩余各行 R, A 中彻底划掉再算下一轮。<br>
+    3. <strong>画图忘补强连接！</strong>提取 A′ 时删去了同层强连接节点，画 D(A′) 必补回并画双向弧。<br>
+    4. <strong>科研管理案例勘误 (P104–109)</strong>：原课件 P104 阵未完全传递闭包且 P109 列未同步重排，但 4 层结果（根子层 S<sub>6</sub>,S<sub>10</sub>,S<sub>12</sub>）仍正确。
+  </div>
+</div>
+
+<h2 class="section">2.5 考场手算表格范本与课件两大综合案例速查 <span class="pg">(P21, P54–P69, P93–P115)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">范本 A：规范法 R/A/C 表格标准写法（7 节点例 P54–69）</div>
+    <table class="compact" style="margin:.6mm 0 1mm">
+      <thead><tr><th class="c">S<sub>i</sub></th><th>R(S<sub>i</sub>)</th><th>A(S<sub>i</sub>)</th><th>C=R∩A</th><th class="c">B(S)</th><th class="c">剥离层级</th></tr></thead>
+      <tbody>
+        <tr><td class="c k">1</td><td>1</td><td>1,2,7</td><td>1</td><td class="c">—</td><td class="c">P₂-L₁</td></tr>
+        <tr><td class="c k">2</td><td>1,2</td><td>2,7</td><td>2</td><td class="c">—</td><td class="c">P₂-L₂</td></tr>
+        <tr><td class="c k">3</td><td>3,4,5,6</td><td>3</td><td>3</td><td class="c"><strong>S₃</strong></td><td class="c">P₁-L₃</td></tr>
+        <tr><td class="c k">4</td><td>4,5,6</td><td>3,4,6</td><td><strong>4,6</strong></td><td class="c">—</td><td class="c">P₁-L₂(环)</td></tr>
+        <tr><td class="c k">5</td><td>5</td><td>3,4,5,6</td><td>5</td><td class="c">—</td><td class="c">P₁-L₁</td></tr>
+        <tr><td class="c k">6</td><td>4,5,6</td><td>3,4,6</td><td><strong>4,6</strong></td><td class="c">—</td><td class="c">P₁-L₂(环)</td></tr>
+        <tr><td class="c k">7</td><td>1,2,7</td><td>7</td><td>7</td><td class="c"><strong>S₇</strong></td><td class="c">P₂-L₃</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin:0"><strong>7 节点实用法方格图读阵技巧 (P87)</strong>：对角置 1；<code>(S₁,S₂)=A</code>→置 m<sub>21</sub>=1；<code>(S₄,S₆)=X</code>→置 m<sub>46</sub>=m<sub>64</sub>=1；删 S<sub>6</sub> 后按行“1”个数排序 <code>[1,5 | 2,4 | 7,3]</code> 框单位阵即得 3 层。</p>
+  </div>
+  <div class="card">
+    <div class="ct">范本 B：5 节点幂乘法 &amp; 两大 ISM 解释分析模板</div>
+    <p style="margin-bottom:1mm"><strong>5 节点幂乘法 (P21)</strong>：边 <span class="m">1→2→3→4, 5→3</span>，得 <span class="m">A<sub>1</sub>=</span><table class="mat"><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></table> → <span class="m">A<sub>2</sub>=A<sub>1</sub><sup>2</sup></span> 新增 (1,3),(2,4),(5,4) → <span class="m">A<sub>3</sub>=A<sub>2</sub>A<sub>1</sub></span> 再新增 (1,4) → <span class="m">A<sub>4</sub>=A<sub>3</sub></span> 停，故 <span class="m">M=A<sub>3</sub></span>。</p>
+    <ul class="sq" style="margin:0">
+      <li><strong>案例 1 人口系统 ISM (12 要素, P93–97)</strong>：4 层结构——L₁ 目标层(总人口) ← L₂ 直接层(出生率/死亡率) ← L₃ 中间层(生育能力/计生政策↔思想风俗/期望寿命) ← L₄ 深层基础(医疗/营养/收入/素质/污染)。</li>
+      <li><strong>案例 2 科研装备管理 ISM (13 要素, P100–115)</strong>：4 层——<strong>表面问题层</strong>(S₀职能未发挥) ← <strong>潜在问题层</strong>(S₁,S₂,S₃,S₁₁) ← <strong>原因层</strong>(S₄,S₅,S₇,S₈,S₉) ← <strong>根子层</strong>(<strong>S₆人员素质、S₁₂机构设置、S₁₀规章制度</strong>) → 对应三大整改措施：业务培训、机构重组、健全制度。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= 第 3 章：系统动力学 (SD) ================= -->
+<div class="chapter">
+  <div class="num">3</div>
+  <div class="title">系统动力学建模方法（CLD · 流图 · DYNAMO · 三大反馈）</div>
+  <div class="tag">第 3 章 · 覆盖 P140–142 全 4 道复习题</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">3.1 核心哲学、因果关系图（CLD）与主环转移 <span class="badge blue">复习题 1</span> <span class="pg">(P1–P32)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">SD 定位、哲学与社会系统特征</div>
+    <ul class="sq">
+      <li><strong>提出者</strong>：MIT <strong>J. W. Forrester</strong> (1972)；核心哲学：<strong>“系统结构决定系统功能(行为)”</strong>，从内部互为因果反馈结构找根源（内生视角）。</li>
+      <li><strong>研究对象</strong>：高阶、非线性、多重反馈社会系统（四特征：<strong>目的性、抉择性、自律性、非线性</strong>）；重<strong>变化趋势与方案比选</strong>，不求精确点数据。</li>
+      <li><strong>优缺点 (P128–130)</strong>：优=容数千变量、定性定量结合、实际系统实验室、表/延迟函数便利、擅长期战略分析；缺=<strong>精度低</strong>、仅限仿真时段、单次仅得<strong>特解</strong>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">因果回路极性判定与主环转移 (P17–P32)</div>
+    <ul class="sq">
+      <li><strong>因果箭</strong>：<code>+</code> 同向变化，<code>−</code> 反向变化（变量名尽量用中性词如“库存量”）。</li>
+      <li><strong>回路/链极性乘法口诀</strong>：沿线符号乘积——<strong>偶数个负号 = <code>+</code>（正反馈增强环）</strong>，<strong>奇数个负号 = <code>−</code>（负反馈调节环）</strong>。</li>
+      <li><strong>主环动态转移 (P25–31)</strong>：城市系统初期人口-经济正环主导增长；规模扩大后主环转向环境与用地 3 个负环趋稳（<strong>【勘误 P28】</strong><code>商业用地→商业活动</code>应为 <code>+</code>）。</li>
+      <li><strong>翻倍直觉 (P19)</strong>：睡莲每天翻倍 50 天满池，提前 10 天干预时仅占 <span class="m">1/2<sup>10</sup>≈0.1%</span>；70 法则 <span class="m">T<sub>2</sub>≈70/(100r)</span>。<strong>CLD 缺点</strong>：不能区分变量积累性质→须画流图。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">3.2 系统流图符号速查与 L/R/A 转化四铁律 <span class="badge blue">复习题 2</span> <span class="pg">(P33–P50)</span></h2>
+<figure class="fig" style="padding:1.2mm 1.5mm">
+  <svg viewBox="0 0 740 86" width="740" height="86" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+    <defs><marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+    <g font-size="7.8" fill="#1B2631" text-anchor="middle">
+      <!-- 1 实体流 & 信息流 -->
+      <line x1="12" y1="18" x2="78" y2="18" stroke="#123A5E" stroke-width="1.6" marker-end="url(#ar3)"/>
+      <text x="45" y="33" font-weight="700">实体流(实线)</text>
+      <line x1="12" y1="54" x2="78" y2="54" stroke="#245B8E" stroke-width="1.2" stroke-dasharray="4,2.5" marker-end="url(#ar3)"/>
+      <text x="45" y="69" font-weight="700">信息流(虚线)</text>
+      <text x="45" y="80" font-size="6.8" fill="#54728C">闭合反馈回路</text>
+
+      <!-- 2 水准 L -->
+      <rect x="96" y="14" width="60" height="30" fill="#EEF5FB" stroke="#123A5E" stroke-width="1.5"/>
+      <text x="126" y="33" font-size="10.5" font-weight="800" fill="#123A5E">L</text>
+      <text x="126" y="60" font-weight="700">水准/流位</text>
+      <text x="126" y="72" font-size="6.8" fill="#54728C">积累量(时点.K)</text>
+
+      <!-- 3 速率 R -->
+      <line x1="170" y1="30" x2="246" y2="30" stroke="#123A5E" stroke-width="1.4" marker-end="url(#ar3)"/>
+      <polygon points="196,21 208,30 196,39 220,21 208,30 220,39" fill="#FFFFFF" stroke="#123A5E" stroke-width="1.3"/>
+      <polygon points="196,21 208,30 196,39" fill="#E2ECF5" stroke="#123A5E" stroke-width="1.2"/>
+      <polygon points="220,21 208,30 220,39" fill="#E2ECF5" stroke="#123A5E" stroke-width="1.2"/>
+      <rect x="196" y="42" width="24" height="12" fill="#FFF" stroke="#123A5E" stroke-width="1"/>
+      <text x="208" y="51" font-size="7.5" font-weight="700">R</text>
+      <text x="208" y="67" font-weight="700">速率/流率(阀门)</text>
+      <text x="208" y="78" font-size="6.8" fill="#54728C">变化率(时段.KL)</text>
+
+      <!-- 4 源与汇 -->
+      <path d="M275,38 C265,38 263,24 273,22 C275,13 292,12 296,20 C306,19 310,32 301,37 C298,42 280,43 275,38 Z" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+      <text x="286" y="31" font-size="8" font-weight="700" fill="#475569">源/汇</text>
+      <text x="286" y="60" font-weight="700">边界外源汇</text>
+      <text x="286" y="72" font-size="6.8" fill="#54728C">容量无穷云朵</text>
+
+      <!-- 5 辅助 A -->
+      <circle cx="352" cy="29" r="15" fill="#EEF5FB" stroke="#245B8E" stroke-width="1.3"/>
+      <text x="352" y="33" font-size="10" font-weight="700" fill="#123A5E">A</text>
+      <text x="352" y="60" font-weight="700">辅助变量</text>
+      <text x="352" y="72" font-size="6.8" fill="#54728C">拆解简化R(.K)</text>
+
+      <!-- 6 参数 C -->
+      <circle cx="416" cy="29" r="7" fill="#FFF" stroke="#123A5E" stroke-width="1.2"/>
+      <line x1="423" y1="29" x2="444" y2="29" stroke="#245B8E" stroke-dasharray="3,2" marker-end="url(#ar3)"/>
+      <text x="416" y="32" font-size="7.5" font-weight="700">C</text>
+      <text x="424" y="60" font-weight="700">参数/常量</text>
+      <text x="424" y="72" font-size="6.8" fill="#54728C">无时间下标</text>
+
+      <!-- 7 延迟 Delay -->
+      <rect x="466" y="13" width="66" height="32" fill="#FEF8EC" stroke="#9C6B16" stroke-width="1.2"/>
+      <line x1="466" y1="26" x2="532" y2="26" stroke="#9C6B16" stroke-width="1"/>
+      <line x1="488" y1="26" x2="488" y2="45" stroke="#9C6B16" stroke-width="1"/>
+      <line x1="510" y1="26" x2="510" y2="45" stroke="#9C6B16" stroke-width="1"/>
+      <text x="499" y="22" font-size="7.2" font-weight="700" fill="#744210">1 水平名</text>
+      <text x="477" y="38" font-size="6.8" fill="#744210">2函</text>
+      <text x="499" y="38" font-size="6.8" fill="#744210">3出</text>
+      <text x="521" y="38" font-size="6.8" fill="#744210">4常</text>
+      <text x="499" y="60" font-weight="700">延迟/滞后</text>
+      <text x="499" y="72" font-size="6.8" fill="#54728C">DELAY/DLINF3</text>
+
+      <!-- 8 表函数 -->
+      <circle cx="584" cy="29" r="15" fill="#FFF" stroke="#123A5E" stroke-width="1.2"/>
+      <line x1="572" y1="22" x2="596" y2="22" stroke="#123A5E" stroke-width="1"/>
+      <line x1="572" y1="36" x2="596" y2="36" stroke="#123A5E" stroke-width="1"/>
+      <text x="584" y="32" font-size="7.5" font-weight="700">T</text>
+      <text x="584" y="60" font-weight="700">表函数</text>
+      <text x="584" y="72" font-size="6.8" fill="#54728C">非线性分段表</text>
+
+      <!-- 9 外生变量 -->
+      <circle cx="672" cy="29" r="16" fill="#FFF" stroke="#123A5E" stroke-width="1.2"/>
+      <circle cx="672" cy="29" r="12" fill="#F8FAFC" stroke="#123A5E" stroke-width="1.1"/>
+      <text x="672" y="32.5" font-size="8" font-weight="700">外生</text>
+      <text x="672" y="60" font-weight="700">外生变量(双圈)</text>
+      <text x="672" y="72" font-size="6.8" fill="#54728C">不受内部反馈控制</text>
+    </g>
+  </svg>
+  <figcaption>图 3-1　系统流图核心要素符号速查（P38–P48；实线传物质、虚线传信息）</figcaption>
+</figure>
+
+<div class="callout sop">
+  <span class="label">流图 L/R/A 转化四铁律（必背！P50 &amp; P141）：</span>
+  ① <strong>时点 vs 时段</strong>：水准 <code>L</code> 是积累量，任意时点可测（冻结时间仍可点数）；速率 <code>R</code> 仅在时段有意义（含“/年、/周”）；
+  ② <strong>决策关注优先</strong>：决策者最关注需输出的量设为 <code>L</code>；
+  ③ <strong>交替连接铁律</strong>：反馈回路中<strong>两个 <code>L</code> 或两个 <code>R</code> 绝不能直接相连</strong>（须经 <code>L→信息→(A)→R→实体→L</code>）；
+  ④ <strong>降阶原则</strong>：尽量减少回路中 <code>L</code> 的个数以降低阶次（例：零售-工厂例舍“产量”作 <code>L</code>），故辅助变量 <code>A</code> 通常较多。
+</div>
+
+<h2 class="section">3.3 数学模型与 DYNAMO 仿真全查表 <span class="badge blue">复习题 3 &amp; 4</span> <span class="pg">(P51–P98)</span></h2>
+<p><strong>流图四类数学方程</strong>：流位方程 <span class="m">L̇<sub>r</sub>(t) = R<sub>in</sub><sup>(r)</sup> − R<sub>out</sub><sup>(r)</sup></span>（<strong>【勘误 P51/P67】</strong>原课件漏导数点；P67 林业 <code>R1</code> 应为 <code>R4=C4*L3</code>）、流率方程 <span class="m">R</span>、辅助方程 <span class="m">V</span>、初值方程 <span class="m">L(0)</span>。<br>
+<strong>DYNAMO 15 语句 (P73–75)</strong>：变量名 <strong>1–6 字符、字母开头</strong>、禁保留字；方程 7 种(<code>L,R,A,S,C,N,T</code>)、控制 5 种(<code>SPEC,OPT,PRINT,PLOT,RUN</code>)、其他 3 种(<code>*</code>标题, <code>NOTE</code>注释, <code>X</code>续行)。<code>PLOT</code> 中逗号 <code>,</code> 同比例，斜杠 <code>/</code> 不同比例。</p>
+
+<div class="grid-2-uneven">
+  <table class="compact" style="margin:0">
+    <thead>
+      <tr><th class="c">左端</th><th class="c">下标</th><th class="c">右 L</th><th class="c">右 A</th><th class="c">右 R</th><th class="c">右 S</th><th class="c">右 C/N</th><th>计算顺序与排错</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c k">L</td><td class="c m"><strong>.K</strong></td><td class="c m">.J</td><td class="c m">.J</td><td class="c m">.JK</td><td class="c" style="color:#B83227"><strong>不可</strong></td><td class="c">无</td><td>① 用上步状态速率积分</td></tr>
+      <tr><td class="c k">A</td><td class="c m"><strong>.K</strong></td><td class="c m">.K</td><td class="c m">.K</td><td class="c m">.JK</td><td class="c" style="color:#B83227"><strong>不可</strong></td><td class="c">无</td><td>② 由当前 L.K 算辅助</td></tr>
+      <tr><td class="c k">R</td><td class="c m"><strong>.KL</strong></td><td class="c m">.K</td><td class="c m">.K</td><td class="c m">.JK</td><td class="c" style="color:#B83227"><strong>不可</strong></td><td class="c">无</td><td>③ 算下一时段流率</td></tr>
+      <tr><td class="c k">S</td><td class="c m"><strong>.K</strong></td><td class="c m">.K</td><td class="c m">.K</td><td class="c m">.JK</td><td class="c m">.K</td><td class="c">无</td><td>④ 仅输出汇总，禁入回路</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="margin:0">
+    <div class="ct">表函数与常用宏/测试函数 (P87–P98)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>表函数</strong>：<code>A Y.K=TABLE(TY,X.K,X0,Xn,dX)</code> + <code>T TY=w0/w1/...</code>（<strong>【勘误 P122】</strong><code>LSUBR,K</code> 必改 <code>LSUBR.K</code>）。</li>
+      <li><strong>测试/逻辑</strong>：<code>STEP(v,t0)</code> 阶跃、<code>PULSE(h,t0,int)</code> 脉冲、<code>RAMP(k,t0)</code> 斜坡、<code>CLIP(p,q,r,s)</code>（<span class="m">r≥s</span>取p否则q）、<code>NOISE()</code>。</li>
+      <li><strong>延迟宏函数</strong>：<code>SMOOTH(IN,D)</code> 一阶信息平滑；<code>DLINF3(IN,D)</code> <strong>三阶信息延迟(S型)</strong>；<code>DELAY1/2</code> 物质延迟；<code>DELAYP</code> 带在途存量。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">3.4 三大典型反馈结构 DYNAMO 模板与手算验算 <span class="badge">核心必考</span> <span class="pg">(P99–P109)</span></h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:15%">结构与参数</th><th style="width:41%">标准 DYNAMO 核心语句（已修 LENGTH/PRTPER 拼写）</th><th style="width:44%">逐步手算核验表（DT = 1）与动态行为</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="k">一阶正反馈<br>人口增长<br><span class="pg">(P99–101)</span></td>
+      <td><pre class="code" style="margin:0">SPEC DT=1/LENGTH=30/PRTPER=1/PLTPER=1
+L P.K = P.J + DT*(R1.JK - 0)
+N P = 100
+R R1.KL = P.K * C1
+C C1 = 0.02</pre></td>
+      <td>k=0: P=100, R1=2 ｜ k=1: P=102, R1=2.04 ｜ k=2: P=104.04, R1=2.0808。<br><strong>行为</strong>：<strong>指数增长</strong>（<span class="m">P<sub>k</sub>=100×1.02<sup>k</sup></span>，自我强化）。</td>
+    </tr>
+    <tr>
+      <td class="k">一阶负反馈<br>单级库存<br><span class="pg">(P102–104)</span></td>
+      <td><pre class="code" style="margin:0">SPEC DT=1/LENGTH=20/PRTPER=1/PLTPER=1
+L I.K = I.J + DT*(R1.JK - 0)
+N I = X   /  C X=1000, Y=6000, Z=5
+A D.K = Y - I.K
+R R1.KL = D.K / Z</pre></td>
+      <td>k=0: I=1000, D=5000, R1=1000 ｜ k=1: I=2000, D=4000, R1=800<br>k=2: I=2800, D=3200, R1=640 ｜ k=3: I=3440, D=2560, R1=512<br>k=4: I=3952, D=2048, R1=<strong>409.6</strong>（P104 截断写 409）。<strong>单调寻的渐近稳</strong>。</td>
+    </tr>
+    <tr>
+      <td class="k">两阶负反馈<br>含在途存货 G<br><span class="pg">(P106–109)</span></td>
+      <td><pre class="code" style="margin:0">L G.K = G.J + DT*(R1.JK - R2.JK)
+N G = V   /  C V=10000, W=10
+R R1.KL = D.K / Z  /  A D.K = Y - I.K
+R R2.KL = G.K / W
+L I.K = I.J + DT*(R2.JK - 0) / N I=X
+C X=1000, Y=6000, Z=5</pre></td>
+      <td>k=0: G=10000, D=5000, R1=1000, R2=1000, I=1000<br>k=1: G=10000, D=4000, R1=800, R2=1000, I=2000<br>k=2: G=9800, D=3000, R1=600, R2=980, I=3000<br>k=3: G=9420, D=2020, R1=404, R2=942, I=3980<br>k=4: G=8882, D=1078, R1=215.6, R2=888.2, I=4922<br><strong>过冲欠阻尼振荡</strong>！<span class="m">ζ=½√(Z/W)=0.354&lt;1</span>；减振荡须<strong>减 W 或增 Z</strong>。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="grid-2-uneven">
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 380 86" width="380" height="86" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <!-- 图1 一阶正反馈 -->
+      <g transform="translate(8,8)">
+        <line x1="10" y1="58" x2="105" y2="58" stroke="#475569" stroke-width="1"/>
+        <line x1="10" y1="58" x2="10" y2="8" stroke="#475569" stroke-width="1"/>
+        <path d="M10,50 Q55,46 98,10" fill="none" stroke="#B83227" stroke-width="1.8"/>
+        <text x="58" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">一阶正反馈：指数增长</text>
+      </g>
+      <!-- 图2 一阶负反馈 -->
+      <g transform="translate(132,8)">
+        <line x1="10" y1="58" x2="105" y2="58" stroke="#475569" stroke-width="1"/>
+        <line x1="10" y1="58" x2="10" y2="8" stroke="#475569" stroke-width="1"/>
+        <line x1="10" y1="18" x2="102" y2="18" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
+        <text x="95" y="15" font-size="7" fill="#64748B">Y=6000</text>
+        <path d="M10,52 Q35,22 100,19" fill="none" stroke="#245B8E" stroke-width="1.8"/>
+        <text x="58" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">一阶负反馈：单调寻的</text>
+      </g>
+      <!-- 图3 两阶负反馈 -->
+      <g transform="translate(256,8)">
+        <line x1="10" y1="58" x2="112" y2="58" stroke="#475569" stroke-width="1"/>
+        <line x1="10" y1="58" x2="10" y2="8" stroke="#475569" stroke-width="1"/>
+        <line x1="10" y1="30" x2="108" y2="30" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
+        <path d="M10,54 C24,52 30,6 44,10 C56,14 60,44 74,40 C86,36 90,24 106,30" fill="none" stroke="#2A7B56" stroke-width="1.8"/>
+        <text x="61" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">两阶负反馈：过冲振荡</text>
+      </g>
+    </svg>
+    <figcaption>图 3-2　三种典型反馈结构动态响应曲线对比</figcaption>
+  </figure>
+  <div class="card" style="margin:0">
+    <div class="ct">四维模型检验 &amp; Vensim 静态分析 (P125–139)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>四维检验</strong>：① <strong>结构适合性</strong>(量纲、极端条件、边界闭合)；② <strong>行为适合性</strong>(结构/参数灵敏度)；③ <strong>结构一致性</strong>；④ <strong>行为一致性</strong>。</li>
+      <li><strong>Vensim 三分析</strong>：<strong>原因树</strong>(反向追溯边界)、<strong>结果树</strong>(正向追溯影响)、<strong>反馈回路</strong>(<strong>注意不自动判正负极性！</strong>)。运行生成 <code>.vdf</code> 文件对比多情景。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">3.5 课件三大综合建模案例核心结构速查 <span class="pg">(P53–P68, P110–P123)</span></h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:17%">课件案例</th><th style="width:33%">流位 L / 流率 R / 关键结构</th><th style="width:50%">核心机理、方程要点与考场可复用建模套路</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">零售店—工厂<br>订货策略<br><span class="pg">(P53–63)</span></td><td><strong>L</strong>：<code>L1</code>未供订货、<code>L2</code>商店库存；<strong>R</strong>：<code>R1</code>订货率→L1、<code>R2</code>生产率(出L1进L2)、<code>R3</code>销售率；<strong>外生</strong>：顾客购货 <code>D</code></td><td>两条实体流（订货流 + 商品流）经 <code>R2</code> 耦合；<strong>经典示范</strong>：<strong>舍弃“产量”作流位</strong>以贯彻“减少 L 变量降阶”原则！</td></tr>
+    <tr><td class="k">地区林业系统<br><span class="pg">(P64–68)</span></td><td><strong>L</strong>：<code>L1</code>宜林荒地、<code>L2</code>造林面积、<code>L3</code>森林面积；<strong>R</strong>：<code>R1</code>荒地增率、<code>R2</code>造林率、<code>R3</code>成林率、<code>R4</code>毁林率</td><td>流位 <span class="m">L̇<sub>1</sub>=R<sub>1</sub>−R<sub>2</sub>, L̇<sub>2</sub>=R<sub>2</sub>−R<sub>3</sub>, L̇<sub>3</sub>=R<sub>3</sub>−R<sub>4</sub></span>；<span class="m">R<sub>1</sub>=R<sub>4</sub>=C<sub>4</sub>L<sub>3</sub></span>(P67勘误)，<span class="m">R<sub>3</sub>=L<sub>2</sub>/C<sub>3</sub></span>；<strong>分段决策</strong> <span class="m">R<sub>2</sub>=L<sub>1</sub>/C<sub>1</sub> (D&lt;D<sub>min</sub>)</span> 或 <span class="m">D/C<sub>2</sub> (D≥D<sub>min</sub>)</span>。</td></tr>
+    <tr><td class="k">野兔—山猫<br>生态捕食模型<br><span class="pg">(P110–123)</span></td><td><strong>L</strong>：<code>RABBIT</code>(初700, 容纳量<code>CC=2400</code>)、<code>LYNX</code>(初6, 生存需<code>RRPLS=200</code>)；3 张表函数 <code>TRNBF/TRKPL/TLNBF</code></td><td>捕食主负环 + 兔密度非线性自限环 + 狩猎负环。<br>关键表函数写法：<code>A RDEN.K=RABBIT.K/CC</code>；<code>A RNBF.K=TABLE(TRNBF,RDEN.K,0,1.25,0.25)</code>；<code>A LNBF.K=TABLE(TLNBF,<strong>LSUBR.K</strong>,0,2,0.5)</code>（修正 P122 逗号错）。</td></tr>
+  </tbody>
+</table>
+
+<!-- ================= 第 4 章：模糊数学建模 ================= -->
+<div class="chapter">
+  <div class="num">4</div>
+  <div class="title">模糊数学建模（综合评判 · 聚类 · AHP 与三角 FAHP）</div>
+  <div class="tag">第 4 章 · P170–172 全 6 题（剔除不考梯形 FAHP）</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">4.1 模糊集、常用算子与模糊矩阵基础 <span class="pg">(P3–P50)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">模糊子集、表示法与核心性质 (P3–P32)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>三类现象</strong>：确定性(经典)、随机性(概率)、<strong>模糊性</strong>(外延不清、亦此亦彼 → 1965 <strong>Zadeh</strong>，隶属函数值域 <strong><span class="m">[0,1]</span></strong>，过渡点 0.5)。</li>
+      <li><strong>四表示法</strong>：Zadeh 离散 <span class="m">∑A(x<sub>i</sub>)/x<sub>i</sub></span>（<code>+</code>非算术加，0项可省）、序偶法、向量法、连续 <span class="m">∫A(x)/x</span>（非微积分）。</li>
+      <li><strong>重要区别 (P20)</strong>：满足幂等/交换/结合/吸收/分配/0-1/还原/De Morgan 律，但<strong>排中律 <span class="m">A∪A<sup>c</sup>≠U</span> 与矛盾律 <span class="m">A∩A<sup>c</sup>≠∅</span> 均不成立</strong>（反例：<span class="m">A(x)=0.6⇒并0.6, 交0.4</span>）。</li>
+      <li><strong>隶属函数 4 确定法</strong>：模糊统计法(点固定、圈随机)、指派法(偏大/偏小/中间型如柯西 <span class="m">[1+α(x−a)<sup>β</sup>]<sup>−1</sup></span>)、Delphi 法、二元对比排序法。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">六对模糊算子与模糊矩阵关键性质 (P23–P50)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>六对算子(并/交)</strong>：Zadeh <span class="m">(∨,∧)</span>；取大乘积 <span class="m">(∨,·)</span>；概率和 <span class="m">(a+b−ab, ab)</span>；有界和取小 <span class="m">(1∧(a+b), ∧)</span>；有界和乘积 <span class="m">(1∧(a+b), ·)</span>；Einstein <span class="m">((a+b)/(1+ab), ab/[1+(1−a)(1−b)])</span>。</li>
+      <li><strong>模糊矩阵合成</strong>：<span class="m">c<sub>ij</sub>=∨<sub>k</sub>(a<sub>ik</sub>∧b<sub>kj</sub>)</span>，<strong>不满足交换律</strong>；<span class="m">(A∘B)<sup>T</sup>=B<sup>T</sup>∘A<sup>T</sup></span>。</li>
+      <li><strong>λ-截矩阵 <span class="m">A<sub>λ</sub></span></strong>：<span class="m">a<sub>ij</sub>≥λ→1, &lt;λ→0</span>（保 <span class="m">∪,∩,∘,T</span>）。</li>
+      <li><strong>关系判别</strong>：<strong>自反</strong>(<span class="m">r<sub>ii</sub>=1</span>)+<strong>对称</strong>(<span class="m">R<sup>T</sup>=R</span>)=<strong>模糊相似矩阵</strong>；再加<strong>传递</strong>(<span class="m">R<sup>2</sup>≤R</span>，自反阵等价于 <span class="m">R<sup>2</sup>=R</span>)=<strong>模糊等价矩阵</strong>。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">4.2 一/二级模糊综合评判 SOP <span class="badge">复习题 1 &amp; 2</span> <span class="pg">(P51–P77)</span></h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:7%" class="c">模型</th><th style="width:12%" class="c">算子</th><th style="width:16%">名称</th><th style="width:28%">分量 <span class="m">b<sub>j</sub></span> 公式</th><th style="width:37%">适用特点与失效预警</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c k">Ⅰ</td><td class="c m">M(∧,∨)</td><td>主因素决定型</td><td class="m">max<sub>i</sub>(a<sub>i</sub> ∧ r<sub>ij</sub>)</td><td>只看主因素，<strong>易丢信息甚至平局失效</strong>（如 P58 全 0.18）</td></tr>
+    <tr><td class="c k">Ⅱ</td><td class="c m">M(·,∨)</td><td>主因素突出型</td><td class="m">max<sub>i</sub>(a<sub>i</sub> · r<sub>ij</sub>)</td><td>比Ⅰ精细，常用于模型Ⅰ失效时“加细”</td></tr>
+    <tr><td class="c k">Ⅲ</td><td class="c m"><strong>M(·,+)</strong></td><td><strong>加权平均型</strong></td><td class="m">∑<sub>i=1..n</sub> (a<sub>i</sub> · r<sub>ij</sub>)</td><td><strong>最常用！</strong>普通矩阵乘法，均衡统筹全部因素</td></tr>
+    <tr><td class="c k">Ⅳ</td><td class="c m">M(∧,⊕)</td><td>取小上界和型</td><td class="m">min{1, ∑<sub>i</sub>(a<sub>i</sub> ∧ r<sub>ij</sub>)}</td><td>a<sub>i</sub> 偏大易全截断为 1 失效，偏小丢 R 信息</td></tr>
+    <tr><td class="c k">Ⅴ</td><td class="c m">M(∧,+)</td><td>均衡平均型</td><td class="m">∑<sub>i</sub>(a<sub>i</sub> ∧ r<sub>ij</sub>/r<sub>0</sub>)</td><td>r<sub>0</sub> 为列和或行和（P61 下标笔误，答题须注明）</td></tr>
+  </tbody>
+</table>
+
+<div class="grid-2">
+  <div class="callout sop" style="margin:0">
+    <span class="label">一级评判 5 步 + 线性隶属函数构造 (P53, P64–68)：</span><br>
+    ① 定因素集 U、评语/方案集 V、权重 A(<span class="m">∑a<sub>i</sub>=1</span>)；② 若给指标原始数据，<strong>越大越优(偏大型)</strong>写三段 <span class="m">C(x)=(x−x<sub>min</sub>)/(x<sub>max</sub>−x<sub>min</sub>)</span>，<strong>越小越优(偏小型)</strong>写 <span class="m">1−(x−x<sub>min</sub>)/(x<sub>max</sub>−x<sub>min</sub>)</span>，代入得 R；③ 算 <span class="m">B = A∘R</span>；④ 若 <span class="m">∑b<sub>j</sub>≠1</span> 则归一化 <span class="m">B′=B/∑b<sub>j</sub></span>；⑤ 按<strong>最大隶属原则</strong>(或加权分值)下结论。
+  </div>
+  <div class="callout sop" style="margin:0">
+    <span class="label">二级评判 3 步 + 避坑 (P70–77)：</span><br>
+    ① 将 U 划分为 k 组互斥子集 <span class="m">U<sub>1</sub>,…,U<sub>k</sub></span>；② 组内一级评判 <span class="m">B<sub>i</sub> = A<sub>i</sub>∘R<sub>i</sub></span>；③ 纵向拼成总矩阵 <span class="m">R=[B<sub>1</sub>;…;B<sub>k</sub>]</span>，算二级 <span class="m">B = A∘R</span> 并判等级。<br>
+    <strong style="color:#B83227">【勘误 P76】</strong>产品例 <span class="m">R<sub>3</sub></span> 第 3 行第 1 列误印 <code>0.40</code>，对照 P58 应为 <strong><code>0.24</code></strong>，方得课件结论 <span class="m">B=(0.30, <strong>0.35</strong>, 0.30, 0.20)</span>（二级品）。
+  </div>
+</div>
+
+<h2 class="section">4.3 模糊聚类分析全查表与 3 方法 SOP <span class="badge">复习题 3, 4, 5</span> <span class="pg">(P78–P112)</span></h2>
+<div class="grid-2">
+  <table class="compact" style="margin:0">
+    <thead>
+      <tr><th colspan="2">数据矩阵规格化 4 法（必考！P88–89）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">① 标准差标准化</td><td class="m">x′<sub>ij</sub> = (x<sub>ij</sub>−x̄<sub>j</sub>)/S<sub>j</sub>，<span class="small">S<sub>j</sub>=√[∑<sub>i</sub>(x<sub>ij</sub>−x̄<sub>j</sub>)<sup>2</sup>/n]</span></td></tr>
+      <tr><td class="k">② 极差正规化</td><td class="m">x″<sub>ij</sub> = (x′<sub>ij</sub>−min<sub>i</sub> x′<sub>ij</sub>)/(max<sub>i</sub> x′<sub>ij</sub>−min<sub>i</sub> x′<sub>ij</sub>) ∈ [0,1]</td></tr>
+      <tr><td class="k">③ 极差标准化</td><td class="m">x′<sub>ij</sub> = (x<sub>ij</sub>−x̄<sub>j</sub>)/(max<sub>i</sub> x<sub>ij</sub>−min<sub>i</sub> x<sub>ij</sub>) ∈ [−1,1]</td></tr>
+      <tr><td class="k">④ 最大值规格化</td><td class="m">x′<sub>ij</sub> = x<sub>ij</sub> / M<sub>j</sub>，<span class="small">M<sub>j</sub>=max<sub>i</sub> x<sub>ij</sub>（非负落[0,1]，最简）</span></td></tr>
+    </tbody>
+  </table>
+  <table class="compact" style="margin:0">
+    <thead>
+      <tr><th colspan="2">模糊相似矩阵标定 3 类 8 法（必考！P90–93）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">相似系数法</td><td>① <strong>夹角余弦</strong> <span class="m">∑x<sub>ik</sub>x<sub>jk</sub>/(‖x<sub>i</sub>‖‖x<sub>j</sub>‖)</span>；② <strong>相关系数</strong>（P91 分子不加绝对值；负值取 |r| 或 (1+r)/2）</td></tr>
+      <tr><td class="k">距离法<br><span class="m">1−c·d<sup>α</sup></span></td><td>① <strong>Hamming</strong> <span class="m">∑|x<sub>ik</sub>−x<sub>jk</sub>|</span>；② <strong>Euclid</strong> <span class="m">√∑(x<sub>ik</sub>−x<sub>jk</sub>)<sup>2</sup></span>；③ <strong>Chebyshev</strong> <span class="m">max<sub>k≤m</sub>|x<sub>ik</sub>−x<sub>jk</sub>|</span></td></tr>
+      <tr><td class="k">贴近度法<br><span class="small">(x<sub>ik</sub>≥0)</span></td><td>① <strong>最大最小</strong> <span class="m">∑(x<sub>ik</sub>∧x<sub>jk</sub>)/∑(x<sub>ik</sub>∨x<sub>jk</sub>)</span>；② <strong>算术平均最小</strong> 分母 <span class="m">½∑(x<sub>ik</sub>+x<sub>jk</sub>)</span>；③ <strong>几何平均最小</strong> 分母 <span class="m">∑√(x<sub>ik</sub>x<sub>jk</sub>)</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="grid-2-uneven">
+  <div class="callout sop" style="margin:0">
+    <span class="label">3 种模糊聚类手算 SOP + F-统计量最佳阈值 (P80–112)：</span><br>
+    • <strong>法 1（模糊等价矩阵，题 3）</strong>：不同元素降序排 <span class="m">1=λ<sub>1</sub>&gt;λ<sub>2</sub>&gt;…</span> → 写截阵 <span class="m">R<sub>λ</sub></span> → <strong>行向量全同归为一类</strong> → 自上而下画动态聚类图。<br>
+    • <strong>法 2（传递闭包法，题 4）</strong>：<strong>平方法</strong>算 <span class="m">R<sup>2</sup>, R<sup>4</sup>, R<sup>8</sup>…</span> 直至 <strong><span class="m">R<sup>2k</sup>=R<sup>k</sup>=t(R)</span></strong> → 按法 1 聚类。<strong>【极易漏算！】</strong>5 区域污染例中 <span class="m">R<sup>2</sup></span> 的 (1,4)=0.54，须再算 <span class="m">R<sup>4</sup></span> 变 <strong>0.55</strong> 并验 <span class="m">R<sup>8</sup>=R<sup>4</sup></span>！<br>
+    • <strong>法 3（直接聚类法，题 5）</strong>：<strong>免算 t(R)！</strong>在原 R 上按 λ 从大到小找 <span class="m">r<sub>ij</sub>=λ</span>，凡有公共元素直接并类，结果与法 2 完全相同。<br>
+    • <strong>最佳阈值 F 检验</strong>：<span class="m">F = [∑n<sub>j</sub>‖x̄<sup>(j)</sup>−x̄‖<sup>2</sup>/(r−1)] / [∑∑‖x<sub>i</sub><sup>(j)</sup>−x̄<sup>(j)</sup>‖<sup>2</sup>/(n−r)] &gt; F<sub>α</sub>(r−1, n−r)</span> 显著，多者满足选 <strong><span class="m">F−F<sub>α</sub></span> 最大</strong>。
+  </div>
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 280 120" width="280" height="120" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <!-- 动态聚类图（P103） -->
+      <g font-size="8" fill="#123A5E">
+        <text x="140" y="11" text-anchor="middle" font-weight="700" font-size="8.2">5 区域动态聚类图 (P103)</text>
+        <!-- x 标签 -->
+        <text x="64" y="25" text-anchor="middle" font-weight="700">x₁</text>
+        <text x="108" y="25" text-anchor="middle" font-weight="700">x₃</text>
+        <text x="154" y="25" text-anchor="middle" font-weight="700">x₂</text>
+        <text x="198" y="25" text-anchor="middle" font-weight="700">x₄</text>
+        <text x="242" y="25" text-anchor="middle" font-weight="700">x₅</text>
+        <!-- λ 刻度 -->
+        <g font-size="7.5" fill="#475569" text-anchor="end">
+          <text x="38" y="34">1.00</text><text x="38" y="54">0.78</text><text x="38" y="72">0.62</text>
+          <text x="38" y="92">0.55</text><text x="38" y="110">0.53</text>
+        </g>
+        <!-- 纵轴 -->
+        <line x1="42" y1="28" x2="42" y2="114" stroke="#64748B" stroke-width="1"/>
+        <!-- 竖线与合并横线 -->
+        <g stroke="#123A5E" stroke-width="1.2" fill="none">
+          <!-- x2, x4 于 0.78 合并 -->
+          <path d="M154,30 L154,51 L198,51 L198,30"/>
+          <!-- x1, x3 于 0.62 合并 -->
+          <path d="M64,30 L64,69 L108,69 L108,30"/>
+          <!-- {x1,x3} 与 {x2,x4} 于 0.55 合并 -->
+          <path d="M86,69 L86,89 L176,89 L176,51"/>
+          <!-- 全合并于 0.53 -->
+          <path d="M131,89 L131,107 L242,107 L242,30"/>
+        </g>
+        <text x="275" y="72" text-anchor="end" font-size="6.8" fill="#B83227">F检验最优3类</text>
+        <line x1="42" y1="76" x2="274" y2="76" stroke="#B83227" stroke-width="0.8" stroke-dasharray="3,2"/>
+      </g>
+    </svg>
+    <figcaption>图 4-1　5 区域污染聚类树（t(R)=R⁴ 与直接法同）</figcaption>
+  </figure>
+</div>
+
+<h2 class="section">4.4 经典 AHP 与基于三角模糊数的 FAHP <span class="badge">复习题 6 必考</span> <span class="pg">(P114–P159)</span></h2>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">经典 AHP 四步 SOP + 无计算器手算两法 (P114–128)</div>
+    <ol class="num" style="margin:0">
+      <li><strong>建层次模型</strong>：目标层 → 准则层 → 方案层。</li>
+      <li><strong>构造正互反判断阵 A</strong>(<span class="m">a<sub>ij</sub>=1/a<sub>ji</sub></span>)：Saaty <strong>1–9 标度</strong>（<code>1</code>同等、<code>3</code>稍微、<code>5</code>较强、<code>7</code>强烈、<code>9</code>极端；<code>2,4,6,8</code>中间值）。</li>
+      <li><strong>求权重 W 与 λ<sub>max</sub>（手算两法任选）</strong>：
+        <br>• <strong>和法</strong>：列归一化 <span class="m">ã<sub>ij</sub>=a<sub>ij</sub>/∑<sub>k</sub>a<sub>kj</sub></span> → 行平均 <span class="m">w<sub>i</sub>=∑<sub>j</sub>ã<sub>ij</sub>/n</span>；
+        <br>• <strong>方根法</strong>：行连乘开 n 次方 <span class="m">w̄<sub>i</sub>=(∏<sub>j</sub>a<sub>ij</sub>)<sup>1/n</sup></span> → 归一化 <span class="m">w<sub>i</sub>=w̄<sub>i</sub>/∑w̄<sub>k</sub></span>；
+        <br>• 近似最大特征根：<span class="m">λ<sub>max</sub> ≈ (1/n)∑<sub>i=1..n</sub> [(AW)<sub>i</sub> / w<sub>i</sub>]</span>。
+      </li>
+      <li><strong>一致性检验</strong>：<span class="m">CI=(λ<sub>max</sub>−n)/(n−1)</span>，<strong><span class="m">CR=CI/RI &lt; 0.10</span></strong> 通过（否则调阵；总排序 <span class="m">CR<sub>总</sub>=∑u<sub>j</sub>CI<sub>j</sub>/∑u<sub>j</sub>RI<sub>j</sub>&lt;0.1</span>）。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="ct">三角模糊数运算与隶属图 (P132–135)</div>
+    <p style="margin-bottom:.8mm">三角模糊数 <span class="m">M=(l, m, u)</span>（<span class="m">l≤m≤u</span>，m 为隶属度 1 的中值），<span class="m">M<sub>1</sub>,M<sub>3</sub>,M<sub>5</sub>,M<sub>7</sub>,M<sub>9</sub></span> 对应 1,3,5,7,9。</p>
+    <div class="formula-card" style="margin:1mm 0; padding:1mm 1.5mm; font-size:8.6pt">
+      M<sub>1</sub>+M<sub>2</sub>=(l<sub>1</sub>+l<sub>2</sub>, m<sub>1</sub>+m<sub>2</sub>, u<sub>1</sub>+u<sub>2</sub>)　·　M<sub>1</sub>⊗M<sub>2</sub>≈(l<sub>1</sub>l<sub>2</sub>, m<sub>1</sub>m<sub>2</sub>, u<sub>1</sub>u<sub>2</sub>)<br>
+      <strong style="color:#B83227">1 / M ≈ ( 1/u , 1/m , 1/l )　← 倒数必交叉颠倒 l 与 u！</strong>
+    </div>
+    <svg viewBox="0 0 320 62" width="320" height="62" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif" style="display:block;margin:1mm auto 0">
+      <!-- 三角模糊数 -->
+      <line x1="16" y1="48" x2="148" y2="48" stroke="#475569" stroke-width="1"/>
+      <line x1="16" y1="48" x2="16" y2="10" stroke="#475569" stroke-width="1"/>
+      <polygon points="36,48 76,18 126,48" fill="#EEF5FB" stroke="#245B8E" stroke-width="1.4"/>
+      <line x1="76" y1="18" x2="76" y2="48" stroke="#245B8E" stroke-dasharray="2,2"/>
+      <text x="11" y="21" font-size="7" fill="#475569">1</text>
+      <text x="36" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">l</text>
+      <text x="76" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">m</text>
+      <text x="126" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">u</text>
+      <text x="82" y="10" text-anchor="middle" font-size="7.2" fill="#245B8E">三角模糊数 M=(l,m,u)</text>
+      <!-- 两模糊数交点 d -->
+      <line x1="170" y1="48" x2="312" y2="48" stroke="#475569" stroke-width="1"/>
+      <polyline points="180,48 210,18 252,48" fill="none" stroke="#245B8E" stroke-width="1.3"/>
+      <polyline points="222,48 268,18 302,48" fill="none" stroke="#B83227" stroke-width="1.3"/>
+      <circle cx="238" cy="38" r="2.5" fill="#B83227"/>
+      <line x1="238" y1="38" x2="238" y2="26" stroke="#B83227" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+      <text x="238" y="24" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B83227">V(M₁≥M₂)</text>
+      <text x="210" y="58" text-anchor="middle" font-size="7.5" fill="#245B8E">m₁</text>
+      <text x="268" y="58" text-anchor="middle" font-size="7.5" fill="#B83227">m₂</text>
+      <text x="242" y="10" text-anchor="middle" font-size="7.2" fill="#475569">可能度 = 两曲线交点纵坐标</text>
+    </svg>
+  </div>
+</div>
+
+<table class="compact">
+  <thead>
+    <tr><th class="c" style="width:14%">AHP 阶数 n</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th><th class="c">9</th><th class="c">10</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c k">RI 标准值 (P120)</td><td class="c">0</td><td class="c">0</td><td class="c"><strong>0.58</strong></td><td class="c"><strong>0.90</strong></td><td class="c"><strong>1.12</strong></td><td class="c"><strong>1.24</strong></td><td class="c"><strong>1.32</strong></td><td class="c"><strong>1.41</strong></td><td class="c"><strong>1.45</strong></td><td class="c"><strong>1.49</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="callout sop">
+  <span class="label">三角模糊数 FAHP（Chang 综合权重 5 步 SOP，复习题 6 必考！P142–159）：</span><br>
+  <strong>Step 1–2（整合专家阵）</strong>：T 位专家三角打分算术平均得模糊矩阵 <span class="m">FCM=(a<sub>ij</sub>)</span>，对角元 <span class="m">(1,1,1)</span>。<br>
+  <strong>Step 3（初始综合模糊值 D<sub>i</sub>，严防顺除！）</strong>：算第 i 行和 <span class="m">(L<sub>i</sub>,M<sub>i</sub>,U<sub>i</sub>)=∑<sub>j</sub>a<sub>ij</sub></span> 及总和 <span class="m">(L<sub>sum</sub>,M<sub>sum</sub>,U<sub>sum</sub>)=∑<sub>i</sub>(L<sub>i</sub>,M<sub>i</sub>,U<sub>i</sub>)</span>，<strong>交叉相除</strong>：
+  <span class="m"><strong>D<sub>i</sub> = ( L<sub>i</sub>/U<sub>sum</sub> , M<sub>i</sub>/M<sub>sum</sub> , U<sub>i</sub>/L<sub>sum</sub> )</strong></span>。<br>
+  <strong>Step 4（可能度去模糊化 + 归一化）</strong>：对 <span class="m">M<sub>1</sub>=(l<sub>1</sub>,m<sub>1</sub>,u<sub>1</sub>), M<sub>2</sub>=(l<sub>2</sub>,m<sub>2</sub>,u<sub>2</sub>)</span>，
+  若 <span class="m">m<sub>1</sub>≥m<sub>2</sub></span> 则 <span class="m">V(M<sub>1</sub>≥M<sub>2</sub>)=1</span>；若 <span class="m">u<sub>1</sub>&lt;l<sub>2</sub></span> 则为 0；否则
+  <span class="m"><strong>V(M<sub>1</sub>≥M<sub>2</sub>) = <span class="frac"><span>l<sub>2</sub> − u<sub>1</sub></span><span>(m<sub>1</sub> − u<sub>1</sub>) − (m<sub>2</sub> − l<sub>2</sub>)</span></span></strong></span>。
+  令 <span class="m">d(C<sub>i</sub>) = min<sub>j≠i</sub> V(D<sub>i</sub>≥D<sub>j</sub>)</span>，归一化 <span class="m">w<sub>i</sub> = d(C<sub>i</sub>)/∑d(C<sub>k</sub>)</span>；子准则总权重 <span class="m">TW<sub>i</sub> = w<sub>C<sub>m</sub></sub>·w<sub>i</sub></span>。<br>
+  <strong>Step 5（方案打分：严格区分定量与定性！）</strong>：<strong>定量指标</strong>(如合格率 0.90/0.94/0.98)直接统计值归一化(0.319/0.333/0.348)；<strong>定性指标</strong>(如信用)复用 Step 1–4 专家模糊阵求 <span class="m">V<sub>i</sub><sup>n</sup></span>；最终总分 <span class="m">TV<sub>B<sub>n</sub></sub> = ∑<sub>i</sub> V<sub>i</sub><sup>n</sup>·TW<sub>i</sub></span> 选最大者！
+</div>
+
+<div class="callout example">
+  <span class="label">考场 3 阶三角 FAHP 极简代入模板：</span>
+  若 3 行和为 <span class="m">(4,6,8), (2.333,3.5,5), (1.583,1.833,2.5)</span>，总和 <span class="m">(7.917, 11.333, 15.5)</span> → 交叉除得 <span class="m">D<sub>1</sub>=(0.258,0.529,1.011), D<sub>2</sub>=(0.151,0.309,0.632), D<sub>3</sub>=(0.102,0.162,0.316)</span> → 因 <span class="m">m<sub>1</sub>&gt;m<sub>2</sub>&gt;m<sub>3</sub></span> 故 <span class="m">V(D<sub>1</sub>≥D<sub>2</sub>)=V(D<sub>1</sub>≥D<sub>3</sub>)=V(D<sub>2</sub>≥D<sub>3</sub>)=1</span>；<span class="m">V(D<sub>2</sub>≥D<sub>1</sub>)=(0.258−0.632)/[(0.309−0.632)−(0.529−0.258)]=0.629</span>；<span class="m">V(D<sub>3</sub>≥D<sub>1</sub>)=0.136</span>；<span class="m">V(D<sub>3</sub>≥D<sub>2</sub>)=0.529</span> → <span class="m">d=(1, 0.629, 0.136)</span> → 归一化 <strong><span class="m">w=(0.567, 0.356, 0.077)</span></strong>。
+  <span class="small">（注：P127 AHP 干部例 B<sub>5</sub> 原课件误印为非互反阵，修正为 [1,1,1/4; 1,1,1/4; 4,4,1]；P173 梯形模糊数 FAHP 课件注明自学不考核，此处略。）</span>
+</div>
+
+<!-- ================= 第 5 章：神经网络建模 ================= -->
+<div class="chapter">
+  <div class="num">5</div>
+  <div class="title">神经网络建模方法（MP · 感知机 · BP 双版本 · 训练与反馈网）</div>
+  <div class="tag">第 5 章 · 覆盖 P153 全 3 道复习题</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">5.1 发展历程、MP 神经元模型与激活函数 <span class="badge blue">复习题 1</span> <span class="pg">(P6–P49)</span></h2>
+<p><strong>三起两落</strong>：1943 <strong>MP 模型</strong> → 1949 <strong>Hebb</strong> → 1957/58 <strong>Rosenblatt 感知机</strong>(一潮) → 1969 <strong>Minsky 指单层不能解 XOR</strong>(一冬) → 1982 <strong>Hopfield</strong>(能量函数解 TSP) + 1985/86 <strong>BP 算法</strong> + Boltzmann 机(二潮) → 1989 <strong>CNN</strong> → 1995 SVM(二冬) → 2006 <strong>Hinton DBN 深度学习</strong>(无监督逐层预训练，三潮)。<strong>第二代浅层 BP 5 缺点</strong>：依赖标注、梯度消失限深度、多层反传慢、易陷局部最优、超参数靠经验。</p>
+
+<div class="grid-2-uneven">
+  <div class="card" style="margin:0">
+    <div class="ct">MP 神经元方程与 3 类激活函数（已修 P40 笔误）</div>
+    <p><strong>生物神经元 4 部件</strong>：树突(输入)、细胞体(综合)、轴突(输出)、突触(单向兴奋/抑制权值)；6 性质：多入单出、兴奋抑制、时空加权、产脉冲、可传递、<strong>非线性有阈值</strong>。</p>
+    <div class="formula-card" style="margin:1mm 0; padding:1mm; font-size:8.9pt">
+      v<sub>i</sub> = f( ∑<sub>j=1..n</sub> w<sub>ij</sub> u<sub>j</sub> − θ<sub>i</sub> )　或　a = f( Wp + b )
+      <span class="note">下标提醒(P35)：通用模型 w<sub>ij</sub> 为目标 i←源 j；单样本 BP(P92)反为源 i→目标 j！</span>
+    </div>
+    <ul class="sq" style="margin:0">
+      <li><strong>阶梯(阶跃)</strong>(MP)：<span class="m">x≥0→1, x&lt;0→0</span>（不可微）。<strong>分段线性</strong>：<span class="m">[−1,1]</span>限幅。</li>
+      <li><strong>Logistic S 型</strong>：<span class="m">f(x)=1/(1+e<sup>−μx</sup>) ∈ (0,1)</span>（P40 原漏 x），<strong>必背导数 <span class="m">f′(x)=μf(x)[1−f(x)]</span></strong>。</li>
+      <li><strong>双曲正切</strong>：<span class="m">tanh(x)=(e<sup>x</sup>−e<sup>−x</sup>)/(e<sup>x</sup>+e<sup>−x</sup>) ∈ (−1,1)</span>（P40 勘误：半角 <span class="m">tanh(x/2)=(1−e<sup>−x</sup>)/(1+e<sup>−x</sup>)</span>）。</li>
+    </ul>
+  </div>
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 270 118" width="270" height="118" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <!-- 阶跃 -->
+      <g transform="translate(8,6)">
+        <line x1="6" y1="38" x2="76" y2="38" stroke="#64748B" stroke-width="0.9"/>
+        <line x1="41" y1="50" x2="41" y2="6" stroke="#64748B" stroke-width="0.9"/>
+        <polyline points="8,38 41,38 41,14 74,14" fill="none" stroke="#123A5E" stroke-width="1.6"/>
+        <text x="41" y="59" text-anchor="middle" font-size="7.5" font-weight="700" fill="#123A5E">阶梯 (MP)</text>
+      </g>
+      <!-- 分段线性 -->
+      <g transform="translate(94,6)">
+        <line x1="6" y1="28" x2="76" y2="28" stroke="#64748B" stroke-width="0.9"/>
+        <line x1="41" y1="50" x2="41" y2="6" stroke="#64748B" stroke-width="0.9"/>
+        <polyline points="8,44 26,44 56,12 74,12" fill="none" stroke="#245B8E" stroke-width="1.6"/>
+        <text x="41" y="59" text-anchor="middle" font-size="7.5" font-weight="700" fill="#123A5E">分段线性</text>
+      </g>
+      <!-- S 型 -->
+      <g transform="translate(180,6)">
+        <line x1="6" y1="42" x2="78" y2="42" stroke="#64748B" stroke-width="0.9"/>
+        <line x1="42" y1="50" x2="42" y2="6" stroke="#64748B" stroke-width="0.9"/>
+        <path d="M8,40 C26,40 34,34 42,24 C50,14 58,8 76,8" fill="none" stroke="#B83227" stroke-width="1.6"/>
+        <text x="42" y="59" text-anchor="middle" font-size="7.5" font-weight="700" fill="#B83227">Sigmoid (0,1)</text>
+      </g>
+      <!-- 早停过拟合图 -->
+      <g transform="translate(14,70)">
+        <line x1="18" y1="36" x2="238" y2="36" stroke="#475569" stroke-width="1"/>
+        <line x1="18" y1="36" x2="18" y2="4" stroke="#475569" stroke-width="1"/>
+        <path d="M22,12 Q85,30 232,34" fill="none" stroke="#245B8E" stroke-width="1.4"/>
+        <path d="M22,14 Q92,30 122,25 Q176,18 232,10" fill="none" stroke="#B83227" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <line x1="104" y1="5" x2="104" y2="36" stroke="#2A7B56" stroke-width="1" stroke-dasharray="2,2"/>
+        <circle cx="104" cy="26" r="2.5" fill="#2A7B56"/>
+        <text x="116" y="46" text-anchor="middle" font-size="7.2" font-weight="700" fill="#2A7B56">早停最佳轮次(防过度训练)</text>
+        <text x="196" y="31" font-size="6.8" font-weight="700" fill="#245B8E">训练MSE</text>
+        <text x="172" y="11" font-size="6.8" font-weight="700" fill="#B83227">测试MSE</text>
+      </g>
+    </svg>
+    <figcaption>图 5-1　三类激活函数形态 &amp; BP 早停防过拟合曲线</figcaption>
+  </figure>
+</div>
+
+<h2 class="section">5.2 感知机模型、三类学习方式与学习规则 <span class="badge blue">复习题 2</span> <span class="pg">(P50–P78)</span></h2>
+<ul class="sq">
+  <li><strong>工作两阶段 (P50)</strong>：学习期(调权) → 工作期(权固定前向推理)。编程三要素：<strong>传递函数、训练计划、网络结构</strong>。ANN 建模特点：适 MIMO 非线性、<strong>非算式建模(省去结构辨识)</strong>。</li>
+  <li><strong>三类学习方式 (P52–58)</strong>：<strong>有指导/监督</strong>(给目标误差调权；数据常分 60/20/20 或 2/3+1/3)、<strong>无指导/无监督</strong>(竞争聚类)、<strong>强化学习</strong>(仅给奖惩)。</li>
+  <li><strong>三大规则 (P59–72)</strong>：① <strong>Hebb 规则</strong>：<span class="m">Δw<sub>ij</sub>=α·o<sub>i</sub>·o<sub>j</sub></span>；② <strong>感知机 5 步算法</strong>：随机初值 → 输入 <span class="m">(X,d)</span> → 算阶跃输出 <span class="m">y(t)=f(∑w<sub>i</sub>x<sub>i</sub>−θ)</span> → 更新 <strong><span class="m">w<sub>i</sub>(t+1)=w<sub>i</sub>(t)+η[d−y(t)]x<sub>i</sub></span></strong>（<span class="m">0&lt;η≤1</span>；若更新阈值 <span class="m">θ←θ−η[d−y]</span>）→ 循环至稳（<em>手算例</em>：<span class="m">w=[0.2,−0.1]<sup>T</sup>, θ=0.1, η=0.5</span>，入 <span class="m">([1,0]<sup>T</sup>, d=0)⇒s=0.1⇒y=1⇒w<sup>new</sup>=[−0.3,−0.1]<sup>T</sup></span>）；③ <strong>竞争学习(胜者为王)</strong>：归一化 → 最小欧氏距找胜者 <span class="m">j<sup>*</sup></span> → 仅胜者更新 <span class="m">W<sub>j*</sub> ← Ŵ<sub>j*</sub> + α(X̂−Ŵ<sub>j*</sub>)</span>。</li>
+  <li><strong>几何意义与 XOR (P74–76)</strong>：单神经元仅是单超平面 <span class="m">w·x+b=0</span>，只能分<strong>线性可分</strong>样本，故单层感知机不能解 XOR；BP 靠隐层非线性变换转为线性可分。对偶感知机：<span class="m">w=∑α<sub>j</sub>y<sub>j</sub>x<sub>j</sub></span>，误分时 <span class="m">α<sub>i</sub>←α<sub>i</sub>+η, b←b+ηy<sub>i</sub></span>（P76 α 非原始权向量）。</li>
+</ul>
+
+<h2 class="section">5.3 BP 网络双版本推导、改进、训练与反馈网对比 <span class="badge">复习题 3 必考</span> <span class="pg">(P79–P152)</span></h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:14%">对比项</th><th style="width:43%">版本 A：单一训练样本（在线，P91–P99）</th><th style="width:43%">版本 B：一批训练样本（批量，P100–P110）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">权值与误差</td><td class="m">w<sub>jk</sub>(j→k)；e<sub>p</sub> = ½∑<sub>k</sub>(ŷ<sub>k</sub> − y<sub>k</sub>)<sup>2</sup></td><td class="m">w<sub>ij</sub><sup>(q)</sup>(q−1层j→q层i)；E = ½∑<sub>p</sub>∑<sub>i</sub>(d<sub>pi</sub>−x<sub>pi</sub><sup>(Q)</sup>)<sup>2</sup></td></tr>
+    <tr><td class="k">δ 定义</td><td class="m"><strong>δ<sub>k</sub> = + ∂e / ∂net<sub>k</sub></strong></td><td class="m"><strong>δ<sub>pi</sub><sup>(q)</sup> = − ∂E<sub>p</sub> / ∂s<sub>pi</sub><sup>(q)</sup></strong></td></tr>
+    <tr><td class="k">输出层 δ</td><td class="m">δ<sub>k</sub> = −(ŷ<sub>k</sub> − y<sub>k</sub>)·y<sub>k</sub>(1−y<sub>k</sub>)</td><td class="m">δ<sub>pi</sub><sup>(Q)</sup> = (d<sub>pi</sub> − x<sub>pi</sub><sup>(Q)</sup>)·μ·x<sub>pi</sub><sup>(Q)</sup>(1−x<sub>pi</sub><sup>(Q)</sup>)</td></tr>
+    <tr><td class="k">隐层 δ 递推</td><td class="m">δ<sub>k</sub> = O<sub>k</sub>(1−O<sub>k</sub>)·∑<sub>m</sub> δ<sub>m</sub>w<sub>km</sub>　<strong style="color:#B83227">（无负号！）</strong></td><td class="m">δ<sub>pi</sub><sup>(q)</sup> = μ·x<sub>pi</sub><sup>(q)</sup>(1−x<sub>pi</sub><sup>(q)</sup>)·∑<sub>k</sub> δ<sub>pk</sub><sup>(q+1)</sup>w<sub>ki</sub><sup>(q+1)</sup></td></tr>
+    <tr><td class="k">权值更新</td><td class="m">Δw<sub>jk</sub> = <strong>−η·δ<sub>k</sub>·O<sub>j</sub></strong>（每样本立刻改权）</td><td class="m">w<sub>ij</sub><sup>(q)</sup>(k+1) = w<sub>ij</sub><sup>(q)</sup>(k) <strong>+ α∑<sub>p=1..P</sub> δ<sub>pi</sub><sup>(q)</sup>x<sub>pj</sub><sup>(q−1)</sup></strong>（整轮改权）</td></tr>
+  </tbody>
+</table>
+
+<div class="callout mistake">
+  <span class="label">BP 课件三大致命坑（考场绝不照抄原课件错误！）：</span>
+  ① <strong>P99 流程图隐层多印负号</strong>（按 δ=+∂e/∂net 隐层必为正号，否则梯度反转不收敛）；
+  ② <strong>P136 蚊子例</strong>隐层导数误用输出净输入 <code>u2(1)</code>，须用隐层自身 <strong><code>u1(i)</code></strong>，且反传须用<strong>更新前</strong>的 <code>W2</code>（另 P137–138 权值实际对应偏置输入 <code>+1</code> 而非 <code>−1</code>）；
+  ③ <strong>P108</strong> 漏了偏置 <code>j=0</code> 更新；<strong>P149 MATLAB</strong> 应写 <code>net.trainParam.lr=0.1</code>（非 <code>LP.lr</code>）。
+</div>
+
+<div class="callout example">
+  <span class="label">1-1-1 BP 前向+反向单步完整代入模板（无偏置, μ=1, η=0.5, 版本 B）：</span>
+  已知 <span class="m">x=1, d=1, w<sub>1</sub>=0.5, w<sub>2</sub>=0.5</span>。<br>
+  ① <strong>前向</strong>：<span class="m">net<sub>1</sub>=0.5⇒o<sub>1</sub>=σ(0.5)=0.6225</span>；<span class="m">net<sub>2</sub>=0.5×0.6225=0.3112⇒y=σ(0.3112)=0.5772</span>；<span class="m">e=½(1−0.5772)<sup>2</sup>=0.0894</span>。<br>
+  ② <strong>反传更新</strong>：<span class="m">δ<sub>2</sub>=(1−0.5772)×0.5772×0.4228=0.1032</span> → <span class="m">w<sub>2</sub><sup>new</sup>=0.5+0.5×0.1032×0.6225=<strong>0.5321</strong></span>；
+  用<strong>旧 w<sub>2</sub>=0.5</strong> 算隐层 <span class="m">δ<sub>1</sub>=(0.1032×0.5)×0.6225×0.3775=0.0121</span> → <span class="m">w<sub>1</sub><sup>new</sup>=0.5+0.5×0.0121×1=<strong>0.5061</strong></span>（验算新误差降至 0.0873 ✓）。
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">BP 5 不足、3 改进与工程训练要点 (P112–127)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>5 不足</strong>：局部极小、收敛慢(多离线)、无反馈非动力系统、隐层节点靠经验、新样本干扰旧样本且特征维须一致。</li>
+      <li><strong>3 改进</strong>：① 动量项 <span class="m">w(k+1)=w(k)+ηδx+α[w(k)−w(k−1)]</span>（经典 <span class="m">0&lt;α&lt;1</span>）；② 改激活函数 <span class="m">[1+e<sup>−λ(x−θ)</sup>]<sup>−1</sup></span>；③ 自适应学习率 <span class="m">η<sup>(n+1)</sup>=η<sup>(n)</sup>·E<sup>(n−1)</sup>/E<sup>(n)</sup></span>（常取 0.01–0.8）。</li>
+      <li><strong>训练铁律</strong>：删野点后极差归一化至 <span class="m">[0,1]</span> 或 <span class="m">[−1,1]</span>；样本数 ≈ <strong>权数 5–10 倍</strong>；<strong>优先增单隐层节点</strong>(万能逼近)；初值取 <strong><span class="m">(−1,1)</span> 随机</strong>防饱和；<strong>测试集 MSE 极小点早停</strong>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">5.3 前馈网 vs 反馈网 &amp; MATLAB 速查 (P144–152)</div>
+    <table class="compact" style="margin:0 0 1mm">
+      <thead><tr><th>维度</th><th>前馈网(静态)</th><th>反馈网(动态)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">信号方向</td><td>仅向前，无环</td><td>既向前又向后</td></tr>
+        <tr><td class="k">应用阶段</td><td>一次前向映射输出</td><td>迭代收敛至能量极小点</td></tr>
+        <tr><td class="k">稳定性/代表</td><td>无稳定问题(感知机/BP/RBF)</td><td>需 Lyapunov(Hopfield/Boltzmann)</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin:0"><strong>MATLAB 函数</strong>：<code>newff(PR,[S1..],{'tansig','logsig'},'traingd')</code>；<code>tansig</code>→(−1,1)，<code>logsig</code>→(0,1)。</p>
+  </div>
+</div>
+
+<h2 class="section">5.4 课件三大 BP 应用案例速查与高频简答直接可抄模板 <span class="pg">(P129–P150)</span></h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:18%">课件案例</th><th style="width:24%">网络拓扑与激活</th><th style="width:58%">建模参数、预处理与结论要点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">例 1：两类蚊子<br>Apf / Af 分类<br><span class="pg">(P129–138)</span></td><td><strong>2-2-1</strong> 三层 BP<br>Logistic Sigmoid<br>目标：Apf=0.9, Af=0.1</td><td>15 样本(6 Apf, 9 Af)，输入=翼长、触角长；η=0.1，147 轮(2205 次迭代)。<strong>【勘误 P137–138】</strong>所给权阵实际对应偏置输入 <strong>+1</strong>(非 −1)，待判样本 (1.83,1.35) 输出 <strong>a₂=0.2024 → Af 类</strong>。</td></tr>
+    <tr><td class="k">例 2：水净化 PAC<br>投放控制 WCCD<br><span class="pg">(P139–143)</span></td><td><strong>5-h-1</strong> 三层 BP<br>S 型激活函数</td><td>输入：水源浊度 TUB1、沉淀浊度 TUB2、水温 TE、碱值 AL、pH；输出：聚合氯化铝 PAC。<strong>逐列极差归一化</strong> <span class="m">Y=(X−min)/(max−min)</span>（P141 勘误：是输出域 (0,1)、归一化为防饱和）；训练误差 &lt; 0.095。</td></tr>
+    <tr><td class="k">例 3：药品销售<br>滚动预测 MATLAB<br><span class="pg">(P148–150)</span></td><td><strong>3-5-1</strong> 三层 BP<br>隐层 <code>tansig</code><br>输出 <code>logsig</code></td><td>用前 3 月归一化销量预测第 4 月（12 月数据极差 1122）。修正代码：<br><code>net=newff([0 1;0 1;0 1],[5,1],{'tansig','logsig'},'traingd');</code> <code>net.trainParam.epochs=15000; net.trainParam.goal=0.01; net.trainParam.lr=0.1;</code></td></tr>
+  </tbody>
+</table>
+
+<div class="callout tip">
+  <span class="label">神经网络高频简答 4 问标准话术（直接套用）：</span><br>
+  1. <strong>为何单层感知机不能解 XOR？</strong> 单层仅对应单一超平面 <span class="m">w·x−θ=0</span>，只能分线性可分样本；XOR 对角分布非线性可分。BP 靠<strong>隐层非线性激活变换</strong>转为线性可分，并用广义 δ 规则逐层调权。<br>
+  2. <strong>为何必须归一化且初值取 (−1,1)？</strong> 消除量纲差异并使初始加权和落在 0 附近（Sigmoid 斜率最大处，f′(0)=0.25），防止落入两端饱和区导致 f′(s)≈0、梯度消失而调权停滞。<br>
+  3. <strong>如何判断“过度训练”(过拟合)？</strong> 每轮用独立测试集测 MSE；训练误差单调降，而<strong>测试误差先降后升</strong>，在测试误差曲线<strong>极小点</strong>早停。<br>
+  4. <strong>单样本 vs 批量 BP？</strong> 单样本逐例即改（计算轻但振荡且对次序敏感）；批量累计整轮梯度再统一改权（下降平滑、与样本顺序无关）。
+</div>
+
+<!-- ================= 第 6 章：统计分析建模 ================= -->
+<div class="chapter">
+  <div class="num">6</div>
+  <div class="title">统计分析建模方法（PCA 主成分 · 直接聚类 · k-means）</div>
+  <div class="tag">第 6 章 · 覆盖 P114–117 全 4 道复习题</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">6.1 主成分分析法 PCA（协方差阵 vs 相关系数阵双 SOP） <span class="badge">复习题 1 &amp; 2</span> <span class="pg">(P3–P75)</span></h2>
+<p><strong>几何与构造原理 (P17–35)</strong>：坐标轴平移至均值中心并正交旋转至椭球主轴（长轴 F<sub>1</sub> 浓缩绝大部分方差，短轴方差小且互不相关）。构造两原则：① 主成分两两<strong>正交不相关</strong>且系数向量单位化；② <strong>方差逐次最大</strong>（系数 = 协方差阵或相关阵前 m 大特征值的单位特征向量）。<strong>四大应用 (P73–75)</strong>：① 降维(去冗余变量)；② 前两主成分二维可视化；③ 主成分回归(消多重共线性)；④ 筛选回归变量。</p>
+
+<table class="compact">
+  <thead>
+    <tr><th style="width:12%">SOP 步骤</th><th style="width:44%">方法 1：基于协方差矩阵（量纲相同、数量级相近）</th><th style="width:44%">方法 2：基于相关系数矩阵（量纲不同、水平悬殊）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">1. 预处理</td><td>中心化：<span class="m">B = [X<sub>1</sub>−M, …, X<sub>n</sub>−M]</span>（<span class="m">M</span> 为样本均值）</td><td>Z-score 标准化：<span class="m">x<sub>ij</sub><sup>*</sup>=(x<sub>ij</sub>−x̄<sub>j</sub>)/s<sub>j</sub></span>（样本方差分母 <strong><span class="m">n−1</span></strong>）</td></tr>
+    <tr><td class="k">2. 构造矩阵</td><td class="m">S = <span class="frac"><span>1</span><span>n−1</span></span>BB<sup>T</sup>（实对称半正定阵，特征值 λ<sub>i</sub>≥0）</td><td class="m">R=(r<sub>ij</sub>)<sub>p×p</sub>，r<sub>ij</sub>=<span class="frac"><span>∑(x<sub>ki</sub>−x̄<sub>i</sub>)(x<sub>kj</sub>−x̄<sub>j</sub>)</span><span>√[∑(x<sub>ki</sub>−x̄<sub>i</sub>)<sup>2</sup>∑(x<sub>kj</sub>−x̄<sub>j</sub>)<sup>2</sup>]</span></span></td></tr>
+    <tr><td class="k">3. 特征分解</td><td>解 <span class="m">|λI−S|=0</span> 得 <span class="m">λ<sub>1</sub>≥…≥λ<sub>p</sub>≥0</span> 与单位 <span class="m">U<sub>i</sub></span>；总方差 <span class="m">∑λ<sub>i</sub>=tr(S)</span></td><td>解 <span class="m">|λI−R|=0</span>（Jacobi 法）得 <span class="m">λ<sub>i</sub></span> 与单位 <span class="m">e<sub>i</sub></span>；<strong><span class="m">∑λ<sub>i</sub>=tr(R)=p</span></strong></td></tr>
+    <tr><td class="k">4. 选个数 k</td><td>贡献率 <span class="m">λ<sub>i</sub>/∑λ<sub>j</sub></span>，取<strong>累计贡献率 ≥ 85%</strong></td><td>取<strong>累计贡献率 ≥ 85%</strong>（常 85–95%，或兼看 <span class="m">λ<sub>i</sub>&gt;1</span>）</td></tr>
+    <tr><td class="k">5. 载荷得分</td><td>得分 <span class="m">F<sub>i</sub> = U<sub>i</sub><sup>T</sup>(X − X̄)</span>（<strong>代入中心化值！</strong>）</td><td><strong>主成分载荷 <span class="m">l<sub>ij</sub>=ρ(z<sub>i</sub>,x<sub>j</sub>)=√λ<sub>i</sub>·e<sub>ij</sub></span></strong>；得分 <span class="m">z<sub>i</sub>=e<sub>i</sub><sup>T</sup>x<sup>*</sup></span></td></tr>
+  </tbody>
+</table>
+
+<div class="grid-2">
+  <div class="callout example" style="margin:0">
+    <span class="label">手算双模板（协方差阵 + 相关阵载荷）：</span><br>
+    • <strong>协方差阵例 (P48)</strong>：<span class="m">Σ =</span><table class="mat"><tr><td>1</td><td>−2</td><td>0</td></tr><tr><td>−2</td><td>5</td><td>0</td></tr><tr><td>0</td><td>0</td><td>2</td></tr></table> ⇒ <span class="m">(λ−2)(λ<sup>2</sup>−6λ+1)=0</span> ⇒ <span class="m">λ<sub>1</sub>=3+2√2≈5.83, λ<sub>2</sub>=2, λ<sub>3</sub>=3−2√2≈0.17</span>(迹=8) → 前 1 项 72.9%&lt;85%，前 2 项 <strong>97.86%≥85%</strong> → 保留 <strong>2 个主成分</strong>。<br>
+    • <strong>相关阵与载荷例</strong>：<span class="m">R =</span><table class="mat"><tr><td>1</td><td>0.8</td></tr><tr><td>0.8</td><td>1</td></tr></table> ⇒ <span class="m">λ<sub>1</sub>=1.8(90%), λ<sub>2</sub>=0.2</span>；<span class="m">e<sub>1</sub>=[0.7071, 0.7071]<sup>T</sup></span>；载荷 <span class="m">l<sub>11</sub>=l<sub>12</sub>=√1.8×0.7071=<strong>0.9487</strong></span>（验 <span class="m">l<sub>11</sub><sup>2</sup>+l<sub>12</sub><sup>2</sup>=1.8=λ<sub>1</sub></span> ✓）。
+  </div>
+  <div class="callout mistake" style="margin:0">
+    <span class="label">PCA 高频勘误与辨析（必看）：</span><br>
+    1. <strong>载荷平方和两种含义 (P56)</strong>：沿全部变量求和 <strong><span class="m">∑<sub>j=1..p</sub> l<sub>ij</sub><sup>2</sup> = λ<sub>i</sub></span></strong>（主成分 i 解释方差）；沿所选主成分求和 <strong><span class="m">∑<sub>i=1..m</sub> l<sub>ij</sub><sup>2</sup> = h<sub>j</sub><sup>2</sup></span></strong>（原变量 j 的<strong>共同度</strong>）。<br>
+    2. <strong>特征向量符号 (P62/P71)</strong>：特征向量允许整体取反号，但解释高低分时必须与所选符号一致（P62 5C 例表实为 −Z<sub>1</sub>；P71 文字对应 −z<sub>2</sub>）。
+  </div>
+</div>
+
+<h2 class="section">6.2 聚类分析法（相似性度量 · 4 标准化 · 直接聚类 · k-means） <span class="badge">复习题 3 &amp; 4</span> <span class="pg">(P76–P113)</span></h2>
+<p><strong>概念辨析</strong>：<strong>判别分析</strong>(有监督、已知分类) vs <strong>聚类分析</strong>(无监督、未知分类)；<strong>Q 型聚类</strong>(对<strong>行/样本</strong>分类) vs <strong>R 型聚类</strong>(对<strong>列/变量</strong>筛选降维)。四步：标准化 → 构造关系矩阵 → 聚类 → 确定最佳类数。<strong>簇质心</strong> <span class="m">M<sub>i</sub>=(1/n<sub>i</sub>)∑<sub>X∈C<sub>i</sub></sub>X</span>；簇半径 = 簇内两点均方差平方根。</p>
+
+<div class="grid-2">
+  <table class="compact" style="margin:0">
+    <thead><tr><th colspan="2">相似性度量 7 公式（P88–92）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">L<sub>p</sub> 明考斯基</td><td class="m">(∑|x<sub>i</sub>−y<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup>：<small>p=1 曼哈顿 L<sub>1</sub>；p=2 欧氏 L<sub>2</sub>；p→∞ 切比雪夫 L<sub>∞</sub>=max|x<sub>i</sub>−y<sub>i</sub>|</small></td></tr>
+      <tr><td class="k">余弦 / 相关</td><td class="m">cos=∑x<sub>i</sub>y<sub>i</sub>/(‖x‖‖y‖)∈[−1,1]；Pearson r=∑Zx<sub>i</sub>Zy<sub>i</sub>/(n−1)</td></tr>
+      <tr><td class="k">自定义 / 例</td><td><span class="m">(∑|x<sub>i</sub>−y<sub>i</sub>|<sup>q</sup>)<sup>1/r</sup></span>。例(P89): <span class="m">(1,0,1,0)</span>与<span class="m">(2,1,−3,−1)</span>⇒<span class="m">L<sub>1</sub>=7, L<sub>2</sub>=√19≈4.36, L<sub>3</sub>=67<sup>1/3</sup>≈4.06, L<sub>∞</sub>=4</span></td></tr>
+    </tbody>
+  </table>
+  <table class="compact" style="margin:0">
+    <thead><tr><th colspan="2">聚类 4 种数据标准化（P94–96）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">① 总和标准化</td><td class="m">x′<sub>ij</sub> = x<sub>ij</sub> / ∑<sub>i=1..n</sub> x<sub>ij</sub>（每列之和 = 1）</td></tr>
+      <tr><td class="k">② 标准差标准化</td><td class="m">x′<sub>ij</sub> = (x<sub>ij</sub>−x̄<sub>j</sub>)/s<sub>j</sub>（本节 s<sub>j</sub> 分母用 <strong>n</strong>）</td></tr>
+      <tr><td class="k">③ 极大值标准化</td><td class="m">x′<sub>ij</sub> = x<sub>ij</sub> / max<sub>i</sub> x<sub>ij</sub>（列最大值为 1）</td></tr>
+      <tr><td class="k">④ 极差标准化</td><td class="m">x′<sub>ij</sub> = (x<sub>ij</sub>−min<sub>i</sub> x<sub>ij</sub>)/(max<sub>i</sub> x<sub>ij</sub>−min<sub>i</sub> x<sub>ij</sub>) ∈ [0,1]</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="grid-2-uneven">
+  <div class="callout sop" style="margin:0">
+    <span class="label">方法 1：直接聚类法 SOP（复习题 3，P99–103）：</span><br>
+    ① 初将 n 个对象各自成类，列对称距离矩阵 D；② 每次在<strong>未划去的非对角元素</strong>中找最小距离 <span class="m">d<sub>ab</sub></span> 合并（<strong>性质 1</strong>：一已归类则另一并入该类；<strong>性质 2</strong>：分属两类则合并两类）；③ <strong>划去较大编号对象的行与同序列</strong>（保留小号代表元）；④ 经 n−1 次合并全为一类，按合并阈值 λ 画谱系图。<br>
+    <span class="small"><strong>【辨析】</strong>课件法不重算新类距离（区别于经典单连接法），例如 9 区例第 4 步虽 d<sub>39</sub>=1.20&lt;d<sub>34</sub>=1.23，但第 9 行列第 1 步已划去故取 1.23！手算严遵课件规则！（P98 d(9,7)=3.32 复算实为 4.13，不影响结果。）</span>
+  </div>
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 280 112" width="280" height="112" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <g font-size="7.5" fill="#123A5E">
+        <text x="145" y="10" text-anchor="middle" font-weight="700" font-size="8">9 农业区直接聚类谱系图 (P103)</text>
+        <!-- λ 刻度 -->
+        <g font-size="6.8" fill="#475569" text-anchor="end">
+          <text x="29" y="21">5.86</text><text x="29" y="34">3.10</text><text x="29" y="48">1.78</text>
+          <text x="29" y="59">1.52</text><text x="29" y="69">1.23</text><text x="29" y="79">0.88</text>
+          <text x="29" y="88">0.83</text><text x="29" y="96">0.51</text>
+        </g>
+        <line x1="33" y1="15" x2="33" y2="100" stroke="#64748B" stroke-width="0.9"/>
+        <!-- x 轴样本 G1..G6 顺序: G1, G2, G8, G3, G4, G9, G5, G7, G6 -->
+        <g font-size="7.5" font-weight="700" text-anchor="middle">
+          <text x="48" y="108">G1</text><text x="74" y="108">G2</text><text x="100" y="108">G8</text>
+          <text x="128" y="108">G3</text><text x="154" y="108">G4</text><text x="180" y="108">G9</text>
+          <text x="210" y="108">G5</text><text x="236" y="108">G7</text><text x="262" y="108">G6</text>
+        </g>
+        <g stroke="#123A5E" stroke-width="1.2" fill="none">
+          <!-- 1: G4+G9 @0.51 (y=93) -->
+          <path d="M154,99 L154,93 L180,93 L180,99"/>
+          <!-- 2: G5+G7 @0.83 (y=85) -->
+          <path d="M210,99 L210,85 L236,85 L236,99"/>
+          <!-- 3: G2+G8 @0.88 (y=76) -->
+          <path d="M74,99 L74,76 L100,76 L100,99"/>
+          <!-- 4: G3+{4,9} @1.23 (y=66) -->
+          <path d="M128,99 L128,66 L167,66 L167,93"/>
+          <!-- 5: G1+{2,8} @1.52 (y=56) -->
+          <path d="M48,99 L48,56 L87,56 L87,76"/>
+          <!-- 6: {5,7}+G6 @1.78 (y=45) -->
+          <path d="M223,85 L223,45 L262,45 L262,99"/>
+          <!-- 7: {1,2,8}+{3,4,9} @3.10 (y=31) -->
+          <path d="M67.5,56 L67.5,31 L147.5,31 L147.5,66"/>
+          <!-- 8: 全并 @5.86 (y=18) -->
+          <path d="M107.5,31 L107.5,18 L242.5,18 L242.5,45"/>
+        </g>
+        <line x1="33" y1="39" x2="274" y2="39" stroke="#B83227" stroke-width="0.8" stroke-dasharray="3,2"/>
+        <text x="195" y="36" text-anchor="middle" font-size="6.6" font-weight="700" fill="#B83227">λ=2.0 分3大类</text>
+      </g>
+    </svg>
+  </figure>
+</div>
+
+<div class="callout sop">
+  <span class="label">方法 2：k-means 聚类 4 步 SOP + 5 点经典手算模板（复习题 4，P104–113）：</span><br>
+  <strong>4 步</strong>：① 随机选 k 簇初始划分，算质心 <span class="m">M<sub>i</sub></span> → ② 按最近欧氏距离重分配所有样本 → ③ 重算各簇均值向量作新质心 → ④ 重复 ②③ 直至质心不变或总体平方误差 <strong><span class="m">J<sub>e</sub> = ∑<sub>i=1..k</sub>∑<sub>X∈C<sub>i</sub></sub>‖X−m<sub>i</sub>‖<sup>2</sup></span></strong> 收敛。<br>
+  <strong>代入模板 (P109–112)</strong>：5 点 <span class="m">X<sub>1</sub>(0,2), X<sub>2</sub>(0,0), X<sub>3</sub>(1.5,0), X<sub>4</sub>(5,0), X<sub>5</sub>(5,2)</span>，<span class="m">k=2</span>。初分 <span class="m">C<sub>1</sub>={X<sub>1</sub>,X<sub>2</sub>,X<sub>4</sub>}</span>(<span class="m">M<sub>1</sub>=(5/3,2/3)≈(1.67,0.67), e<sub>1</sub><sup>2</sup>=19.33</span>)，<span class="m">C<sub>2</sub>={X<sub>3</sub>,X<sub>5</sub>}</span>(<span class="m">M<sub>2</sub>=(3.25,1), e<sub>2</sub><sup>2</sup>=8.13</span>)，<span class="m">J<sub>e</sub><sup>(0)</sup>=27.46</span> → 算距重分：<span class="m">X<sub>1</sub>,X<sub>2</sub>,X<sub>3</sub></span> 近 <span class="m">M<sub>1</sub></span>（<strong>【勘误 P111】</strong><span class="m">d(M<sub>1</sub>,X<sub>3</sub>)=<strong>0.69</strong></span>，原印 0.83），<span class="m">X<sub>4</sub>,X<sub>5</sub></span> 近 <span class="m">M<sub>2</sub></span> → 新质心 <span class="m">M<sub>1</sub>=(0.50,0.67), M<sub>2</sub>=(5.00,1.00)</span>，新 <span class="m">J<sub>e</sub><sup>(1)</sup>=4.17+2.00=<strong>6.17</strong></span>，再验划分不变即停止！<br>
+  <strong>优缺点 (P113)</strong>：优=简单极速(复杂度 <span class="m">O(tknd)</span>，课件简写 <span class="m">O(n)</span>)；缺=① <strong>须预设簇数 k</strong>；② <strong>对随机初始质心敏感</strong>、不可重复、易陷局部最优。
+</div>
+
+<h2 class="section">6.3 课件 PCA 完整作业手算、三大应用模板与聚类辨析 <span class="pg">(P42, P57–P72, P113)</span></h2>
+<div class="grid-2">
+  <div class="callout example" style="margin:0">
+    <span class="label">课件作业完整手算模板（P42，4 样本 3 指标协方差 PCA）：</span><br>
+    样本 <span class="m">X<sub>1</sub>=[1,2,1]<sup>T</sup>, X<sub>2</sub>=[4,2,13]<sup>T</sup>, X<sub>3</sub>=[7,8,1]<sup>T</sup>, X<sub>4</sub>=[8,4,5]<sup>T</sup></span>。<br>
+    ① <strong>均值</strong> <span class="m">M=[5,4,5]<sup>T</sup></span>；② <strong>中心化阵</strong> <span class="m">B=</span><table class="mat"><tr><td>−4</td><td>−1</td><td>2</td><td>3</td></tr><tr><td>−2</td><td>−2</td><td>4</td><td>0</td></tr><tr><td>−4</td><td>8</td><td>−4</td><td>0</td></tr></table>；<br>
+    ③ <strong>协方差阵</strong> <span class="m">S=<span class="frac"><span>1</span><span>3</span></span>BB<sup>T</sup>=</span><table class="mat"><tr><td>10</td><td>6</td><td>0</td></tr><tr><td>6</td><td>8</td><td>−8</td></tr><tr><td>0</td><td>−8</td><td>32</td></tr></table>（迹=50）；<br>
+    ④ <strong>特征值与贡献率</strong>：<span class="m">λ<sub>1</sub>=34.55(69.1%), λ<sub>2</sub>=13.84(27.7%), λ<sub>3</sub>=1.61(3.2%)</span> → 前 2 项累计 <strong>96.79% ≥ 85%</strong>，保留 2 个主成分。
+  </div>
+  <div class="card">
+    <div class="ct">PCA 三大课件案例解释模板 (P57–72)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>例 1 企业 5C 信用评估 (P57–62)</strong>：5 项均为百分制(同量纲) → <strong>协方差阵法</strong>；Z₁ 占 73.15%，前 2 项 <strong>85.67%</strong>（注意 P62 表得分为 −Z₁）。</li>
+      <li><strong>例 2 纽约化学/石油证券 (P63–64)</strong>：<strong>相关阵法</strong>；<strong>PRIN1(57.1%)</strong> 系数全正近等(0.42–0.47)=<strong>大盘走势因子</strong>；<strong>PRIN2(16.2%)</strong> 化学全负、石油全正=<strong>行业对比因子</strong>；达 85% 取前 4 项(93.14%)。</li>
+      <li><strong>例 3 农业生态经济 9 指标 (P65–72)</strong>：单位量级悬殊 → <strong>相关阵法</strong>；前 3 项特征值均 &gt;1 且累计 <strong>86.60%</strong>：z₁=生态经济结构、z₂=人均资源量、z₃=农业经济结构。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout tip">
+  <span class="label">统计分析高频辨析 3 问（直接照抄）：</span>
+  ① <strong>为何量纲不同必用相关阵？</strong> 否则方差/量级大的变量（如纯收入 1000+ vs 果园比 0.01）将完全主导第一主成分，淹没其他指标。
+  ② <strong>直接聚类 vs k-means？</strong> 直接聚类免预设 k、出完整谱系图但需存 n×n 距离阵开销大；k-means 极速适大样本但须预设 k 且初值敏感、只适球状凸簇。
+  ③ <strong>为何 k-means 每次迭代 J<sub>e</sub> 必不增？</strong> 分配步固定质心逐点取最近中心使平方距最小；更新步固定划分取簇均值，而均值正是使簇内平方误差和最小的唯一极值点，有限划分必在有限步收敛。
+</div>
+
+<!-- ================= 第 7 章：Petri 网建模 ================= -->
+<div class="chapter">
+  <div class="num">7</div>
+  <div class="title">Petri 网建模（逻辑关系 · 特性 · 可达树 ω · 不变量与状态方程）</div>
+  <div class="tag">第 7 章 · 覆盖 P88 全 4 道复习题</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">7.1 形式化定义、分类、使能点火与六大逻辑关系 <span class="badge blue">复习题 1</span> <span class="pg">(P1–P48)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">形式化定义与网分类 (P12–28, P39–43)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>基网三元组</strong> <span class="m">N=(P,T,F)</span>：<span class="m">P∩T=∅, P∪T≠∅, <strong>F⊆(P×T)∪(T×P)</strong></span>（<strong>同类节点不可直连！</strong>【勘误 P13】原印 = 应为 ⊆）。</li>
+      <li><strong>六元组</strong> <span class="m">Σ=(P,T,F,K,W,M<sub>0</sub>)</span>（容量 K 缺省 ω，权 W 缺省 1）；<strong>五元组</strong> <span class="m">PN=(P,T,I,O,M)</span>（输入 <span class="m">I=C<sup>−</sup></span>、输出 <span class="m">O=C<sup>+</sup></span>）。</li>
+      <li><strong>基本网 3 类</strong>：<strong>C/E 网</strong>(<span class="m">K≡1,W≡1</span>)、<strong>P/T 网</strong>(<span class="m">K,W</span>有限正整数)、<strong>一般网</strong>(<span class="m">K≡ω,W≡1</span>)。</li>
+      <li><strong>高级网 4 类</strong>：<strong>Pr/T</strong>(一阶谓词推理)、<strong>CPN 有色网</strong>(令牌着色压缩模型)、<strong>TPN 时间网</strong>(延迟调度)、<strong>SPN 随机网</strong>(随机时间分布，可靠性/排队)。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">使能点火规则与 FMS 建模范式 (P29–34, P44–48)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>使能条件</strong>(变迁 <span class="m">t<sub>j</sub></span> 在 M 下)：① 纯输入 <span class="m">M(p)≥I(p,t<sub>j</sub>)</span>；② 纯输出 <span class="m">M(p)≤K(p)−O(p,t<sub>j</sub>)</span>；③ 自环 <span class="m">I≤M(p)≤K+I−O</span>。点火后 <span class="m">M′=M+O−I</span>；运行前须规定<strong>扫描顺序</strong>。</li>
+      <li><strong>FMS 建模答题 3 要素 (题 1)</strong>：① <strong>变量设置</strong>(库所：仓库 <span class="m">s<sub>ij</sub></span>、加工中 <span class="m">p<sub>ij</sub></span>、机床空闲等待 <span class="m">m<sub>ij</sub></span>；变迁：上料 <span class="m">t<sub>ij</sub></span>、卸料 <span class="m">t′<sub>ij</sub></span>；有界缓存用互补库所<code>空位+已存=B</code>)；② <strong>Petri 网图</strong>；③ <strong>运行与并发/互斥解释</strong>（<span class="m">m<sub>11</sub>+p<sub>11</sub>+m<sub>21</sub>+p<sub>21</sub>=1</span>）。</li>
+      <li><strong>Petri 网 5 特点 (P48)</strong>：直观、擅异步并发冲突、可自顶向下递阶、数学分析成熟、可直接译为控制代码。</li>
+    </ul>
+  </div>
+</div>
+
+<figure class="fig" style="padding:1.2mm 1.5mm">
+  <svg viewBox="0 0 740 94" width="740" height="94" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+    <defs><marker id="arP" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+    <!-- 1 先后 -->
+    <g transform="translate(4,6)">
+      <rect x="0" y="0" width="102" height="82" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="51" y="12" text-anchor="middle" font-size="8.2" font-weight="700" fill="#123A5E">1. 先后(顺序)</text>
+      <rect x="14" y="34" width="6" height="18" fill="#123A5E"/><text x="17" y="62" text-anchor="middle" font-size="7.2">t₁</text>
+      <line x1="20" y1="43" x2="39" y2="43" stroke="#123A5E" marker-end="url(#arP)"/>
+      <circle cx="50" cy="43" r="9" fill="#FFF" stroke="#123A5E" stroke-width="1.2"/><circle cx="50" cy="43" r="2.6" fill="#123A5E"/>
+      <text x="50" y="62" text-anchor="middle" font-size="7.2">p₂</text>
+      <line x1="59" y1="43" x2="78" y2="43" stroke="#123A5E" marker-end="url(#arP)"/>
+      <rect x="80" y="34" width="6" height="18" fill="#123A5E"/><text x="83" y="62" text-anchor="middle" font-size="7.2">t₂</text>
+      <text x="51" y="76" text-anchor="middle" font-size="6.8" fill="#475569">因果链 t₁→p₂→t₂</text>
+    </g>
+    <!-- 2 并发 -->
+    <g transform="translate(112,6)">
+      <rect x="0" y="0" width="110" height="82" rx="3" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="55" y="12" text-anchor="middle" font-size="8.2" font-weight="700" fill="#123A5E">2. 并发</text>
+      <rect x="10" y="34" width="6" height="18" fill="#123A5E"/><text x="13" y="62" text-anchor="middle" font-size="7">t₁</text>
+      <line x1="16" y1="40" x2="38" y2="28" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="16" y1="46" x2="38" y2="56" stroke="#123A5E" marker-end="url(#arP)"/>
+      <circle cx="48" cy="27" r="8" fill="#FFF" stroke="#123A5E" stroke-width="1.2"/><circle cx="48" cy="27" r="2.3" fill="#123A5E"/>
+      <circle cx="48" cy="57" r="8" fill="#FFF" stroke="#123A5E" stroke-width="1.2"/><circle cx="48" cy="57" r="2.3" fill="#123A5E"/>
+      <line x1="56" y1="27" x2="78" y2="27" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="56" y1="57" x2="78" y2="57" stroke="#123A5E" marker-end="url(#arP)"/>
+      <rect x="80" y="19" width="6" height="16" fill="#2A7B56"/><text x="94" y="30" font-size="7.2">t₂</text>
+      <rect x="80" y="49" width="6" height="16" fill="#2A7B56"/><text x="94" y="60" font-size="7.2">t₃</text>
+      <text x="55" y="76" text-anchor="middle" font-size="6.8" fill="#2A7B56">独立令牌, 互不干扰</text>
+    </g>
+    <!-- 3 冲突 -->
+    <g transform="translate(228,6)">
+      <rect x="0" y="0" width="112" height="82" rx="3" fill="#FDF2F2" stroke="#EBC4C4"/>
+      <text x="56" y="12" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B83227">3. 冲突 (输入不足)</text>
+      <circle cx="24" cy="42" r="9" fill="#FFF" stroke="#B83227" stroke-width="1.3"/><circle cx="24" cy="42" r="2.8" fill="#B83227"/>
+      <text x="24" y="60" text-anchor="middle" font-size="7">p₁(1个)</text>
+      <line x1="33" y1="38" x2="62" y2="27" stroke="#B83227" marker-end="url(#arP)"/>
+      <line x1="33" y1="46" x2="62" y2="57" stroke="#B83227" marker-end="url(#arP)"/>
+      <rect x="64" y="19" width="6" height="16" fill="#B83227"/><text x="79" y="30" font-size="7.2">t₁</text>
+      <rect x="64" y="49" width="6" height="16" fill="#B83227"/><text x="79" y="60" font-size="7.2">t₂</text>
+      <text x="56" y="76" text-anchor="middle" font-size="6.8" fill="#6E1D19">共享输入 p₁ 争 1 令牌</text>
+    </g>
+    <!-- 4 冲撞 -->
+    <g transform="translate(346,6)">
+      <rect x="0" y="0" width="118" height="82" rx="3" fill="#FEF8EC" stroke="#ECD9AF"/>
+      <text x="59" y="12" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9C6B16">4. 冲撞 (容量不足)</text>
+      <circle cx="18" cy="28" r="7" fill="#FFF" stroke="#123A5E"/><circle cx="18" cy="28" r="2" fill="#123A5E"/>
+      <circle cx="18" cy="56" r="7" fill="#FFF" stroke="#123A5E"/><circle cx="18" cy="56" r="2" fill="#123A5E"/>
+      <line x1="25" y1="28" x2="40" y2="28" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="25" y1="56" x2="40" y2="56" stroke="#123A5E" marker-end="url(#arP)"/>
+      <rect x="42" y="21" width="5" height="14" fill="#9C6B16"/><text x="44" y="19" text-anchor="middle" font-size="6.8">t₁</text>
+      <rect x="42" y="49" width="5" height="14" fill="#9C6B16"/><text x="44" y="47" text-anchor="middle" font-size="6.8">t₂</text>
+      <line x1="47" y1="29" x2="73" y2="39" stroke="#9C6B16" marker-end="url(#arP)"/>
+      <line x1="47" y1="55" x2="73" y2="45" stroke="#9C6B16" marker-end="url(#arP)"/>
+      <circle cx="85" cy="42" r="9" fill="#FFF" stroke="#9C6B16" stroke-width="1.3"/>
+      <text x="98" y="34" font-size="6.8" font-weight="700" fill="#9C6B16">K=1</text>
+      <text x="59" y="76" text-anchor="middle" font-size="6.8" fill="#5C4314">共享输出 p₃ 容量受限</text>
+    </g>
+    <!-- 5 迷惑 -->
+    <g transform="translate(470,6)">
+      <rect x="0" y="0" width="126" height="82" rx="3" fill="#EEF5FB" stroke="#BDD3E8"/>
+      <text x="63" y="12" text-anchor="middle" font-size="8.2" font-weight="700" fill="#123A5E">5. 迷惑 (并发+冲突)</text>
+      <circle cx="26" cy="30" r="7.5" fill="#FFF" stroke="#123A5E"/><circle cx="26" cy="30" r="2.2" fill="#123A5E"/>
+      <circle cx="26" cy="56" r="7.5" fill="#FFF" stroke="#123A5E"/><circle cx="26" cy="56" r="2.2" fill="#123A5E"/>
+      <line x1="33" y1="28" x2="68" y2="23" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="33" y1="32" x2="68" y2="41" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="33" y1="54" x2="68" y2="45" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="33" y1="58" x2="68" y2="62" stroke="#123A5E" marker-end="url(#arP)"/>
+      <rect x="70" y="17" width="5" height="12" fill="#245B8E"/><text x="84" y="26" font-size="7">t₁</text>
+      <rect x="70" y="37" width="5" height="12" fill="#B83227"/><text x="84" y="46" font-size="7">t₂</text>
+      <rect x="70" y="56" width="5" height="12" fill="#245B8E"/><text x="84" y="65" font-size="7">t₃</text>
+      <text x="63" y="76" text-anchor="middle" font-size="6.8" fill="#143350">对称/非对称, 视触发次序</text>
+    </g>
+    <!-- 6 死锁 -->
+    <g transform="translate(602,6)">
+      <rect x="0" y="0" width="134" height="82" rx="3" fill="#FDF2F2" stroke="#B83227"/>
+      <text x="67" y="12" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B83227">6. 死锁 (循环等待)</text>
+      <circle cx="16" cy="29" r="6.5" fill="#FFF" stroke="#123A5E"/><circle cx="16" cy="29" r="2" fill="#123A5E"/>
+      <circle cx="16" cy="57" r="6.5" fill="#FFF" stroke="#123A5E"/><circle cx="16" cy="57" r="2" fill="#123A5E"/>
+      <line x1="23" y1="29" x2="38" y2="29" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="23" y1="57" x2="38" y2="57" stroke="#123A5E" marker-end="url(#arP)"/>
+      <rect x="40" y="22" width="5" height="14" fill="#B83227"/><text x="42" y="20" text-anchor="middle" font-size="6.8">t₁</text>
+      <rect x="40" y="50" width="5" height="14" fill="#B83227"/><text x="42" y="48" text-anchor="middle" font-size="6.8">t₂</text>
+      <line x1="45" y1="29" x2="86" y2="29" stroke="#123A5E" marker-end="url(#arP)"/>
+      <line x1="45" y1="57" x2="86" y2="57" stroke="#123A5E" marker-end="url(#arP)"/>
+      <circle cx="96" cy="29" r="7" fill="#FFF" stroke="#B83227"/><text x="112" y="32" font-size="7">p₃</text>
+      <circle cx="96" cy="57" r="7" fill="#FFF" stroke="#B83227"/><text x="112" y="60" font-size="7">p₄</text>
+      <!-- 交叉等待 -->
+      <line x1="90" y1="34" x2="47" y2="54" stroke="#B83227" stroke-width="1.2" marker-end="url(#arP)"/>
+      <line x1="90" y1="52" x2="47" y2="32" stroke="#B83227" stroke-width="1.2" marker-end="url(#arP)"/>
+      <text x="67" y="76" text-anchor="middle" font-size="6.8" fill="#6E1D19">t₁等p₄, t₂等p₃ 永不发</text>
+    </g>
+  </svg>
+  <figcaption>图 7-1　Petri 网六大基本逻辑关系标准图谱（P35–P38；扩展：禁止弧 ○→ 表 M(p)=0 使能；等权自环在 C 中相消为 0）</figcaption>
+</figure>
+
+<h2 class="section">7.2 行为特性与活性等级 L₀–L₄ <span class="badge blue">复习题 2</span> <span class="pg">(P49–P69)</span></h2>
+<p><strong>行为特性</strong>(依赖初始标识 M<sub>0</sub>) vs <strong>结构特性</strong>(独立于 M<sub>0</sub>)。① <strong>可达性</strong> <span class="m">M<sub>r</sub>∈R(M<sub>0</sub>)</span>；② <strong>k-有界</strong>：<span class="m">∀M∈R(M<sub>0</sub>), M(p)≤k</span>；<strong>1-有界=安全</strong>；对任意 M<sub>0</sub> 有界=<strong>结构有界</strong>；③ <strong>可逆性</strong>：任意 <span class="m">M∈R(M<sub>0</sub>)</span> 均能返回 M<sub>0</sub>（返回特定 M′ 称<strong>主状态</strong>）；④ <strong>可覆盖性</strong>：存在 <span class="m">M′∈R(M<sub>0</sub>)</span> 使 <span class="m">M′≥M</span>。</p>
+
+<table class="compact">
+  <thead>
+    <tr><th style="width:13%" class="c">活性等级</th><th style="width:45%">严格定义（蕴含链：L₄ ⇒ L₃ ⇒ L₂ ⇒ L₁）</th><th style="width:42%">P67 经典同网四变迁判定范例 (M₀=(1,0,0))</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c k">L₀-活(死)</td><td>在 L(M<sub>0</sub>) 的任何激发序列中都永不出现</td><td><strong>t₀</strong>：因 <span class="m">M(p<sub>1</sub>)+M(p<sub>3</sub>)≡1</span>，永不可同时满足 p₁,p₃≥1</td></tr>
+    <tr><td class="c k">L₁-活</td><td>在 L(M<sub>0</sub>) 的某些序列中至少出现 1 次</td><td><strong>t₁</strong>：发一次即把 p₁ 令牌转入 p₃，至多发 1 次</td></tr>
+    <tr><td class="c k">L₂-活</td><td>对<strong>任意给定正整数 k</strong>（P66 漏此量词），存在序列至少出现 k 次</td><td><strong>t₂</strong>：可先 <span class="m">t<sub>3</sub><sup>k</sup></span> 再 t₁ 再 <span class="m">t<sub>2</sub><sup>k</sup></span>，但不能无限次</td></tr>
+    <tr><td class="c k">L₃-活</td><td>存在无限序列使该变迁无限次重复出现</td><td><strong>t₃</strong>：可无限 <span class="m">t<sub>3</sub><sup>ω</sup></span>；但一旦发 t₁ 到 (0,0,1) 即失效故非 L₄</td></tr>
+    <tr><td class="c k">L₄-活(活)</td><td>对<strong>每个</strong>可达状态 <span class="m">M∈R(M<sub>0</sub>)</span> 均仍为 L₁-活（活网必无死锁）</td><td>P67 网无 L₄ 变迁（存在死标识 M₁=(0,0,1)）</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">7.3 可达树（ω）、关联矩阵、S/T 不变量与状态方程 <span class="badge">复习题 3 &amp; 4 必考</span> <span class="pg">(P70–P87)</span></h2>
+<div class="grid-2-uneven">
+  <div class="callout sop" style="margin:0">
+    <span class="label">可达树（可覆盖性树）含 ω 构造 SOP（题 3，P72–75）：</span><br>
+    • <strong>ω 运算</strong>：<span class="m">ω &gt; n, ω+n=ω, ω−n=ω, ω≥ω</span>。<br>
+    • <strong>构造步骤</strong>：① 根 M<sub>0</sub> 标“新的”；② 取一“新的”节点 M：若与从根到 M 路径上某祖先相同 → 标<strong>“老的”</strong>；若无可使能变迁 → 标<strong>“死的”</strong>；③ 否则激发每个使能变迁 t 得 M′，继承旧 ω；若路径上存在<strong>祖先 M″</strong>（P74 符号勘误）满足 <strong><span class="m">M′≥M″</span> 且 <span class="m">M′≠M″</span></strong>，把所有严格增大的分量 <span class="m">M′(p)&gt;M″(p)</span> 置为 <strong>ω</strong>，标“新的”继续展开。<br>
+    • <strong>直读结论</strong>：现 ω ⇒ 该库所无界；有“死的”⇒ 存在死锁且不可逆；某 t 未成弧 ⇒ L₀-死变迁。
+  </div>
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 276 118" width="276" height="118" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <defs><marker id="arT" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+      <g font-size="8" text-anchor="middle">
+        <rect x="88" y="4" width="84" height="18" rx="3" fill="#E2ECF5" stroke="#123A5E"/><text x="130" y="16" font-weight="700" fill="#123A5E">M₀ (1, 0, 0)</text>
+        <line x1="108" y1="22" x2="60" y2="41" stroke="#123A5E" marker-end="url(#arT)"/><text x="74" y="31" font-size="7.2" fill="#245B8E">t₁</text>
+        <line x1="152" y1="22" x2="196" y2="41" stroke="#123A5E" marker-end="url(#arT)"/><text x="184" y="31" font-size="7.2" fill="#245B8E">t₃</text>
+
+        <rect x="6" y="42" width="106" height="18" rx="3" fill="#FDF2F2" stroke="#B83227"/><text x="59" y="54" font-weight="700" fill="#B83227">M₁ (0,0,1) 死的*</text>
+        <rect x="150" y="42" width="92" height="18" rx="3" fill="#EEF5FB" stroke="#123A5E"/><text x="196" y="54" font-weight="700" fill="#123A5E">M₂ (1, ω, 0)</text>
+
+        <line x1="176" y1="60" x2="124" y2="75" stroke="#123A5E" marker-end="url(#arT)"/><text x="142" y="67" font-size="7.2" fill="#245B8E">t₁</text>
+        <line x1="214" y1="60" x2="232" y2="75" stroke="#123A5E" marker-end="url(#arT)"/><text x="232" y="68" font-size="7.2" fill="#245B8E">t₃</text>
+
+        <rect x="64" y="76" width="94" height="18" rx="3" fill="#EEF5FB" stroke="#123A5E"/><text x="111" y="88" font-weight="700" fill="#123A5E">M₃ (0, ω, 1)</text>
+        <rect x="172" y="76" width="100" height="18" rx="3" fill="#F1F5F9" stroke="#64748B"/><text x="222" y="88" fill="#475569">M₅ (1,ω,0) 老的</text>
+
+        <line x1="111" y1="94" x2="111" y2="102" stroke="#123A5E" marker-end="url(#arT)"/><text x="122" y="101" font-size="7" fill="#245B8E">t₂</text>
+        <rect x="52" y="102" width="118" height="15" rx="2" fill="#F1F5F9" stroke="#64748B"/><text x="111" y="112" font-size="7.5" fill="#475569">M₄ (0, ω, 1) 老的</text>
+      </g>
+    </svg>
+    <figcaption>图 7-2　P75 可达树（*勘误：M₁ 为“死的”非“新的”）</figcaption>
+  </figure>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">关联矩阵 C 与 S/T 不变量 SOP (P76–80)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>关联矩阵</strong>（行=库所 P，列=变迁 T）：<strong><span class="m">C = C<sup>+</sup> − C<sup>−</sup></span></strong>，<span class="m">C<sub>ij</sub>=W(t<sub>j</sub>,p<sub>i</sub>)−W(p<sub>i</sub>,t<sub>j</sub>)</span>（列 j 为 t<sub>j</sub> 发生一次的净变化；<strong>【勘误 P77】</strong>C<sub>2,4</sub> 必为 <strong>+1</strong> 非 −1！）。</li>
+      <li><strong>S-不变量（库所守恒）</strong>：求非零解 <strong><span class="m">I<sup>T</sup>C = 0<sup>T</sup></span></strong> ⇒ <span class="m">I<sup>T</sup>M ≡ I<sup>T</sup>M<sub>0</sub></span>（<strong>证明资源守恒/有界性利器！</strong>）。</li>
+      <li><strong>T-不变量（可重复循环）</strong>：求非零解 <strong><span class="m">CJ = 0</span></strong>（按 J 次数激发可回到原态）。</li>
+      <li><strong>例 (P79)</strong>：<span class="m">C=</span><table class="mat"><tr><td>−1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>−1</td><td>−1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>−1</td></tr></table> ⇒ <span class="m">I=(1,1,1)<sup>T</sup></span>（总令牌恒为 1 ⇒ 安全网）；极小 T 不变量 <span class="m">J<sub>1</sub>=(1,1,0,0)<sup>T</sup>, J<sub>2</sub>=(0,0,1,1)<sup>T</sup></span>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">状态方程与“必要非充分”反例 (P81–87 ★必考)</div>
+    <div class="formula-card" style="margin:.8mm 0; padding:1mm; font-size:9.2pt">
+      M = M<sub>0</sub> + C · U　⇔　C · U = ΔM = M − M<sub>0</sub>
+      <span class="note">U 为各变迁触发次数特征向量（必为非负整数向量 U ∈ ℕ<sup>m</sup>）</span>
+    </div>
+    <ul class="sq" style="margin:0">
+      <li><strong>判定流程</strong>：先解 <span class="m">C·U=M−M<sub>0</sub></span>；若<strong>无非负整数解</strong>（如 P86 得 <span class="m">u<sub>2</sub>=3.5</span>）→ <strong>绝对不可达</strong>；若有解 → <strong>须构造可行激发序列验证</strong>！</li>
+      <li><strong>为何只是必要非充分条件（3 原因 + P87 反例）</strong>：① 丢失变迁<strong>先后顺序</strong>与中间非负约束；② 丢失<strong>初始标识死锁</strong>（P87 反例：<span class="m">M<sub>0</sub>=[1,0,0,0]<sup>T</sup>, M=[0,0,0,1]<sup>T</sup></span> 有解 <span class="m">U=[1,1]<sup>T</sup></span>，但 t₁ 缺 p₃、t₂ 缺 p₂ 均不能启）；③ 等权<strong>自环</strong>在 <span class="m">C=C<sup>+</sup>−C<sup>−</sup></span> 抵消隐身。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">7.4 状态方程手算模板 (P84–86) &amp; Petri 网建模范例（单机床双缓存）</h2>
+<div class="grid-2">
+  <div class="callout example" style="margin:0">
+    <span class="label">状态方程正算与可达性判别完整模板 (P84–86)：</span><br>
+    已知 <span class="m">M<sub>0</sub>=[1,0,1,0]<sup>T</sup></span>，<span class="m">C=C<sup>+</sup>−C<sup>−</sup>=</span><table class="mat"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>−1</td><td>2</td><td>0</td></tr><tr><td>−1</td><td>1</td><td>−1</td></tr><tr><td>0</td><td>−1</td><td>1</td></tr></table>（行 p₁..p₄，列 t₁..t₃；p₁ 为自环）。<br>
+    ① <strong>正算新标识</strong>：序列 <span class="m">σ=t<sub>3</sub>t<sub>2</sub>t<sub>3</sub>t<sub>2</sub>t<sub>1</sub> ⇒ U=[1,2,2]<sup>T</sup></span> → <span class="m">M=M<sub>0</sub>+CU=[1,3,0,0]<sup>T</sup></span>。<br>
+    ② <strong>判 [1,8,0,1]<sup>T</sup></strong>：<span class="m">CU=[0,8,−1,1]<sup>T</sup></span> ⇒ <span class="m">u<sub>3</sub>=u<sub>2</sub>+1, u<sub>1</sub>=0, 2u<sub>2</sub>=8</span> ⇒ 非负整数解 <span class="m">U=[0,4,5]<sup>T</sup></span>，且存在合法序列 <span class="m">(t<sub>3</sub>t<sub>2</sub>)<sup>4</sup>t<sub>3</sub></span> ⇒ <strong>可达</strong>！<br>
+    ③ <strong>判 [1,7,0,1]<sup>T</sup></strong>：解得 <span class="m">u<sub>2</sub>=3.5, u<sub>3</sub>=4.5 ∉ ℕ</span>（<strong>无非负整数解</strong>）⇒ <strong>绝对不可达</strong>！
+  </div>
+  <div class="card">
+    <div class="ct">Petri 网建模标准答题范式（单机床+容量1缓存+机械手）</div>
+    <svg viewBox="0 0 340 84" width="340" height="84" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif" style="display:block;margin:.4mm auto">
+      <defs><marker id="arM" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+      <g font-size="7" text-anchor="middle" fill="#123A5E">
+        <circle cx="18" cy="42" r="9" fill="#EEF5FB" stroke="#123A5E"/><text x="18" y="44.5" font-weight="700">p₁:2</text><text x="18" y="60" font-size="6.4">毛坯</text>
+        <line x1="27" y1="42" x2="43" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <rect x="44" y="34" width="5" height="16" fill="#123A5E"/><text x="46" y="60" font-size="6.4">t₁上料</text>
+        <line x1="49" y1="42" x2="67" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <circle cx="77" cy="42" r="9" fill="#FFF" stroke="#123A5E"/><text x="77" y="44.5" font-weight="700">p₃</text><text x="77" y="60" font-size="6.4">加工中</text>
+        <line x1="86" y1="42" x2="104" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <rect x="105" y="34" width="5" height="16" fill="#123A5E"/><text x="107" y="60" font-size="6.4">t₂放缓</text>
+        <line x1="110" y1="42" x2="132" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <circle cx="142" cy="42" r="9" fill="#FEF8EC" stroke="#9C6B16"/><text x="142" y="44.5" font-weight="700" fill="#744210">p₄</text><text x="142" y="60" font-size="6.4" fill="#744210">缓存件</text>
+        <line x1="151" y1="42" x2="173" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <rect x="174" y="34" width="5" height="16" fill="#123A5E"/><text x="176" y="60" font-size="6.4">t₃取件</text>
+        <line x1="179" y1="42" x2="201" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <circle cx="211" cy="42" r="9" fill="#FFF" stroke="#123A5E"/><text x="211" y="44.5" font-weight="700">p₇</text><text x="211" y="60" font-size="6.4">搬运中</text>
+        <line x1="220" y1="42" x2="242" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <rect x="243" y="34" width="5" height="16" fill="#123A5E"/><text x="245" y="60" font-size="6.4">t₄入库</text>
+        <line x1="248" y1="42" x2="270" y2="42" stroke="#123A5E" marker-end="url(#arM)"/>
+        <circle cx="280" cy="42" r="9" fill="#F5F8F6" stroke="#2A7B56"/><text x="280" y="44.5" font-weight="700" fill="#1C3F2F">p₈</text><text x="280" y="60" font-size="6.4" fill="#1C3F2F">成品</text>
+        <circle cx="77" cy="14" r="8" fill="#E2ECF5" stroke="#245B8E"/><text x="77" y="16.5" font-weight="700">p₂•</text><text x="103" y="10" font-size="6.2" fill="#245B8E">机床闲</text>
+        <path d="M69,14 L46,14 L46,33" fill="none" stroke="#245B8E" marker-end="url(#arM)"/>
+        <path d="M107,34 L107,14 L86,14" fill="none" stroke="#245B8E" marker-end="url(#arM)"/>
+        <circle cx="142" cy="72" r="8" fill="#FEF8EC" stroke="#9C6B16"/><text x="142" y="74.5" font-weight="700" fill="#744210">p₅•</text><text x="174" y="77" font-size="6.2" fill="#744210">缓存空位</text>
+        <path d="M134,72 L107,72 L107,51" fill="none" stroke="#9C6B16" marker-end="url(#arM)"/>
+        <path d="M176,50 L176,72 L151,72" fill="none" stroke="#9C6B16" marker-end="url(#arM)"/>
+        <circle cx="211" cy="14" r="8" fill="#E2ECF5" stroke="#245B8E"/><text x="211" y="16.5" font-weight="700">p₆•</text><text x="242" y="10" font-size="6.2" fill="#245B8E">机械手闲</text>
+        <path d="M203,14 L176,14 L176,33" fill="none" stroke="#245B8E" marker-end="url(#arM)"/>
+        <path d="M245,34 L245,14 L220,14" fill="none" stroke="#245B8E" marker-end="url(#arM)"/>
+      </g>
+    </svg>
+    <p class="small" style="margin:0"><strong>3 条 S-不变量（写进解释直接满分）</strong>：机床互斥 <span class="m">p₂+p₃=1</span>、有界缓存 <span class="m">p₄+p₅=1</span>、机械手互斥 <span class="m">p₆+p₇=1</span>；加工下一件与搬运上一件可并发。</p>
+  </div>
+</div>
+
+<!-- ================= 第 8 章：基于 Agent 的建模 (ABM) ================= -->
+<div class="chapter">
+  <div class="num">8</div>
+  <div class="title">基于 Agent 的建模（特性 · 三层 · 形式化 · 三架构 · MAS）</div>
+  <div class="tag">第 8 章 · 覆盖 P60 全 5 项复习重点</div>
+</div>
+
+<h2 class="section" style="margin-top:1mm">8.1 Agent 基础、核心特性及与对象 / SD 辨析 <span class="pg">(P1–P28)</span></h2>
+<p><strong>传统行为建模 4 局限 (P2)</strong>：FSM/基于规则(仅适小型知识库)；CBR(不能全面反映认知决策)；神经网络 NN(黑箱无法跟踪推理)。Agent 刻画 <strong>BDI(信念-期望-意图)</strong>精神状态。<strong>5 基本特性</strong>：明确边界界面、环境嵌入(感知器/效应器)、<strong>自治性(最本质核心！)</strong>、社会性、反应性；<strong>AI 3 高级特性</strong>：理性(无冲突目标)、诚实性(不传假信息)、友好性(尽力助人)。<strong>3 类 Agent</strong>：<strong>实体(类型)</strong>、<strong>集中服务(辅助)</strong>、<strong>移动 Agent</strong>。<strong>ABM 三要素</strong>：<strong>Agent、智能、交互</strong>。</p>
+
+<table class="compact">
+  <thead>
+    <tr><th style="width:16%">比较维度</th><th style="width:28%">传统对象 (Object)</th><th style="width:26%">主动对象 (Active Object)</th><th style="width:30%">Agent (智能体，P11–16)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">自治程度(核心)</td><td>控内部状态，但<strong>不能控行为执行</strong>(被调必执行)</td><td>无需收消息可主动执行至少一服务</td><td><strong>决策权在自身</strong>（可自主选择或拒绝请求）</td></tr>
+    <tr><td class="k">行为灵活性</td><td>未说明自治/反应/社会行为</td><td>不一定具备灵活自治行为</td><td>具备<strong>自治性、反应性、社会性</strong></td></tr>
+    <tr><td class="k">控制线程/实现</td><td>全系统<strong>单一控制线程</strong>（可用 OOP 实现 Agent）</td><td><strong>独立控制线程</strong></td><td><strong>独立控制线程</strong>；知识层 ACL 协商合作</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">8.2 系统三层次、个体识别、通用模型与数学形式化 <span class="badge">重点 1, 2, 3</span> <span class="pg">(P29–P38)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">三层次模型 &amp; 个体识别原则 (重点 1 &amp; 2)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>三层次 (P29–30)</strong>：① <strong>Agent 层</strong>(确定反映问题域和系统责任的全部 Agent) → ② <strong>个体 Agent 特征模型层</strong>(内部状态变量 + 行为规则函数) → ③ <strong>MAS 层</strong>(群体体系结构、通信与协调)。</li>
+      <li><strong>识别个体原则 (P31–33)</strong>：从<strong>物理结构</strong>出发、围绕<strong>系统目标</strong>抽象；<strong>异质</strong>(如人/企业/政府)建<strong>不同 Agent 类</strong>；<strong>同质</strong>(如种群个体)归<strong>同一 Agent 类</strong>；按需增<strong>集中服务 Agent</strong> 与<strong>移动 Agent</strong>。</li>
+      <li><strong>个体建模 4 问题 (P34)</strong>：① 由哪些模块组成；② 模块间如何交互信息；③ 感知信息如何影响行为与内部状态；④ 如何用软硬件组合成有机整体。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct">通用模型与标准三元组形式化 (重点 3 ★必背)</div>
+    <div class="formula-card" style="margin:.6mm 0 1mm; padding:1mm; font-size:9pt">
+      <strong>Agent = ⟨ A , Choose , Change ⟩</strong>
+      <span class="note">E={e<sub>0</sub>,e<sub>1</sub>,…} 有穷环境状态；A={a<sub>0</sub>,a<sub>1</sub>,…} 动作集；执行 r: e<sub>0</sub>→<sup>a₀</sup>e<sub>1</sub>→…→e<sub>u</sub></span>
+    </div>
+    <ul class="sq" style="margin:0">
+      <li><strong>决策函数</strong> <span class="m">Choose : E<sup>*</sup> → A</span>（<span class="m">E<sup>*</sup></span> 为有限历史状态序列；纯反应退化为 <span class="m">E→A</span>）。</li>
+      <li><strong>环境影响函数</strong> <span class="m">Change : E × A → ℘(E)</span>（取值于<strong>幂集 ℘(E)</strong> 刻画非确定性/随机/多主体并发影响！）。</li>
+      <li><strong>通用模型(图 8.2)</strong>：环境在外部，Agent 内部由<strong>感知器 + 内部状态 + 效应器</strong>组成（计算视角：感知输入→动作决策→动作输出）。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">8.3 三种典型 Agent 结构模型对比 <span class="badge">重点 4</span> <span class="pg">(P39–P45)</span></h2>
+<div class="grid-2-uneven">
+  <table class="compact" style="margin:0">
+    <thead>
+      <tr><th style="width:15%">类型</th><th style="width:45%">架构机理与核心特征</th><th style="width:40%">优缺点与基本难题</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">慎思 Agent<br><span class="small">(认知/BDI)</span></td><td>经典符号 AI，含<strong>显式符号世界模型(知识库)</strong>与状态转换，逻辑推理规划</td><td>长程规划强；动态实时性差、难在线融新知。<strong>两基本难题</strong>：① <strong>转换问题</strong>(现实→符号)；② <strong>表示/推理问题</strong>(限时推理)</td></tr>
+      <tr><td class="k">反应 Agent<br><span class="small">(行为主义)</span></td><td>刺激—响应应激模式，<strong>无符号模型、无推理、无历史与规划</strong></td><td><strong>响应极快、坚定性与容错性强</strong>，靠简单交互涌现复杂行为；缺长远规划</td></tr>
+      <tr><td class="k">混合型 Agent<br><span class="small">(层次融合)</span></td><td>底层<strong>反应层</strong> + 高层<strong>规划/模型(慎思)层</strong>，由<strong>控制子系统</strong>协调仲裁</td><td>兼顾紧急应激与长期规划；铁律：<strong>反应子系统优先级高于慎思子系统</strong></td></tr>
+    </tbody>
+  </table>
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 280 112" width="280" height="112" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <defs><marker id="arA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+      <!-- 图8.2 通用概念 + 混合分层 -->
+      <text x="140" y="10" text-anchor="middle" font-size="7.8" font-weight="700" fill="#123A5E">混合型 Agent 层次结构 (P45)</text>
+      <!-- 感知与动作 -->
+      <rect x="6" y="18" width="44" height="58" rx="3" fill="#EEF5FB" stroke="#245B8E"/>
+      <text x="28" y="45" text-anchor="middle" font-size="7.5" font-weight="700" fill="#123A5E">感知</text>
+      <text x="28" y="56" text-anchor="middle" font-size="7" fill="#245B8E">子系统</text>
+
+      <rect x="230" y="18" width="44" height="58" rx="3" fill="#EEF5FB" stroke="#245B8E"/>
+      <text x="252" y="45" text-anchor="middle" font-size="7.5" font-weight="700" fill="#123A5E">动作</text>
+      <text x="252" y="56" text-anchor="middle" font-size="7" fill="#245B8E">子系统</text>
+
+      <!-- 三层 -->
+      <rect x="74" y="17" width="132" height="16" rx="2.5" fill="#F8FAFC" stroke="#475569"/>
+      <text x="140" y="28" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1E293B">模型层 (高层慎思/世界模型)</text>
+      <rect x="74" y="38" width="132" height="16" rx="2.5" fill="#F8FAFC" stroke="#475569"/>
+      <text x="140" y="49" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1E293B">规划层 (中层慎思/计划推理)</text>
+      <rect x="74" y="59" width="132" height="17" rx="2.5" fill="#FDF2F2" stroke="#B83227" stroke-width="1.2"/>
+      <text x="140" y="70.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="#B83227">反应层 (底层应激 · 高优先级!)</text>
+
+      <!-- 连线 -->
+      <g stroke="#123A5E" stroke-width="1" marker-end="url(#arA)">
+        <line x1="50" y1="25" x2="73" y2="25"/><line x1="50" y1="46" x2="73" y2="46"/><line x1="50" y1="67" x2="73" y2="67"/>
+        <line x1="206" y1="25" x2="229" y2="25"/><line x1="206" y1="46" x2="229" y2="46"/><line x1="206" y1="67" x2="229" y2="67"/>
+        <line x1="140" y1="33" x2="140" y2="37"/><line x1="140" y1="54" x2="140" y2="58"/>
+      </g>
+      <!-- 控制子系统 -->
+      <rect x="44" y="88" width="192" height="18" rx="3" fill="#FEF8EC" stroke="#9C6B16" stroke-width="1.1"/>
+      <text x="140" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="#744210">控制子系统 (全局优先级仲裁与协调)</text>
+      <line x1="28" y1="88" x2="28" y2="77" stroke="#9C6B16" stroke-dasharray="2.5,2"/>
+      <line x1="140" y1="88" x2="140" y2="77" stroke="#9C6B16" stroke-dasharray="2.5,2"/>
+      <line x1="252" y1="88" x2="252" y2="77" stroke="#9C6B16" stroke-dasharray="2.5,2"/>
+    </svg>
+  </figure>
+</div>
+
+<h2 class="section">8.4 MAS 体系结构 5 问题、通信协议、6 协调与实现 <span class="badge">重点 5</span> <span class="pg">(P17–25, P46–59)</span></h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="ct">MAS 体系结构须处理的 5 个问题 (★必背, P46–49)</div>
+    <ol class="num" style="margin:0">
+      <li><strong>数量问题</strong>：系统有多少个 Agent？运行时数目是否动态可变？</li>
+      <li><strong>通信渠道</strong>：传输介质(共享环境/数字网络)与访问方式(广播/面向目标/点对点)？</li>
+      <li><strong>通信协议</strong>：如何交流？共享全局存储(<strong>黑板</strong>)、<strong>消息传递</strong>或两者结合；</li>
+      <li><strong>组织拓扑结构</strong>：与直接“熟人”的分层嵌套或网络拓扑；</li>
+      <li><strong>行动协调机制</strong>：多 Agent 如何协调行动实现合作。</li>
+    </ol>
+    <p class="small" style="margin:.8mm 0 0"><strong>MAS 3 特点</strong>：高层次柔性交互(合作/协调/协商)、演化组织关系、数据控制资源分布；<strong>2 关系</strong>：结构相关 vs 行为相关(环境作用重叠)。<strong>适用 5 特征</strong>：模块化、分散化、可变性、不良结构、复杂性(组合行为生成由设计时移至运行时)。</p>
+  </div>
+  <div class="card">
+    <div class="ct">通信分层、FIPA 协议、6 种协调与实现 (P50–59)</div>
+    <ul class="sq" style="margin:0">
+      <li><strong>分层架构</strong>：<strong>协作层</strong>(策略+协议) 坐落于 <strong>通信层</strong>(黑板/消息+通信协议) 之上（<strong>通信是协作的基础</strong>）。</li>
+      <li><strong>通信语言与机制</strong>：两大语言 <strong>KQML</strong> 与 <strong>FIPA-ACL</strong>；三机制：<strong>黑板机制</strong>(全局共享松耦合)、<strong>邮箱机制</strong>(异步缓冲)、<strong>消息传递</strong>(直发)。</li>
+      <li><strong>FIPA 交互协议</strong>：<code>request</code>、<code>query</code>(<code>query-if/ref</code>→<code>refuse/agree</code>→<code>failure/inform</code>)、<code>contract-net</code>、<code>broking</code>、<code>subscribe</code>、<code>propose</code>。</li>
+      <li><strong>6 种协调机制</strong>(协调是手段,合作是目的)：① 组织结构；② 计算市场模型；③ 基于对策论(博弈论)协商；④ <strong>合同网(Contract-Net)</strong>；⑤ 基于规划；⑥ 社会规范。</li>
+      <li><strong>平台与伪代码</strong>：<strong>Swarm</strong>(SFI)、<strong>AnyLogic</strong>；实体 <code>Agent_Entity</code> 与集中服务 <code>Agent_Population</code> 均含 <strong><code>States + Perceptions + Behaviors</code></strong> 三段。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">8.5 FIPA 查询协议时序图、Agent 伪代码骨架与 ABM vs SD 辨析 <span class="pg">(P55, P59)</span></h2>
+<div class="grid-2-uneven">
+  <figure class="fig" style="margin:0; padding:1.2mm">
+    <svg viewBox="0 0 380 108" width="380" height="108" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <defs><marker id="arF" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#123A5E"/></marker></defs>
+      <text x="190" y="10" text-anchor="middle" font-size="8" font-weight="700" fill="#123A5E">FIPA 查询交互协议 (Query Interaction Protocol, P55)</text>
+      <rect x="26" y="15" width="96" height="16" rx="2.5" fill="#E2ECF5" stroke="#123A5E"/><text x="74" y="26" text-anchor="middle" font-size="7.5" font-weight="700" fill="#123A5E">Initiator (发起者)</text>
+      <rect x="256" y="15" width="98" height="16" rx="2.5" fill="#E2ECF5" stroke="#123A5E"/><text x="305" y="26" text-anchor="middle" font-size="7.5" font-weight="700" fill="#123A5E">Participant (参与者)</text>
+      <line x1="74" y1="31" x2="74" y2="103" stroke="#64748B" stroke-dasharray="3,2"/>
+      <line x1="305" y1="31" x2="305" y2="103" stroke="#64748B" stroke-dasharray="3,2"/>
+      <line x1="74" y1="42" x2="302" y2="42" stroke="#123A5E" stroke-width="1.2" marker-end="url(#arF)"/>
+      <text x="190" y="39" text-anchor="middle" font-size="7.4" font-weight="700" fill="#123A5E">query-if (问真假)  /  query-ref (问对象/值)</text>
+      <line x1="305" y1="58" x2="77" y2="58" stroke="#B83227" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#arF)"/>
+      <text x="190" y="55" text-anchor="middle" font-size="7.2" fill="#B83227">refuse [拒绝]   OR   agree [同意且需通知]</text>
+      <rect x="86" y="64" width="208" height="36" rx="3" fill="#F8FAFC" stroke="#9CB6CF" stroke-dasharray="2.5,2"/>
+      <text x="92" y="73" font-size="6.8" font-weight="700" fill="#245B8E">[若同意 agreed]</text>
+      <line x1="305" y1="81" x2="77" y2="81" stroke="#245B8E" stroke-width="1.1" marker-end="url(#arF)"/>
+      <text x="190" y="79" text-anchor="middle" font-size="7.1" fill="#123A5E">failure (失败)  /  inform-t/f (应答 query-if)</text>
+      <line x1="305" y1="95" x2="77" y2="95" stroke="#2A7B56" stroke-width="1.1" marker-end="url(#arF)"/>
+      <text x="190" y="93" text-anchor="middle" font-size="7.1" font-weight="700" fill="#1C3F2F">inform-result (应答 query-ref)</text>
+    </svg>
+  </figure>
+  <div class="card" style="margin:0">
+    <div class="ct">典型 Agent 伪代码骨架（已修 P59 拼写）</div>
+    <pre class="code" style="margin:0">Agent_Entity (实体):
+  States: Private_Preferences; Private/Public_Variables
+  Perceptions: Accept_Information; Get_Information
+  Behaviors: Make_Decisions; Compute_Internal; Draw_self
+
+Agent_Population (集中服务):
+  States: Internal_Collection; Active_Agent; Number_of_Agents
+  Perceptions: Accept_Information; Get_Information
+  Behaviors: Private(Get_Nth_Agent, Randomize_Agents)
+             Public(Initialize, Special_Service_Methods)</pre>
+  </div>
+</div>
+
+<table class="compact" style="margin-top:1.8mm">
+  <thead>
+    <tr><th style="width:14%">辨析维度</th><th style="width:43%">传统自顶向下建模（系统动力学 SD / 微分方程）</th><th style="width:43%">基于 Agent 建模（ABM，自底向上）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">建模视角/粒度</td><td>宏观聚合存量/流量与因果反馈回路，整体规律驱动</td><td>微观个体局部规则与直接交互，<strong>自底向上涌现</strong>宏观现象</td></tr>
+    <tr><td class="k">异质性与空间</td><td>弱（同类群体均质平均化）；通常隐式忽略空间拓扑</td><td><strong>极强</strong>（个体独立偏好/状态）；天然支持网格、连续空间与社交网络</td></tr>
+    <tr><td class="k">解析性与开销</td><td>解析性/灵敏度分析成熟，计算开销极低</td><td>难获解析解（依赖多次随机仿真统计）；大规模个体交互计算开销大</td></tr>
+  </tbody>
+</table>
+
+<div style="text-align:center;font-size:7.6pt;color:#7B8794;margin-top:2.5mm;border-top:1px solid #DDE5ED;padding-top:1.4mm">
+  — 依据华中科技大学《系统建模》全 8 章原课件蒸馏，已剔除第 4 章自学不考核的梯形模糊数 FAHP；全部公式与算例均经核验勘误 —
+</div>
+</body>
+</html>
